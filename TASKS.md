@@ -35,7 +35,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T357 · Pushes to main, tags, releases and git config need approval in both assistants · todo · M · agent
+### T357 · Pushes to main, tags, releases and git config need approval in both assistants · in-progress 2026-12-23 · M · agent
+- PRs: App-Director #59 (open)
 - Depends on: T356
 - Touches: work/App-Director: framework/.claude/hooks/, framework/.claude/settings.json, framework/.openclaw/, framework/.app-director/rules.md, selftest.sh, CHANGELOG.md
 - Done when: each of the four asks the director in Claude Code and in OpenClaw, and runs only on a yes (test) · reading git config and pushing another branch don't ask because of this rule (test)
