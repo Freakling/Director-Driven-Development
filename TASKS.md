@@ -2083,7 +2083,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Done when: the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 
-### T354 · Docs follow App-Director 1.16.4 · todo · S · agent
+### T354 · Docs follow App-Director 1.16.4 · done 2026-12-23 · S · agent
 - Depends on: T353
 - Touches: frameworks.lock, docs/**/*.md (the App-Director links)
 - Done when: `frameworks.lock` and every App-Director link are at v1.16.4 (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
