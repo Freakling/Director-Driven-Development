@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T363 · B80 · R11
+**Next IDs:** T363 · B82 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -27,7 +27,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T356 · The OpenClaw plugin loads the rules and runs the guards · todo · L · agent
+### T356 · The OpenClaw plugin loads the rules and runs the guards · in-progress 2026-12-23 · L · agent
+- PRs: App-Director #59 (open)
 - Depends on: T355
 - Touches: work/App-Director: framework/.openclaw/ (the plugin), selftest.sh, CHANGELOG.md
 - Done when: a session gets the repo's `AGENTS.md`, the rules and the skill triggers (test) · a call the guard scripts refuse is refused in OpenClaw, also inside a subagent, and a guard that can't run blocks the call (test) · the plugin acts only for agents whose `cwd` is an App Director project (test)
@@ -2102,6 +2103,18 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B75 (the builder's report), read in `check.sh`; not reproduced
 - Brief: -
 - Stories: -
+
+### B80 · App-Director: a shell command can change files in director/ · proposed · S · agent · med
+- Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md
+- Repro: in an app, give the command guard `rm -rf director/x` → expected: refused, as a write there with the file tools is / actual: it passes, in Claude Code and in OpenClaw
+- Found in: T356
+- Brief: -
+
+### B81 · App-Director: an app left by a killed capture is kept when another process has taken the capture's pid · proposed · S · agent · low
+- Touches: work/App-Director: framework/tools/ui/capture.mjs, selftest.sh, CHANGELOG.md
+- Repro: kill a capture that started the app, and let Windows give its pid to another process → expected: the next capture stops the app and starts its own / actual: it takes the first capture for running and uses the old app (the likely cause, not reproduced on its own: four checks failed in one of T356's selftest runs and passed in the next)
+- Found in: T356's selftest
+- Brief: -
 
 ### T349 · App-Director: a push that changes only documentation runs no check · proposed · M · agent
 - Depends on: T346
