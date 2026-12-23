@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T353 · B80 · R11
+**Next IDs:** T355 · B80 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -2076,6 +2076,18 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Done when: `frameworks.lock` and every SaaSAllTheThings and App-Director link are at v0.18.0 and v1.16.1 (check) · the pages say what the releases ship, checked against them: in SaaSAllTheThings a push that changes only documentation runs no check and the Stop hook stops waiting for a running check at the fast tier's limit, and in both frameworks a push that sends commits from a prototype's checkout is refused (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Framework features
 - Stories: US-5, US-9, US-10, US-11
+
+### T353 · Release App-Director 1.16.4 · done 2026-12-23 · S · agent
+- PRs: App-Director #58 (merged)
+- Touches: work/App-Director: the files of 1.16.1, the version files, CHANGELOG.md
+- Done when: the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+
+### T354 · Docs follow App-Director 1.16.4 · todo · S · agent
+- Depends on: T353
+- Touches: frameworks.lock, docs/**/*.md (the App-Director links)
+- Done when: `frameworks.lock` and every App-Director link are at v1.16.4 (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Framework features
 
 ### T312 · Release SaaSAllTheThings 0.16.1 · done 2026-11-04 · S · agent
 - PRs: SaaSAllTheThings #48 (merged)
