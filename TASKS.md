@@ -19,7 +19,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 
 ## Queue
 
-### T355 · App-Director installs for OpenClaw, with one source of skills · todo · M · agent
+### T355 · App-Director installs for OpenClaw, with one source of skills · in-progress 2026-12-23 · M · agent
+- PRs: App-Director #59 (open)
 - Depends on: -
 - Touches: work/App-Director: install.sh, framework/.openclaw/ (new), framework/.agents/skills/ (new, generated), selftest.sh, CHANGELOG.md
 - Done when: the installer takes the assistants to install for (Claude Code, OpenClaw, both or neither; Claude Code by default) and installs only their adapters (test) · the selftest fails when a skill under `.agents/skills` differs from its Claude source (test)
