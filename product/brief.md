@@ -117,6 +117,8 @@ Changes the director has decided that aren't released yet.
 
 - **A pilot of SaaSAllTheThings in Azure:** the director deploys the example app to an Azure sandbox with Azure Policy Deny assignments and Defender for Cloud, tests it from outside and records the results.
 - **SaaSAllTheThings' check gets faster in two steps:** first its backend stack, Bicep compile and project steps run side by side; then a fast tier checks each build and commit by area and by package, and the full check runs when it's due, before a push, at the end of a run and for a release. The architecture rules and the secrets scan run in full every time.
+- **OpenClaw support in App-Director:** the same workflow in Claude Code and OpenClaw, from one source of rules, skills and guard scripts. One onboarding detects the assistant and sets it up, and a doctor script verifies the setup and tests whether the model can follow the procedures. Godot-Director and SaaSAllTheThings follow once the director has accepted it.
+- **Approval for actions that publish:** in both assistants, a push to main, a tag, a release and a change to git config each need the director's approval at that moment.
 
 ## Core Flows
 
