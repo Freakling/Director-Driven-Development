@@ -99,7 +99,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T366 · Godot-Director: `proposed` items, and the procedures write records through the approved summary · todo · M · agent
+### T366 · Godot-Director: `proposed` items, and the procedures write records through the approved summary · in-progress 2026-12-24 · M · agent
 - Depends on: T365
 - Touches: work/Godot-Director: framework/.godot-director/rules.md, framework/.godot-director/tasks.md, framework/.godot-director/procedures/*.md, framework/.claude/agents/*.md, project/tools/check.cfg, ONBOARDING.md, README.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: an item the assistant files by itself is `proposed` and no procedure picks it, with the bugs rule and its setting as in App-Director (check) · every procedure that writes records from a conversation registers a summary, shows its lines and waits for the approval (check) · the CHANGELOG has the upgrade steps for the hooks, the git hook and the settings, and the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -205,12 +205,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### B83 · App-Director: five ways past the approval gate for records, or a false block by it · in-progress 2026-12-24 · M · agent · med
+- PRs: App-Director #60 (open)
 - Touches: work/App-Director: framework/tools/records.sh, framework/.claude/hooks/record-paths.sh, framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) commit the deletion of `tools/check.cfg`, then add it back with `bugs = all`; (2) put a form feed before `[records]` in it; (3) run `timeout 60 bash tools/rec*.sh approve S1 ...`, the same without `bash`, or with `record{s..s}.sh`; (4) set the brief's path to `product/./brief.md`; (5) run `bash -n tools/*.sh` → expected: 1 to 4 are refused or judged as usual, and 5 passes / actual: 1 to 4 switch the gate off or forge an approval, and 5 is blocked
 - Found in: T365's review, by reading; not run in App-Director
 - Brief: Scope › Framework features
 
 ### B82 · App-Director: shell commands can change files in director/ when the project is in Windows' temp folder · in-progress 2026-12-24 · S · agent · low
+- PRs: App-Director #60 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: in a project under Windows' temp folder, with CLAUDE_PROJECT_DIR set to its C:/ path, run `rm director/notes.md` → expected: the guard blocks it, as in any other folder / actual: it passes, since Git Bash calls that folder /tmp and the two paths don't match
 - Found in: ad hoc, after 1.17.0
