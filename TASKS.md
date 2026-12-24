@@ -19,73 +19,73 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 
 ## Queue
 
-### T355 · App-Director installs for OpenClaw, with one source of skills · in-progress 2026-12-23 · M · agent
-- PRs: App-Director #59 (open)
+### T355 · App-Director installs for OpenClaw, with one source of skills · done 2026-12-24 · M · agent
+- PRs: App-Director #59 (merged)
 - Depends on: -
 - Touches: work/App-Director: install.sh, framework/.openclaw/ (new), framework/.agents/skills/ (new, generated), selftest.sh, CHANGELOG.md
 - Done when: the installer takes the assistants to install for (Claude Code, OpenClaw, both or neither; Claude Code by default) and installs only their adapters (test) · the selftest fails when a skill under `.agents/skills` differs from its Claude source (test)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T356 · The OpenClaw plugin loads the rules and runs the guards · in-progress 2026-12-23 · L · agent
-- PRs: App-Director #59 (open)
+### T356 · The OpenClaw plugin loads the rules and runs the guards · done 2026-12-24 · L · agent
+- PRs: App-Director #59 (merged)
 - Depends on: T355
 - Touches: work/App-Director: framework/.openclaw/ (the plugin), selftest.sh, CHANGELOG.md
 - Done when: a session gets the repo's `AGENTS.md`, the rules and the skill triggers (test) · a call the guard scripts refuse is refused in OpenClaw, also inside a subagent, and a guard that can't run blocks the call (test) · the plugin acts only for agents whose `cwd` is an App Director project (test)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T357 · Pushes to main, tags, releases and git config need approval in both assistants · in-progress 2026-12-23 · M · agent
-- PRs: App-Director #59 (open)
+### T357 · Pushes to main, tags, releases and git config need approval in both assistants · done 2026-12-24 · M · agent
+- PRs: App-Director #59 (merged)
 - Depends on: T356
 - Touches: work/App-Director: framework/.claude/hooks/, framework/.claude/settings.json, framework/.openclaw/, framework/.app-director/rules.md, selftest.sh, CHANGELOG.md
 - Done when: each of the four asks the director in Claude Code and in OpenClaw, and runs only on a yes (test) · reading git config and pushing another branch don't ask because of this rule (test)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T358 · Typing the approval word approves a records summary in OpenClaw · in-progress 2026-12-24 · M · agent
-- PRs: App-Director #59 (open)
+### T358 · Typing the approval word approves a records summary in OpenClaw · done 2026-12-24 · M · agent
+- PRs: App-Director #59 (merged)
 - Depends on: T356
 - Touches: work/App-Director: framework/.openclaw/, framework/tools/records.sh, framework/.app-director/procedures/design.md, selftest.sh, CHANGELOG.md
 - Done when: the director's own typed approval is recorded, and a message from a subagent, a schedule or another session never is (test) · any other message withdraws an unused approval, as in Claude Code (test)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T359 · Builder, reviewer and researcher as OpenClaw agents · in-progress 2026-12-24 · M · agent
+### T359 · Builder, reviewer and researcher as OpenClaw agents · done 2026-12-24 · M · agent
 - Depends on: T356
 - Touches: work/App-Director: framework/.openclaw/, framework/.app-director/procedures/, project/AGENTS.md, selftest.sh, CHANGELOG.md
 - Done when: each role starts through `sessions_spawn` in the repo with the model for the item's size (test) · the reviewer and the researcher can't write files or run commands that do (test)
 - Brief: Scope › Planned framework changes
 - Stories: -
-- PRs: App-Director #59 (open)
+- PRs: App-Director #59 (merged)
 
-### T360 · A doctor script verifies the setup and the model · in-progress 2026-12-24 · M · agent
+### T360 · A doctor script verifies the setup and the model · done 2026-12-24 · M · agent
 - Depends on: T357, T358, T359
 - Touches: work/App-Director: framework/.openclaw/doctor (new), selftest.sh, CHANGELOG.md
 - Done when: it reports the workspace outside the repo, `cwd`, skills found, guards active, git identity unchanged and a clean git status after a session, each with its fix (test) · it runs the qualification test, and a model that fails can't build unless the user has set the override, which warns (test)
 - Brief: Scope › Planned framework changes
 - Stories: -
-- PRs: App-Director #59 (open)
+- PRs: App-Director #59 (merged)
 
-### T361 · One onboarding for Claude Code and OpenClaw · in-progress 2026-12-24 · M · agent
+### T361 · One onboarding for Claude Code and OpenClaw · done 2026-12-24 · M · agent
 - Depends on: T360
 - Touches: work/App-Director: ONBOARDING.md, README.md, SKILL.md, install.sh, selftest.sh, CHANGELOG.md
 - Done when: onboarding detects the assistants, confirms them, and for OpenClaw asks whether to print the config commands or apply them (check) · it ends with the doctor script passing (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
-- PRs: App-Director #59 (open)
+- PRs: App-Director #59 (merged)
 
-### T362 · Try App-Director in both assistants on a throwaway repo · in-progress 2026-12-24 · S · agent
+### T362 · Try App-Director in both assistants on a throwaway repo · done 2026-12-24 · S · agent
 - Depends on: T361
 - Touches: work/App-Director: CHANGELOG.md (fixes only)
 - Done when: one item goes from onboarding to an approved commit in Claude Code and in OpenClaw on a throwaway repo, with the doctor script passing after it (check) · the director accepts the result (demo)
 - Brief: Scope › Planned framework changes
 - Stories: -
-- PRs: App-Director #59 (open)
+- PRs: App-Director #59 (merged)
 - Note: the trial ran in both assistants, in OpenClaw with a local 9B model through the override; the director accepted the result on 2026-12-24.
 
-### T363 · Release App-Director 1.17.0 · in-progress 2026-12-24 · S · agent
-- PRs: App-Director #59 (open)
+### T363 · Release App-Director 1.17.0 · done 2026-12-24 · S · agent
+- PRs: App-Director #59 (merged)
 - Depends on: T362
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -2124,8 +2124,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: -
 - Stories: -
 
-### B80 · App-Director: a shell command can change files in director/ · in-progress 2026-12-24 · S · agent · med
-- PRs: App-Director #59 (open)
+### B80 · App-Director: a shell command can change files in director/ · done 2026-12-24 · S · agent · med
+- PRs: App-Director #59 (merged)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md
 - Repro: in an app, give the command guard `rm -rf director/x` → expected: refused, as a write there with the file tools is / actual: it passes, in Claude Code and in OpenClaw
 - Found in: T356
