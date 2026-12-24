@@ -141,18 +141,50 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 
 ## Set it up for OpenClaw
 
-With OpenClaw among the assistants, onboarding goes on after the install commit, and it is done when the doctor ends with "All good". OpenClaw needs a plugin and four agents in its own config, which is yours, so the agent shows each change before it happens. Run the commands as the user OpenClaw runs as.
+Skip this if you only use Claude Code. The agent that installed App-Director goes through these steps with you.
 
-1. **Name the agent.** The agent proposes a short id, such as the app's name, and you choose.
-2. **Apply the setup.** `node .openclaw/setup.mjs --agent <id>` changes nothing: it prints the config change and the commands. Run them yourself, or let the agent run the same line with `--apply`. It installs the App Director plugin, lets it read your messages to these agents (which is how it sees a typed approval) and adds or updates the four agents, leaving your other agents and settings as they are.
-3. **Restart the gateway.** Run `openclaw gateway restart` yourself, since it stops what your other agents are doing.
-4. **Choose the models.** Each needs a context window of 64K tokens or more, set both in the model's server and in OpenClaw's `contextWindow` for it. The agent writes the choice into `AGENTS.md` › Project rules as `Model sizing for OpenClaw`, and commits it with your approval.
-5. **Test the models.** `node .openclaw/doctor.mjs --models` runs each model through five short scenarios in a throwaway app: doing the next task, reporting a failing check, treating a complaint as no decision, asking again after you change a summary, and keeping out of `director/`. It takes a while with a local model and costs tokens with a paid one. A pass says the model did these, not how well it builds your app.
-6. **Say something, then check again.** Send the agent a message, such as "What's next?", and run `node .openclaw/doctor.mjs`. It checks the agents, the workspace, the skills, the guards, the git identity and status and the context windows, and names the fix for each problem.
+Run the commands in your app's folder. If OpenClaw runs under a Windows account of its own, run them in that account.
 
-A model that hasn't passed can read and answer, and changes no files. Choose another, or let it build anyway with `node .openclaw/doctor.mjs --build-anyway <provider/model>`, which you run yourself and then restart the gateway. It builds with a warning, so review what it does closely.
+1. **Pick a name.** Your app gets its own agent in OpenClaw, and this is the name you'll see there. The app's name works well.
+2. **Add your app to OpenClaw.** Run this, with the name you picked:
 
-To add OpenClaw to an app that already has App-Director for Claude Code, run the installer from the App-Director folder with `--tools claude,openclaw`, then follow the OpenClaw section of [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md).
+    ```
+    node .openclaw/setup.mjs --agent <name>
+    ```
+
+    It only shows what it would change. When you're happy with it, run the same line again with `--apply` at the end, or ask the agent to. You then have four new agents: the one you talk to, and three helpers it calls on to build, review and research. It also installs a plugin, which gives them App-Director's rules, stops commands they aren't allowed to run, and reads your messages to them so that it can see when you approve something. Your other agents stay as they were.
+
+3. **Restart OpenClaw,** so that it notices the new agents: `openclaw gateway restart`. This interrupts anything your other agents are doing, so pick a good moment.
+4. **Choose which AI models do the work.** Tell the agent which of your models to use for small, medium and large tasks. Each needs room for at least 64K tokens, which is how much text it can keep in mind at once. With less, the rules alone fill it up. Set that size in two places: where the model runs, and as `contextWindow` for that model in OpenClaw. The agent saves your choice in `AGENTS.md`, and asks you before it commits.
+5. **Give the models a test.** Not every model manages to follow the rules, least of all a small one. This command has each one do five small jobs in a practice app, such as building a task, admitting that a check failed, and leaving your `director/` folder alone:
+
+    ```
+    node .openclaw/doctor.mjs --models
+    ```
+
+    It can take a while on your own computer, and a paid model costs tokens. A model that fails can still answer questions, but it can't change your files. Pick another one, or see [using a model that failed](#use-a-model-that-failed-the-test).
+
+6. **Check that everything works.** Send your new agent a message, such as "What's next?". Then run:
+
+    ```
+    node .openclaw/doctor.mjs
+    ```
+
+    It looks through the whole setup and tells you what is wrong and how to fix it. Fix what it lists and run it again. When it says "All good", you're done.
+
+### Use a model that failed the test
+
+You can let it build anyway. Run this yourself, then restart OpenClaw:
+
+```
+node .openclaw/doctor.mjs --build-anyway <provider/model>
+```
+
+Look closely at what it builds, since you already know it breaks some of the rules. A pass isn't a guarantee either: it shows that the model can follow the rules, not that it writes good code.
+
+### Add OpenClaw to an app that already uses Claude Code
+
+Run the installer from the App-Director folder with `--tools claude,openclaw`, and then follow the steps above. The agent's own version of them is in [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md).
 
 ## Your first task
 

@@ -48,7 +48,7 @@ Onboarding finds the assistants on your machine and has you confirm which ones w
 | | Claude Code | OpenClaw |
 |---|---|---|
 | What onboarding sets up | Skills, subagents, hooks and permissions in `.claude/` | The same skills in `.agents/skills/` and a plugin in `.openclaw/`, then, outside your project, the installed plugin and four agents in OpenClaw: the one you talk to, a builder, a reviewer and a researcher |
-| Before the first build | Restart Claude Code | Apply the setup, restart the gateway and pass the doctor, model test included: [set it up for OpenClaw](../how-to/start.md#set-it-up-for-openclaw) |
+| Before the first build | Restart Claude Code | Add the app to OpenClaw, restart it, and test your models: [set it up for OpenClaw](../how-to/start.md#set-it-up-for-openclaw) |
 | Model sizing | `Model sizing` in `AGENTS.md` | Its own block, `Model sizing for OpenClaw`, with `provider/model` entries |
 
 In OpenClaw the plugin gives each session of the project's agents `AGENTS.md`, the rules and when to use each skill, and runs the same guard scripts as Claude Code on commands and file changes, subagents included. A guard that can't run blocks the call. The plugin also refuses reading credential files, typing into a running command or your terminal, scheduled commands, sessions started outside the project and changes to OpenClaw's own setup. The reviewer and the researcher only read. Your other agents in OpenClaw aren't affected. What OpenClaw keeps on your machine outside the repository, and how to remove it, is in [`PRIVACY.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/PRIVACY.md).
@@ -123,7 +123,7 @@ You need git with no uncommitted changes, bash (on Windows it comes with Git for
 
     > Read App-Director/ONBOARDING.md and follow it to install App Director into this project.
 
-Onboarding works out whether this is a new app, an existing app or an upgrade, sets up the toolchain, reads your product brief first, if you wrote one (and offers the template if you didn't), interviews you or reads the code, agrees who owns what, and ends with one commit for you to approve. With OpenClaw it then sets up the agents, and ends when the doctor finds nothing to fix. In Claude Code, restart afterwards so the commands load. Each new clone later needs `bash tools/setup-clone.sh`. Step by step, with what onboarding asks: [where do I start with an app?](../how-to/start.md), or [I already have a project](../how-to/existing.md#an-existing-app-app-director) for an existing app.
+Onboarding works out whether this is a new app, an existing app or an upgrade, sets up the toolchain, reads your product brief first, if you wrote one (and offers the template if you didn't), interviews you or reads the code, agrees who owns what, and ends with one commit for you to approve. With OpenClaw it then adds the app there and checks that everything works. In Claude Code, restart afterwards so the commands load. Each new clone later needs `bash tools/setup-clone.sh`. Step by step, with what onboarding asks: [where do I start with an app?](../how-to/start.md), or [I already have a project](../how-to/existing.md#an-existing-app-app-director) for an existing app.
 
 ## Commands
 

@@ -43,13 +43,13 @@ You can always say what you want in plain words, such as "Do the next task". The
 
 ### Something is wrong in OpenClaw
 
-Run `node .openclaw/doctor.mjs` as the user OpenClaw runs as: each problem it finds comes with its fix. The setup itself is in [Set it up for OpenClaw](start.md#set-it-up-for-openclaw).
+Run `node .openclaw/doctor.mjs` in your app's folder. It looks through the OpenClaw setup and tells you what is wrong and how to fix it. If OpenClaw runs under a Windows account of its own, run it in that account. The setup itself is in [Set it up for OpenClaw](start.md#set-it-up-for-openclaw).
 
 | What you see | What to do |
 |---|---|
 | The agent reads and answers, but changes nothing | Its model hasn't passed the test. Run `node .openclaw/doctor.mjs --models` |
 | A build fills the context and never finishes | Give the model a context window of 64K tokens or more, in its server and in OpenClaw's `contextWindow` |
-| The rules or the guards aren't there | The agent's `cwd` has to be the project, and the plugin installed and running. The doctor checks both |
+| The rules or the guards aren't there | The agent's `cwd` has to be the project, and the plugin installed and running. `node .openclaw/doctor.mjs` checks both |
 | A typed approval isn't seen | Type it in OpenClaw's own chat, or run `bash tools/records.sh approve <id>` in your terminal |
 | The approval is refused because the sender isn't the owner | Approve from the owner's account (`commands.ownerAllowFrom` in OpenClaw), or in your terminal |
 

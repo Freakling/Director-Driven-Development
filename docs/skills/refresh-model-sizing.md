@@ -30,7 +30,7 @@ The procedure is at [`framework/.app-director/procedures/refresh-model-sizing.md
 
 - The capability check looks for the `builder` agent definition in `.claude/agents/`, and for a way to pass a different model to each subagent call. If either is missing, the skill stops.
 - The new block replaces any existing `Model sizing` lines in Project rules. If sizing was off, it is switched on.
-- In OpenClaw, the capability check looks for the project's builder in the agent's instructions. The block is its own, `Model sizing for OpenClaw`, with `provider/model` entries for models the doctor has passed, and it replaces only the lines of the same assistant.
+- In OpenClaw, the capability check looks for the project's builder in the agent's instructions. The block is its own, `Model sizing for OpenClaw`, with `provider/model` entries for models that [passed App-Director's test](../how-to/start.md#set-it-up-for-openclaw), and it replaces only the lines of the same assistant.
 
 ### SaaSAllTheThings
 
