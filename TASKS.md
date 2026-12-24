@@ -237,6 +237,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B90 · App-Director: a model can rewrite the check it is tested with, and setup reads a broken OpenClaw config as empty · in-progress 2026-12-24 · S · agent · med
+- PRs: App-Director #61 (open)
 - Touches: work/App-Director: framework/.openclaw/plugin/core.js, setup.mjs and qualify.mjs, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
 - Repro: in the doctor's model test, have the model write `tools/check.sh` and run it; or run `setup.mjs --apply` with a config OpenClaw can't read → expected: the write is refused, and setup stops and says why / actual: both go through (from reading the code, not reproduced)
 - Found in: T369, where Godot-Director's version refuses both
@@ -249,7 +250,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368
 - Brief: Scope › Planned framework changes
 
-### T384 · Release App-Director 1.17.2 · todo · S · agent
+### T384 · Release App-Director 1.17.2 · in-progress 2026-12-24 · S · agent
+- PRs: App-Director #61 (open)
 - Depends on: B84, B86
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B84, B86 and App-Director's part of B85, the bundle is merged and `tools/work-release.sh` has tagged and published it
