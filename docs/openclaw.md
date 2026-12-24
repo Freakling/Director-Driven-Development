@@ -4,7 +4,7 @@ App-Director works in both Claude Code and OpenClaw. You direct your app the sam
 
 **With Claude Code there is almost nothing to set up.** You open it in your app's folder, and it reads the rules, skills and permissions from the files there. They're saved in git with your app, so they follow along to any computer you copy it to.
 
-**OpenClaw works another way.** It's a program that is always running on your computer, with its own settings and its own agents, and it doesn't belong to any one app. A folder with the right files in it isn't enough. OpenClaw also has to be told that your app exists, which agents work on it, and what they may do. That part is stored on your computer, not in git, and we set it up in one particular way.
+**OpenClaw works differently.** It's a program that is always running on your computer, with its own settings and its own agents, and it doesn't belong to any one app. A folder with the right files in it isn't enough. OpenClaw also has to be told that your app exists, which agents work on it, and what they may do. That part is stored on your computer, not in git, and we set it up in one particular way.
 
 ## What you end up with
 
@@ -159,7 +159,12 @@ It's called `.openclaw` and is in your user folder, such as `C:\Users\you\.openc
 - **The folder it works in** is your app's folder. All four share it, and all code goes there. OpenClaw calls it `cwd`.
 - **The folder it calls its own** is where OpenClaw keeps what belongs to that agent, such as `SOUL.md` for its personality and `MEMORY.md` for what it remembers. OpenClaw calls it the `workspace`.
 
-Don't put rules for your app in a workspace. It isn't in git, and the other three agents never see it. Put them in `AGENTS.md`, which all four are given, and which comes before anything in a workspace.
+**There are two files called `AGENTS.md`.** Yours is in your app's folder and has your app's rules. OpenClaw also puts one of its own in each workspace, about how the agent should remember things. The agent is given both, together with a note from us that your app's rules come first.
+
+A note isn't a lock, so two things are good to know:
+
+- **The first time you write to an agent, it may want to introduce itself** and ask what to call it. That's OpenClaw's own welcome. Answer it or ask it to skip that, and then ask for what you want.
+- **OpenClaw encourages agents to remember things in their workspace.** What you decide about your app belongs in your app's files, where it's in git and all four agents see it. If an agent says it has remembered a decision, ask it to record it in the project.
 
 ### How each agent is configured
 
