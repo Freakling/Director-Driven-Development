@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T382 · B84 · R11
+**Next IDs:** T383 · B86 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -108,13 +108,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T367 · Godot-Director: actions that publish ask first, and shell commands stay out of `director/` · in-progress 2026-12-24 · M · agent
+- PRs: Godot-Director #58 (open)
 - Depends on: T365
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a push to main, a tag, a GitHub release and a change of git's settings each ask the director first, and reading them or pushing another branch doesn't (test) · a shell command that writes, moves or deletes in `director/` is blocked, also for a project in Windows' temp folder, and reading there passes (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T368 · Godot-Director installs for OpenClaw, with a plugin for the rules, guards and approvals · todo · L · agent
+### T368 · Godot-Director installs for OpenClaw, with a plugin for the rules, guards and approvals · in-progress 2026-12-24 · L · agent
 - Depends on: T366, T367
 - Touches: work/Godot-Director: install.sh, framework/.openclaw/plugin/ (new), tests/openclaw-plugin.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: the installer takes the assistants to install for (Claude Code by default) and copies the skills for OpenClaw from their one source (test) · in a Godot-Director project the plugin adds `AGENTS.md`, the rules and the skill triggers, runs the same guard scripts and records a typed approval, and it leaves other projects alone, those of the other two frameworks included (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -203,6 +204,25 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: frameworks.lock, docs/**/*.md (the links to both, installing, the framework pages, design sessions and records)
 - Done when: `frameworks.lock` and every link to the two are at the new releases (check) · the pages say what the releases ship about OpenClaw and the approval of records, checked against them (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Framework features
+- Stories: -
+
+### B84 · App-Director: a push to main, a tag or a release combined with some commands doesn't ask · proposed · S · agent · med
+- Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: give the guard `git push origin main; bash -c "echo hi"`, `git tag v2 && echo $(date)` or `gh release create v2 --notes "$(cat n.md)"` → expected: it asks, as for `git push origin main` alone / actual: it passes, since each reading of the command clears what an earlier reading wanted to ask
+- Found in: T367, confirmed against 1.17.1
+- Brief: Scope › Planned framework changes
+
+### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · proposed · S · agent · low
+- Touches: work/App-Director and work/Godot-Director: ONBOARDING.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: run onboarding in a project whose hooks are already loaded and that has no `director/` → expected: the folder and its README are made / actual: the guard blocks both (from reading; the guard's answer to `mkdir -p director` is confirmed)
+- Found in: T367
+- Brief: Scope › Framework features
+
+### T382 · Merging a pull request asks first, in all three frameworks · proposed · S · agent
+- Depends on: T371, T378
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: the command guard, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: `gh pr merge`, and the same through `gh api`, ask the director first, as a push to main does (test) · each selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
 - Stories: -
 
 ### T381 · Release App-Director 1.17.1 · done 2026-12-24 · S · agent
