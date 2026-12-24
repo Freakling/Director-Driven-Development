@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B92 · R11
+**Next IDs:** T385 · B94 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -235,6 +235,18 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
+- Brief: Scope › Planned framework changes
+
+### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · todo · M · agent · med
+- Touches: work/App-Director and work/Godot-Director: framework/tools/records.sh, framework/.githooks/commit-msg, framework/.claude/hooks/guard-protected.sh, guard-commands.sh and guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: (1) remove TASKS.md once its items are done or proposed, commit, and add it back with new `todo` items; (2) change a `proposed` item's text on a branch while main makes it `todo`, and merge without a conflict; (3) write `.app-director/state/records/S1.approval` in another worktree with the file tool; (4) `cd .app-director/state && cp x records/S1.approval`; (5) `if git fetch; then git cherry-pick abc123; fi`; (6) `bash <<'E'` with `bash tools/rec*.sh approve S1` as its body; (7) remove record-paths.sh and edit the decisions → expected: refused / actual: they pass, traced in the code and not yet run in these two
+- Found in: T372, whose fixes are the reference
+- Brief: Scope › Planned framework changes
+
+### B93 · SaaSAllTheThings: an accepted ADR that isn't committed excuses a violation in the commit's check · todo · S · agent · low
+- Touches: work/SaaSAllTheThings: framework/tools/check.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: write an accepted ADR with an `Exception:` line, leave it unstaged, and commit the code that breaks the rule → expected: the commit is refused / actual: it passes, since the check reads `adr/` from the working tree
+- Found in: T372
 - Brief: Scope › Planned framework changes
 
 ### B90 · App-Director: a model can rewrite the check it is tested with, and setup reads a broken OpenClaw config as empty · done · S · agent · med
