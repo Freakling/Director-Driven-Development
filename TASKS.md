@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T383 · B86 · R11
+**Next IDs:** T384 · B88 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -206,7 +206,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 - Stories: -
 
-### B84 · App-Director: a push to main, a tag or a release combined with some commands doesn't ask · todo · S · agent · med
+### B84 · App-Director: a push to main, a tag or a release combined with some commands doesn't ask · in-progress 2026-12-24 · S · agent · med
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `git push origin main; bash -c "echo hi"`, `git tag v2 && echo $(date)` or `gh release create v2 --notes "$(cat n.md)"` → expected: it asks, as for `git push origin main` alone / actual: it passes, since each reading of the command clears what an earlier reading wanted to ask
 - Found in: T367, confirmed against 1.17.1
@@ -217,6 +217,25 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Repro: run onboarding in a project whose hooks are already loaded and that has no `director/` → expected: the folder and its README are made / actual: the guard blocks both (from reading; the guard's answer to `mkdir -p director` is confirmed)
 - Found in: T367
 - Brief: Scope › Framework features
+
+### B86 · App-Director: a session in OpenClaw can change another framework's plugin · proposed · S · agent · med
+- Touches: work/App-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
+- Repro: with the App-Director and Godot-Director plugins in one gateway, have a session in an App-Director project edit a file in OpenClaw's `extensions/godot-director` → expected: refused, as for `extensions/app-director` / actual: allowed (from reading the code, not reproduced)
+- Found in: T368
+- Brief: Scope › Planned framework changes
+
+### B87 · Godot-Director: an upgrade adds a second heading to .gitignore and .gitattributes · proposed · XS · agent · low
+- Touches: work/Godot-Director: install.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: upgrade a game whose `.gitignore` has the `# Godot Director` lines to a version that adds one → expected: the line goes under the existing heading, as in App-Director / actual: a second heading is added
+- Found in: T368
+- Brief: Scope › Framework features
+
+### T383 · Godot-Director: the assistant can't read the file with Godot's export passwords · proposed · S · agent
+- Depends on: T371
+- Touches: work/Godot-Director: framework/.claude/settings.json, framework/.openclaw/plugin/core.js, selftest.sh, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
+- Done when: reading `.godot/export_credentials.cfg` is refused in Claude Code and OpenClaw, and an export still works (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
 
 ### T382 · Merging a pull request asks first, in all three frameworks · proposed · S · agent
 - Depends on: T371, T378
