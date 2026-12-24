@@ -2106,7 +2106,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: -
 - Stories: -
 
-### B80 · App-Director: a shell command can change files in director/ · proposed · S · agent · med
+### B80 · App-Director: a shell command can change files in director/ · in-progress 2026-12-24 · S · agent · med
+- PRs: App-Director #59 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md
 - Repro: in an app, give the command guard `rm -rf director/x` → expected: refused, as a write there with the file tools is / actual: it passes, in Claude Code and in OpenClaw
 - Found in: T356
