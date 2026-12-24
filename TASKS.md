@@ -132,6 +132,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T370 · Godot-Director: one onboarding for both assistants, tried on a throwaway project · in-progress 2026-12-24 · M · agent
+- PRs: Godot-Director #58 (open)
 - Depends on: T369
 - Touches: work/Godot-Director: ONBOARDING.md, README.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: onboarding detects the assistants, has the user confirm them, and ends when the doctor finds nothing to fix (check) · one item goes from onboarding to an approved commit in Claude Code and in OpenClaw on a throwaway project (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -216,6 +217,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · in-progress 2026-12-24 · S · agent · low
+- PRs: App-Director #61 (open)
 - Touches: work/App-Director and work/Godot-Director: ONBOARDING.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: run onboarding in a project whose hooks are already loaded and that has no `director/` → expected: the folder and its README are made / actual: the guard blocks both (from reading; the guard's answer to `mkdir -p director` is confirmed)
 - Found in: T367
@@ -241,6 +243,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B89 · A write inside a substitution gets past the guards of director/ and .git · in-progress 2026-12-24 · M · agent · med
+- PRs: App-Director #61 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, and work/Godot-Director: framework/.claude/hooks/guard-git.sh; both: selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `echo $(rm director/notes.md)` or `echo $(cp x .git/config)` → expected: refused, as without the substitution / actual: it passes in both frameworks
 - Found in: T368
@@ -260,7 +263,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368
 - Brief: Scope › Planned framework changes
 
-### B87 · Godot-Director: an upgrade adds a second heading to .gitignore and .gitattributes · todo · XS · agent · low
+### B87 · Godot-Director: an upgrade adds a second heading to .gitignore and .gitattributes · in-progress 2026-12-24 · XS · agent · low
 - Touches: work/Godot-Director: install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: upgrade a game whose `.gitignore` has the `# Godot Director` lines to a version that adds one → expected: the line goes under the existing heading, as in App-Director / actual: a second heading is added
 - Found in: T368
