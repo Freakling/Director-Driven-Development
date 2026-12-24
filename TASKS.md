@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B95 · R11
+**Next IDs:** T385 · B96 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -252,6 +252,12 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: work/App-Director and work/Godot-Director: framework/tools/records.sh, framework/.githooks/commit-msg, framework/.claude/hooks/guard-protected.sh, guard-commands.sh and guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) remove TASKS.md once its items are done or proposed, commit, and add it back with new `todo` items; (2) change a `proposed` item's text on a branch while main makes it `todo`, and merge without a conflict; (3) write `.app-director/state/records/S1.approval` in another worktree with the file tool; (4) `cd .app-director/state && cp x records/S1.approval`; (5) `if git fetch; then git cherry-pick abc123; fi`; (6) `bash <<'E'` with `bash tools/rec*.sh approve S1` as its body; (7) remove record-paths.sh and edit the decisions → expected: refused / actual: they pass, traced in the code and not yet run in these two
 - Found in: T372, whose fixes are the reference
+- Brief: Scope › Planned framework changes
+
+### B95 · All three frameworks: the prototype procedure doesn't say how to open a prototype's session in OpenClaw · todo · S · agent · low
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: procedures/prototype.md, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: in OpenClaw, ask for `/prototype quick-add` and follow Start, step 4 → expected: the steps to talk to an agent in the new folder / actual: it names Claude Code only, and the plugin refuses a session started in another folder
+- Found in: T364
 - Brief: Scope › Planned framework changes
 
 ### B93 · SaaSAllTheThings: an accepted ADR that isn't committed excuses a violation in the commit's check · todo · S · agent · low
