@@ -234,7 +234,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368's review, reproduced on 8dcc672 (1.17.1 and B84); the smaller gaps its fixes closed in Godot-Director were reproduced there too
 - Brief: Scope › Planned framework changes
 
-### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · todo · S · agent · low
+### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · in-progress 2026-12-24 · S · agent · low
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
@@ -247,7 +247,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T375, whose fix is the reference
 - Brief: Scope › Planned framework changes
 
-### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · todo · M · agent · med
+### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · in-progress 2026-12-24 · M · agent · med
 - Note: also fix `loadblobs` in records.sh, where awk on Git Bash drops the CR of a CRLF file and the gate then reads the next file as part of it (`BINMODE = 1`); the reference is SaaSAllTheThings ee2dbd4
 - Touches: work/App-Director and work/Godot-Director: framework/tools/records.sh, framework/.githooks/commit-msg, framework/.claude/hooks/guard-protected.sh, guard-commands.sh and guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) remove TASKS.md once its items are done or proposed, commit, and add it back with new `todo` items; (2) change a `proposed` item's text on a branch while main makes it `todo`, and merge without a conflict; (3) write `.app-director/state/records/S1.approval` in another worktree with the file tool; (4) `cd .app-director/state && cp x records/S1.approval`; (5) `if git fetch; then git cherry-pick abc123; fi`; (6) `bash <<'E'` with `bash tools/rec*.sh approve S1` as its body; (7) remove record-paths.sh and edit the decisions → expected: refused / actual: they pass, traced in the code and not yet run in these two
@@ -332,7 +332,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: ad hoc, after 1.17.0
 - Brief: Scope › Planned framework changes
 
-### T364 · Docs follow App-Director 1.17.2, with OpenClaw · todo · M · agent
+### T364 · Docs follow App-Director 1.17.2, with OpenClaw · in-progress 2026-12-24 · M · agent
 - Depends on: T384
 - Touches: frameworks.lock, docs/**/*.md (the App-Director links, installing, the App-Director page, troubleshooting)
 - Done when: `frameworks.lock` and every App-Director link are at v1.17.2 (check) · the pages say how to install App-Director for OpenClaw, run the doctor and approve a summary there, and that it's tested on Windows (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
