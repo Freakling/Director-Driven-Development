@@ -164,13 +164,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T374 · SaaSAllTheThings: actions that publish ask first, and shell commands stay out of `director/` · in-progress 2026-12-24 · M · agent
+- PRs: SaaSAllTheThings #53 (open)
 - Depends on: T372
 - Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a push to main, a tag, a GitHub release and a change of git's settings each ask the director first, and reading them or pushing another branch doesn't (test) · a shell command that writes, moves or deletes in `director/` is blocked, also for a project in Windows' temp folder, and reading there passes (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T375 · SaaSAllTheThings installs for OpenClaw, with a plugin for the rules, guards and approvals · todo · L · agent
+### T375 · SaaSAllTheThings installs for OpenClaw, with a plugin for the rules, guards and approvals · in-progress 2026-12-24 · L · agent
 - Depends on: T373, T374
 - Touches: work/SaaSAllTheThings: install.sh, framework/.openclaw/plugin/ (new), tests/openclaw-plugin.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: the installer takes the assistants to install for (Claude Code by default) and copies the skills for OpenClaw from their one source (test) · in a SaaSAllTheThings project the plugin adds `AGENTS.md`, the rules and the skill triggers, runs the same guard scripts and records a typed approval, and it leaves other projects alone, those of the other two frameworks included (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
