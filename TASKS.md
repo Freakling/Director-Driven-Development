@@ -207,6 +207,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### B84 · App-Director: a push to main, a tag or a release combined with some commands doesn't ask · in-progress 2026-12-24 · S · agent · med
+- PRs: App-Director #61 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `git push origin main; bash -c "echo hi"`, `git tag v2 && echo $(date)` or `gh release create v2 --notes "$(cat n.md)"` → expected: it asks, as for `git push origin main` alone / actual: it passes, since each reading of the command clears what an earlier reading wanted to ask
 - Found in: T367, confirmed against 1.17.1
