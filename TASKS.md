@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T363 · B82 · R11
+**Next IDs:** T365 · B82 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -83,6 +83,19 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 - PRs: App-Director #59 (open)
 - Note: the trial ran in both assistants, in OpenClaw with a local 9B model through the override; the director accepted the result on 2026-12-24.
+
+### T363 · Release App-Director 1.17.0 · in-progress 2026-12-24 · S · agent
+- PRs: App-Director #59 (open)
+- Depends on: T362
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+
+### T364 · Docs follow App-Director 1.17.0, with OpenClaw · todo · M · agent
+- Depends on: T363
+- Touches: frameworks.lock, docs/**/*.md (the App-Director links, installing, the App-Director page, troubleshooting)
+- Done when: `frameworks.lock` and every App-Director link are at v1.17.0 (check) · the pages say how to install App-Director for OpenClaw, run the doctor and approve a summary there, and that it's tested on Windows (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Framework features
 
 ### B5 · The Claude Code allow-list lets the agent run any code without a prompt (A01:2025 Broken Access Control) · done 2026-10-29 · S · agent · med
 - Touches: .claude/settings.json, selftest.sh
