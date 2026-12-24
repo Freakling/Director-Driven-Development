@@ -91,56 +91,56 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Done when: the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 
-### T365 · Godot-Director: a commit gate for records and the director's approval · in-progress 2026-12-24 · L · agent
-- PRs: Godot-Director #58 (open)
+### T365 · Godot-Director: a commit gate for records and the director's approval · done · L · agent
+- PRs: Godot-Director #58 (merged)
 - Depends on: -
 - Touches: work/Godot-Director: framework/tools/records.sh (new), framework/.githooks/pre-commit, framework/.githooks/commit-msg (new), framework/.claude/hooks/record-approval.sh (new), framework/.claude/hooks/record-watch.sh (new), framework/.claude/hooks/record-paths.sh (new), guard-protected.sh and guard-git.sh, framework/.claude/settings.json, framework/tools/setup-clone.sh, project/tools/check.cfg, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a commit that changes the GDD, the decisions, a confirmed user story where the game keeps them, or an item's status or outcomes is refused unless the director approved a summary with exactly those lines, as in App-Director (test) · only a message that is nothing but an approval word, or the question dialog's Approve option, records an approval, and any other message withdraws one that isn't committed yet (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T366 · Godot-Director: `proposed` items, and the procedures write records through the approved summary · in-progress 2026-12-24 · M · agent
-- PRs: Godot-Director #58 (open)
+### T366 · Godot-Director: `proposed` items, and the procedures write records through the approved summary · done · M · agent
+- PRs: Godot-Director #58 (merged)
 - Depends on: T365
 - Touches: work/Godot-Director: framework/.godot-director/rules.md, framework/.godot-director/tasks.md, framework/.godot-director/procedures/*.md, framework/.claude/agents/*.md, project/tools/check.cfg, ONBOARDING.md, README.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: an item the assistant files by itself is `proposed` and no procedure picks it, with the bugs rule and its setting as in App-Director (check) · every procedure that writes records from a conversation registers a summary, shows its lines and waits for the approval (check) · the CHANGELOG has the upgrade steps for the hooks, the git hook and the settings, and the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T367 · Godot-Director: actions that publish ask first, and shell commands stay out of `director/` · in-progress 2026-12-24 · M · agent
-- PRs: Godot-Director #58 (open)
+### T367 · Godot-Director: actions that publish ask first, and shell commands stay out of `director/` · done · M · agent
+- PRs: Godot-Director #58 (merged)
 - Depends on: T365
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a push to main, a tag, a GitHub release and a change of git's settings each ask the director first, and reading them or pushing another branch doesn't (test) · a shell command that writes, moves or deletes in `director/` is blocked, also for a project in Windows' temp folder, and reading there passes (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T368 · Godot-Director installs for OpenClaw, with a plugin for the rules, guards and approvals · in-progress 2026-12-24 · L · agent
-- PRs: Godot-Director #58 (open)
+### T368 · Godot-Director installs for OpenClaw, with a plugin for the rules, guards and approvals · done · L · agent
+- PRs: Godot-Director #58 (merged)
 - Depends on: T366, T367
 - Touches: work/Godot-Director: install.sh, framework/.openclaw/plugin/ (new), tests/openclaw-plugin.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: the installer takes the assistants to install for (Claude Code by default) and copies the skills for OpenClaw from their one source (test) · in a Godot-Director project the plugin adds `AGENTS.md`, the rules and the skill triggers, runs the same guard scripts and records a typed approval, and it leaves other projects alone, those of the other two frameworks included (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T369 · Godot-Director: the three agents, the doctor and the model test in OpenClaw · in-progress 2026-12-24 · M · agent
-- PRs: Godot-Director #58 (open)
+### T369 · Godot-Director: the three agents, the doctor and the model test in OpenClaw · done · M · agent
+- PRs: Godot-Director #58 (merged)
 - Depends on: T368
 - Touches: work/Godot-Director: framework/.openclaw/setup.mjs, doctor.mjs, qualify.mjs and openclaw.mjs (new), framework/.godot-director/rules.md, framework/.godot-director/procedures/design.md, next-task.md and refresh-model-sizing.md, project/AGENTS.md, tests/openclaw-scripts.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: setup makes the builder, the reviewer and the researcher as OpenClaw agents, and the last two can't write (test) · the doctor names each problem with its fix, Godot itself included, and tests a model on this framework's own procedures; a model that fails can't change files unless the user overrides it (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T370 · Godot-Director: one onboarding for both assistants, tried on a throwaway project · in-progress 2026-12-24 · M · agent
-- PRs: Godot-Director #58 (open)
+### T370 · Godot-Director: one onboarding for both assistants, tried on a throwaway project · done · M · agent
+- PRs: Godot-Director #58 (merged)
 - Depends on: T369
 - Touches: work/Godot-Director: ONBOARDING.md, README.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: onboarding detects the assistants, has the user confirm them, and ends when the doctor finds nothing to fix (check) · one item goes from onboarding to an approved commit in Claude Code and in OpenClaw on a throwaway project (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T371 · Release Godot-Director 4.11.0 · in-progress 2026-12-24 · S · agent
-- PRs: Godot-Director #58 (open)
+### T371 · Release Godot-Director 4.11.0 · done · S · agent
+- PRs: Godot-Director #58 (merged)
 - Depends on: T370
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T365 to T370, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -217,8 +217,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T367, confirmed against 1.17.1
 - Brief: Scope › Planned framework changes
 
-### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · in-progress 2026-12-24 · S · agent · low
-- PRs: App-Director #61 (merged), Godot-Director #58 (open)
+### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · done · S · agent · low
+- PRs: App-Director #61 (merged), Godot-Director #58 (merged)
 - Touches: work/App-Director and work/Godot-Director: ONBOARDING.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: run onboarding in a project whose hooks are already loaded and that has no `director/` → expected: the folder and its README are made / actual: the guard blocks both (from reading; the guard's answer to `mkdir -p director` is confirmed)
 - Found in: T367
@@ -244,8 +244,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T369, where Godot-Director's version refuses both
 - Brief: Scope › Planned framework changes
 
-### B89 · A write inside a substitution gets past the guards of director/ and .git · in-progress 2026-12-24 · M · agent · med
-- PRs: App-Director #61 (merged), Godot-Director #58 (open)
+### B89 · A write inside a substitution gets past the guards of director/ and .git · done · M · agent · med
+- PRs: App-Director #61 (merged), Godot-Director #58 (merged)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, and work/Godot-Director: framework/.claude/hooks/guard-git.sh; both: selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `echo $(rm director/notes.md)` or `echo $(cp x .git/config)` → expected: refused, as without the substitution / actual: it passes in both frameworks
 - Found in: T368
@@ -266,8 +266,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368
 - Brief: Scope › Planned framework changes
 
-### B87 · Godot-Director: an upgrade adds a second heading to .gitignore and .gitattributes · in-progress 2026-12-24 · XS · agent · low
-- PRs: Godot-Director #58 (open)
+### B87 · Godot-Director: an upgrade adds a second heading to .gitignore and .gitattributes · done · XS · agent · low
+- PRs: Godot-Director #58 (merged)
 - Touches: work/Godot-Director: install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: upgrade a game whose `.gitignore` has the `# Godot Director` lines to a version that adds one → expected: the line goes under the existing heading, as in App-Director / actual: a second heading is added
 - Found in: T368
