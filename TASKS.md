@@ -219,13 +219,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T367
 - Brief: Scope › Framework features
 
-### B86 · App-Director: a session in OpenClaw can change another framework's plugin · proposed · S · agent · med
+### B86 · App-Director: a session in OpenClaw can change another framework's plugin · todo · S · agent · med
 - Touches: work/App-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: with the App-Director and Godot-Director plugins in one gateway, have a session in an App-Director project edit a file in OpenClaw's `extensions/godot-director` → expected: refused, as for `extensions/app-director` / actual: allowed (from reading the code, not reproduced)
 - Found in: T368
 - Brief: Scope › Planned framework changes
 
-### B87 · Godot-Director: an upgrade adds a second heading to .gitignore and .gitattributes · proposed · XS · agent · low
+### B87 · Godot-Director: an upgrade adds a second heading to .gitignore and .gitattributes · todo · XS · agent · low
 - Touches: work/Godot-Director: install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: upgrade a game whose `.gitignore` has the `# Godot Director` lines to a version that adds one → expected: the line goes under the existing heading, as in App-Director / actual: a second heading is added
 - Found in: T368
