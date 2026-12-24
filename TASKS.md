@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T384 · B88 · R11
+**Next IDs:** T384 · B90 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -116,15 +116,16 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T368 · Godot-Director installs for OpenClaw, with a plugin for the rules, guards and approvals · in-progress 2026-12-24 · L · agent
+- PRs: Godot-Director #58 (open)
 - Depends on: T366, T367
 - Touches: work/Godot-Director: install.sh, framework/.openclaw/plugin/ (new), tests/openclaw-plugin.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: the installer takes the assistants to install for (Claude Code by default) and copies the skills for OpenClaw from their one source (test) · in a Godot-Director project the plugin adds `AGENTS.md`, the rules and the skill triggers, runs the same guard scripts and records a typed approval, and it leaves other projects alone, those of the other two frameworks included (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T369 · Godot-Director: the three agents, the doctor and the model test in OpenClaw · todo · M · agent
+### T369 · Godot-Director: the three agents, the doctor and the model test in OpenClaw · in-progress 2026-12-24 · M · agent
 - Depends on: T368
-- Touches: work/Godot-Director: framework/.openclaw/setup.mjs, doctor.mjs, qualify.mjs and openclaw.mjs (new), framework/.godot-director/procedures/next-task.md and refresh-model-sizing.md, project/AGENTS.md, tests/openclaw-scripts.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
+- Touches: work/Godot-Director: framework/.openclaw/setup.mjs, doctor.mjs, qualify.mjs and openclaw.mjs (new), framework/.godot-director/rules.md, framework/.godot-director/procedures/design.md, next-task.md and refresh-model-sizing.md, project/AGENTS.md, tests/openclaw-scripts.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: setup makes the builder, the reviewer and the researcher as OpenClaw agents, and the last two can't write (test) · the doctor names each problem with its fix, Godot itself included, and tests a model on this framework's own procedures; a model that fails can't change files unless the user overrides it (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
@@ -219,7 +220,19 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T367
 - Brief: Scope › Framework features
 
-### B86 · App-Director: a session in OpenClaw can change another framework's plugin · todo · S · agent · med
+### B88 · App-Director: ways past the guards and the approval in OpenClaw, and writes into .git in both assistants · in-progress 2026-12-24 · M · agent · high
+- Touches: work/App-Director: framework/.openclaw/plugin/core.js, framework/.claude/hooks/guard-commands.sh and guard-protected.sh, tests/openclaw-plugin.mjs, selftest.sh, README.md, framework/.app-director/rules.md, CHANGELOG.md, TASKS.md
+- Repro: in OpenClaw, run `bash "$R" "$A" S7 --hook --word ok --by prompt` with `R=tools/records.sh` and `A=approve` in the exec call's `env`; or write `.git/hooks/pre-commit` with a file tool or `cp`, in Claude Code too → expected: refused / actual: it runs, so an approval is forged or the commit gate is gone
+- Found in: T368's review, reproduced on 8dcc672 (1.17.1 and B84); the smaller gaps its fixes closed in Godot-Director were reproduced there too
+- Brief: Scope › Planned framework changes
+
+### B89 · A write inside a substitution gets past the guards of director/ and .git · todo · S · agent · med
+- Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, and work/Godot-Director: framework/.claude/hooks/guard-git.sh; both: selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: give the guard `echo $(rm director/notes.md)` or `echo $(cp x .git/config)` → expected: refused, as without the substitution / actual: it passes in both frameworks
+- Found in: T368
+- Brief: Scope › Planned framework changes
+
+### B86 · App-Director: a session in OpenClaw can change another framework's plugin · in-progress 2026-12-24 · S · agent · med
 - Touches: work/App-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: with the App-Director and Godot-Director plugins in one gateway, have a session in an App-Director project edit a file in OpenClaw's `extensions/godot-director` → expected: refused, as for `extensions/app-director` / actual: allowed (from reading the code, not reproduced)
 - Found in: T368
