@@ -206,13 +206,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 - Stories: -
 
-### B84 · App-Director: a push to main, a tag or a release combined with some commands doesn't ask · proposed · S · agent · med
+### B84 · App-Director: a push to main, a tag or a release combined with some commands doesn't ask · todo · S · agent · med
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `git push origin main; bash -c "echo hi"`, `git tag v2 && echo $(date)` or `gh release create v2 --notes "$(cat n.md)"` → expected: it asks, as for `git push origin main` alone / actual: it passes, since each reading of the command clears what an earlier reading wanted to ask
 - Found in: T367, confirmed against 1.17.1
 - Brief: Scope › Planned framework changes
 
-### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · proposed · S · agent · low
+### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · todo · S · agent · low
 - Touches: work/App-Director and work/Godot-Director: ONBOARDING.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: run onboarding in a project whose hooks are already loaded and that has no `director/` → expected: the folder and its README are made / actual: the guard blocks both (from reading; the guard's answer to `mkdir -p director` is confirmed)
 - Found in: T367
