@@ -148,13 +148,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T372 · SaaSAllTheThings: a commit gate for records and the director's approval · in-progress 2026-12-24 · L · agent
+- PRs: SaaSAllTheThings #53 (open)
 - Depends on: -
 - Touches: work/SaaSAllTheThings: framework/tools/records.sh (new), framework/.githooks/pre-commit, framework/.githooks/commit-msg (new), framework/.claude/hooks/record-approval.sh (new), framework/.claude/hooks/record-watch.sh (new), framework/.claude/hooks/record-paths.sh (new), guard-authority.sh and guard-commands.sh, framework/.claude/settings.json, framework/tools/setup-clone.sh, project/tools/check.cfg, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a commit that changes the PRD, the decisions, an ADR, a confirmed user story, or an item's status or outcomes is refused unless the director approved a summary with exactly those lines, as in App-Director (test) · only a message that is nothing but an approval word, or the question dialog's Approve option, records an approval, and any other message withdraws one that isn't committed yet (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T373 · SaaSAllTheThings: `proposed` items, and the procedures write records through the approved summary · todo · M · agent
+### T373 · SaaSAllTheThings: `proposed` items, and the procedures write records through the approved summary · in-progress 2026-12-24 · M · agent
 - Depends on: T372
 - Touches: work/SaaSAllTheThings: framework/.satt/rules.md, framework/.satt/tasks.md, framework/.satt/procedures/*.md, framework/.claude/agents/*.md, project/tools/check.cfg, ONBOARDING.md, README.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: an item the assistant files by itself is `proposed` and no procedure picks it, with the bugs rule and its setting as in App-Director (check) · every procedure that writes records from a conversation registers a summary, shows its lines and waits for the approval (check) · the CHANGELOG has the upgrade steps for the hooks, the git hook and the settings, and the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -238,6 +239,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · todo · M · agent · med
+- Note: also fix `loadblobs` in records.sh, where awk on Git Bash drops the CR of a CRLF file and the gate then reads the next file as part of it (`BINMODE = 1`); the reference is SaaSAllTheThings ee2dbd4
 - Touches: work/App-Director and work/Godot-Director: framework/tools/records.sh, framework/.githooks/commit-msg, framework/.claude/hooks/guard-protected.sh, guard-commands.sh and guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) remove TASKS.md once its items are done or proposed, commit, and add it back with new `todo` items; (2) change a `proposed` item's text on a branch while main makes it `todo`, and merge without a conflict; (3) write `.app-director/state/records/S1.approval` in another worktree with the file tool; (4) `cd .app-director/state && cp x records/S1.approval`; (5) `if git fetch; then git cherry-pick abc123; fi`; (6) `bash <<'E'` with `bash tools/rec*.sh approve S1` as its body; (7) remove record-paths.sh and edit the decisions → expected: refused / actual: they pass, traced in the code and not yet run in these two
 - Found in: T372, whose fixes are the reference
