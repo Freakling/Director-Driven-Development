@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B91 · R11
+**Next IDs:** T385 · B92 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -228,7 +228,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368's review, reproduced on 8dcc672 (1.17.1 and B84); the smaller gaps its fixes closed in Godot-Director were reproduced there too
 - Brief: Scope › Planned framework changes
 
-### B90 · App-Director: a model can rewrite the check it is tested with, and setup reads a broken OpenClaw config as empty · todo · S · agent · med
+### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · todo · S · agent · low
+- Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
+- Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
+- Found in: B89 and T367
+- Brief: Scope › Planned framework changes
+
+### B90 · App-Director: a model can rewrite the check it is tested with, and setup reads a broken OpenClaw config as empty · in-progress 2026-12-24 · S · agent · med
 - Touches: work/App-Director: framework/.openclaw/plugin/core.js, setup.mjs and qualify.mjs, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
 - Repro: in the doctor's model test, have the model write `tools/check.sh` and run it; or run `setup.mjs --apply` with a config OpenClaw can't read → expected: the write is refused, and setup stops and says why / actual: both go through (from reading the code, not reproduced)
 - Found in: T369, where Godot-Director's version refuses both
