@@ -156,13 +156,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T373 · SaaSAllTheThings: `proposed` items, and the procedures write records through the approved summary · in-progress 2026-12-24 · M · agent
+- PRs: SaaSAllTheThings #53 (open)
 - Depends on: T372
 - Touches: work/SaaSAllTheThings: framework/.satt/rules.md, framework/.satt/tasks.md, framework/.satt/procedures/*.md, framework/.claude/agents/*.md, project/tools/check.cfg, ONBOARDING.md, README.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: an item the assistant files by itself is `proposed` and no procedure picks it, with the bugs rule and its setting as in App-Director (check) · every procedure that writes records from a conversation registers a summary, shows its lines and waits for the approval (check) · the CHANGELOG has the upgrade steps for the hooks, the git hook and the settings, and the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T374 · SaaSAllTheThings: actions that publish ask first, and shell commands stay out of `director/` · todo · M · agent
+### T374 · SaaSAllTheThings: actions that publish ask first, and shell commands stay out of `director/` · in-progress 2026-12-24 · M · agent
 - Depends on: T372
 - Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a push to main, a tag, a GitHub release and a change of git's settings each ask the director first, and reading them or pushing another branch doesn't (test) · a shell command that writes, moves or deletes in `director/` is blocked, also for a project in Windows' temp folder, and reading there passes (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
