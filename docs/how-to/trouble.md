@@ -43,7 +43,7 @@ You can always say what you want in plain words, such as "Do the next task". The
 
 ### Something is wrong in OpenClaw
 
-Run `node .openclaw/doctor.mjs` in your app's folder. It looks through the OpenClaw setup and tells you what is wrong and how to fix it. If OpenClaw runs under a Windows account of its own, run it in that account. The setup itself is in [Set it up for OpenClaw](start.md#set-it-up-for-openclaw).
+Run `node .openclaw/doctor.mjs` in your app's folder. It looks through the OpenClaw setup and tells you what is wrong and how to fix it. If OpenClaw runs under a Windows account of its own, run it in that account. The setup itself is in [Set it up for OpenClaw](../openclaw.md#set-it-up).
 
 | What you see | What to do |
 |---|---|

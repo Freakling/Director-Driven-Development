@@ -110,6 +110,7 @@ nav:
       - App-Director: frameworks/app-director.md
       - Godot-Director: frameworks/godot-director.md
       - SaaSAllTheThings: frameworks/saasallthethings.md
+  - OpenClaw: openclaw.md
   - Examples:
       - examples/index.md
       - "Game: PKSEI": examples/pksei.md

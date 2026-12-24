@@ -45,13 +45,7 @@ The pre-commit hook also runs [`tools/records.sh`](https://github.com/Freakling/
 
 Onboarding finds the assistants on your machine and has you confirm which ones work on the app: Claude Code, OpenClaw, both, or `none` for the tool-neutral core alone, which other assistants use through `AGENTS.md`. App-Director is built and tested on Claude Code, and on OpenClaw on Windows.
 
-| | Claude Code | OpenClaw |
-|---|---|---|
-| What onboarding sets up | Skills, subagents, hooks and permissions in `.claude/` | The same skills in `.agents/skills/` and a plugin in `.openclaw/`, then, outside your project, the installed plugin and four agents in OpenClaw: the one you talk to, a builder, a reviewer and a researcher |
-| Before the first build | Restart Claude Code | Add the app to OpenClaw, restart it, and test your models: [set it up for OpenClaw](../how-to/start.md#set-it-up-for-openclaw) |
-| Model sizing | `Model sizing` in `AGENTS.md` | Its own block, `Model sizing for OpenClaw`, with `provider/model` entries |
-
-In OpenClaw the plugin gives each session of the project's agents `AGENTS.md`, the rules and when to use each skill, and runs the same guard scripts as Claude Code on commands and file changes, subagents included. A guard that can't run blocks the call. The plugin also refuses reading credential files, typing into a running command or your terminal, scheduled commands, sessions started outside the project and changes to OpenClaw's own setup. The reviewer and the researcher only read. Your other agents in OpenClaw aren't affected. What OpenClaw keeps on your machine outside the repository, and how to remove it, is in [`PRIVACY.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/PRIVACY.md).
+Claude Code needs no setup beyond the install. OpenClaw does: [Working in OpenClaw](../openclaw.md) explains what we set up there, why, and how.
 
 ### What asks you first
 
@@ -64,15 +58,6 @@ In Claude Code and OpenClaw the command guard asks you each time before these, a
 - a change of git's settings.
 
 The same guard refuses shell commands that write, move or delete files in `director/`, your own folder, or in `.git`. Reading and copying from `director/` work. It is a safety net, not a lock.
-
-### What stays in Claude Code
-
-- The check when the agent ends its turn. In OpenClaw the check runs from the git hooks and the build.
-- The notice of a newer release, and the list of processes an ended session left behind.
-- The notice right after a tool call that left record lines no approval covers. In OpenClaw the commit still refuses them.
-- Approving through a question dialog.
-
-The plugin's guard for OpenClaw's own setup reads the command's text, so a command that hides the name gets past it, and OpenClaw's own approvals are the second line.
 
 ## The time limits
 
@@ -90,7 +75,7 @@ The OWASP Top 10 (2025), and the OWASP API Security Top 10 (2023) for an app tha
 
 **Start here: write your product brief.** The README opens its install with this step. Before you install, describe the app in your own words in a copy of the [product brief template](https://github.com/Freakling/App-Director/blob/v1.17.2/project/product/director-brief.md), saved as `product/director-brief.md` in your app, and fill in what you know. Then install: onboarding reads your brief and asks only what you left open. More in [write it down first](../how-to/start.md#write-it-down-first).
 
-You need git with no uncommitted changes, bash (on Windows it comes with Git for Windows) and [gitleaks](https://github.com/gitleaks/gitleaks#installing) 8.18.0 or newer, except 8.19.0, which can't scan. Every option installs the latest release, tagged `v` followed by its version, not `main`. With OpenClaw, [a few more steps](../how-to/start.md#set-it-up-for-openclaw) follow the install.
+You need git with no uncommitted changes, bash (on Windows it comes with Git for Windows) and [gitleaks](https://github.com/gitleaks/gitleaks#installing) 8.18.0 or newer, except 8.19.0, which can't scan. Every option installs the latest release, tagged `v` followed by its version, not `main`. With OpenClaw, [a few more steps](../openclaw.md#set-it-up) follow the install.
 
 === "Skill"
 

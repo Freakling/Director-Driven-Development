@@ -160,3 +160,17 @@ code, kbd, pre { font-family: "IBM Plex Mono", ui-monospace, monospace; }
   flex-wrap: wrap;
 }
 .takeaway .url { font-family: "IBM Plex Mono", monospace; font-weight: 500; color: var(--text-muted); }
+
+/* A figure of boxes from top to bottom, with a line of text between them */
+.ddd-flow { margin: 1.2rem 0; }
+.ddd-flow p { margin: 0; }
+.ddd-flow__box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.9rem 1rem; }
+.ddd-flow__box--you { background: var(--card-highlight); border: 2px solid var(--accent); text-align: center; }
+.ddd-flow__box strong { display: block; }
+.md-typeset .ddd-flow__title { font-weight: 800; margin-bottom: 0.7rem; }
+.ddd-flow__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
+.ddd-flow__row + .ddd-flow__row { margin-top: 0.6rem; }
+.ddd-flow__row > div { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-tag); padding: 0.6rem 0.8rem; color: var(--text-muted); font-size: 0.74rem; line-height: 1.45; }
+.ddd-flow__row strong { color: var(--text); font-size: 0.8rem; }
+.ddd-flow__arrow { text-align: center; color: var(--text-muted); font-size: 0.72rem; padding: 0.35rem 0; }
+.ddd-flow__arrow::after { content: "\2193"; display: block; color: var(--accent); font-size: 1.1rem; line-height: 1; }
