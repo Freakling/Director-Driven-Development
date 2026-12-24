@@ -217,7 +217,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · in-progress 2026-12-24 · S · agent · low
-- PRs: App-Director #61 (open)
+- PRs: App-Director #61 (open), Godot-Director #58 (open)
 - Touches: work/App-Director and work/Godot-Director: ONBOARDING.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: run onboarding in a project whose hooks are already loaded and that has no `director/` → expected: the folder and its README are made / actual: the guard blocks both (from reading; the guard's answer to `mkdir -p director` is confirmed)
 - Found in: T367
@@ -244,7 +244,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B89 · A write inside a substitution gets past the guards of director/ and .git · in-progress 2026-12-24 · M · agent · med
-- PRs: App-Director #61 (open)
+- PRs: App-Director #61 (open), Godot-Director #58 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, and work/Godot-Director: framework/.claude/hooks/guard-git.sh; both: selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `echo $(rm director/notes.md)` or `echo $(cp x .git/config)` → expected: refused, as without the substitution / actual: it passes in both frameworks
 - Found in: T368
@@ -266,6 +266,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B87 · Godot-Director: an upgrade adds a second heading to .gitignore and .gitattributes · in-progress 2026-12-24 · XS · agent · low
+- PRs: Godot-Director #58 (open)
 - Touches: work/Godot-Director: install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: upgrade a game whose `.gitignore` has the `# Godot Director` lines to a version that adds one → expected: the line goes under the existing heading, as in App-Director / actual: a second heading is added
 - Found in: T368
