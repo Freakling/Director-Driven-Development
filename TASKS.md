@@ -43,7 +43,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T358 · Typing the approval word approves a records summary in OpenClaw · todo · M · agent
+### T358 · Typing the approval word approves a records summary in OpenClaw · in-progress 2026-12-24 · M · agent
+- PRs: App-Director #59 (open)
 - Depends on: T356
 - Touches: work/App-Director: framework/.openclaw/, framework/tools/records.sh, framework/.app-director/procedures/design.md, selftest.sh, CHANGELOG.md
 - Done when: the director's own typed approval is recorded, and a message from a subagent, a schedule or another session never is (test) · any other message withdraws an unused approval, as in Claude Code (test)
