@@ -205,7 +205,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 - Stories: -
 
-### T381 · Release App-Director 1.17.1 · todo · S · agent
+### T381 · Release App-Director 1.17.1 · in-progress 2026-12-24 · S · agent
+- PRs: App-Director #60 (open)
 - Depends on: B82, B83
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B82 and B83, the bundle is merged and `tools/work-release.sh` has tagged and published it
