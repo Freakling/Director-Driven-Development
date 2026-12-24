@@ -203,7 +203,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 - Stories: -
 
-### B83 · App-Director: five ways past the approval gate for records, or a false block by it · proposed · M · agent · med
+### B83 · App-Director: five ways past the approval gate for records, or a false block by it · todo · M · agent · med
 - Touches: work/App-Director: framework/tools/records.sh, framework/.claude/hooks/record-paths.sh, framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) commit the deletion of `tools/check.cfg`, then add it back with `bugs = all`; (2) put a form feed before `[records]` in it; (3) run `timeout 60 bash tools/rec*.sh approve S1 ...`, the same without `bash`, or with `record{s..s}.sh`; (4) set the brief's path to `product/./brief.md`; (5) run `bash -n tools/*.sh` → expected: 1 to 4 are refused or judged as usual, and 5 passes / actual: 1 to 4 switch the gate off or forge an approval, and 5 is blocked
 - Found in: T365's review, by reading; not run in App-Director
