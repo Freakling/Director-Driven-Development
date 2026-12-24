@@ -51,33 +51,38 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T359 · Builder, reviewer and researcher as OpenClaw agents · todo · M · agent
+### T359 · Builder, reviewer and researcher as OpenClaw agents · in-progress 2026-12-24 · M · agent
 - Depends on: T356
 - Touches: work/App-Director: framework/.openclaw/, framework/.app-director/procedures/, project/AGENTS.md, selftest.sh, CHANGELOG.md
 - Done when: each role starts through `sessions_spawn` in the repo with the model for the item's size (test) · the reviewer and the researcher can't write files or run commands that do (test)
 - Brief: Scope › Planned framework changes
 - Stories: -
+- PRs: App-Director #59 (open)
 
-### T360 · A doctor script verifies the setup and the model · todo · M · agent
+### T360 · A doctor script verifies the setup and the model · in-progress 2026-12-24 · M · agent
 - Depends on: T357, T358, T359
 - Touches: work/App-Director: framework/.openclaw/doctor (new), selftest.sh, CHANGELOG.md
 - Done when: it reports the workspace outside the repo, `cwd`, skills found, guards active, git identity unchanged and a clean git status after a session, each with its fix (test) · it runs the qualification test, and a model that fails can't build unless the user has set the override, which warns (test)
 - Brief: Scope › Planned framework changes
 - Stories: -
+- PRs: App-Director #59 (open)
 
-### T361 · One onboarding for Claude Code and OpenClaw · todo · M · agent
+### T361 · One onboarding for Claude Code and OpenClaw · in-progress 2026-12-24 · M · agent
 - Depends on: T360
 - Touches: work/App-Director: ONBOARDING.md, README.md, SKILL.md, install.sh, selftest.sh, CHANGELOG.md
 - Done when: onboarding detects the assistants, confirms them, and for OpenClaw asks whether to print the config commands or apply them (check) · it ends with the doctor script passing (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
+- PRs: App-Director #59 (open)
 
-### T362 · Try App-Director in both assistants on a throwaway repo · todo · S · agent
+### T362 · Try App-Director in both assistants on a throwaway repo · in-progress 2026-12-24 · S · agent
 - Depends on: T361
 - Touches: work/App-Director: CHANGELOG.md (fixes only)
 - Done when: one item goes from onboarding to an approved commit in Claude Code and in OpenClaw on a throwaway repo, with the doctor script passing after it (check) · the director accepts the result (demo)
 - Brief: Scope › Planned framework changes
 - Stories: -
+- PRs: App-Director #59 (open)
+- Note: the OpenClaw half is done (a local 9B model, through the override). The Claude Code half waits for the director to sign in to the Claude CLI on this machine.
 
 ### B5 · The Claude Code allow-list lets the agent run any code without a prompt (A01:2025 Broken Access Control) · done 2026-10-29 · S · agent · med
 - Touches: .claude/settings.json, selftest.sh
