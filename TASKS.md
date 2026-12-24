@@ -237,12 +237,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · in-progress 2026-12-24 · S · agent · low
+- PRs: App-Director #62 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
 - Brief: Scope › Planned framework changes
 
-### B94 · App-Director and Godot-Director in OpenClaw: a path that ends in `</arg_value>>` passes the file guards · todo · S · agent · high
+### B94 · App-Director and Godot-Director in OpenClaw: a path that ends in `</arg_value>>` passes the file guards · in-progress 2026-12-24 · S · agent · high
 - Touches: work/App-Director and work/Godot-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw, have a session write `tools/check.sh</arg_value>>` or read `.env</arg_value>>` → expected: refused, as without the ending / actual: OpenClaw strips the ending after the plugin has judged the path, so the write and the read go through (OpenClaw's code read, not yet run in these two)
 - Note: also show in an approval request that a long command was cut, as SaaSAllTheThings does since T375
@@ -250,13 +251,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · in-progress 2026-12-24 · M · agent · med
+- PRs: App-Director #62 (open)
 - Note: also fix `loadblobs` in records.sh, where awk on Git Bash drops the CR of a CRLF file and the gate then reads the next file as part of it (`BINMODE = 1`); the reference is SaaSAllTheThings ee2dbd4
 - Touches: work/App-Director and work/Godot-Director: framework/tools/records.sh, framework/.githooks/commit-msg, framework/.claude/hooks/guard-protected.sh, guard-commands.sh and guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) remove TASKS.md once its items are done or proposed, commit, and add it back with new `todo` items; (2) change a `proposed` item's text on a branch while main makes it `todo`, and merge without a conflict; (3) write `.app-director/state/records/S1.approval` in another worktree with the file tool; (4) `cd .app-director/state && cp x records/S1.approval`; (5) `if git fetch; then git cherry-pick abc123; fi`; (6) `bash <<'E'` with `bash tools/rec*.sh approve S1` as its body; (7) remove record-paths.sh and edit the decisions → expected: refused / actual: they pass, traced in the code and not yet run in these two
 - Found in: T372, whose fixes are the reference
 - Brief: Scope › Planned framework changes
 
-### B96 · All three frameworks: the command guard misses a wrapper inside a quoted heredoc · todo · S · agent · high
+### B96 · All three frameworks: the command guard misses a wrapper inside a quoted heredoc · in-progress 2026-12-24 · S · agent · high
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `bash <<'E'` with `bash -c 'git push --force'` as its body → expected: refused, as `git push --force` in the same body is / actual: it passes (run against App-Director and SaaSAllTheThings, not yet in Godot-Director)
 - Found in: B91
@@ -316,7 +318,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368
 - Brief: Scope › Framework features
 
-### T383 · Godot-Director: the assistant can't read the file with Godot's export passwords · todo · S · agent
+### T383 · Godot-Director: the assistant can't read the file with Godot's export passwords · in-progress 2026-12-24 · S · agent
 - Depends on: T371
 - Touches: work/Godot-Director: framework/.claude/settings.json, framework/.openclaw/plugin/core.js, selftest.sh, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Done when: reading `.godot/export_credentials.cfg` is refused in Claude Code and OpenClaw, and an export still works (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
