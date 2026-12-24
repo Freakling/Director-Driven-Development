@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T384 · B90 · R11
+**Next IDs:** T385 · B90 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -233,6 +233,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368
 - Brief: Scope › Planned framework changes
 
+### T384 · Release App-Director 1.17.2 · todo · S · agent
+- Depends on: B84, B86
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B84, B86 and App-Director's part of B85, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
 ### B86 · App-Director: a session in OpenClaw can change another framework's plugin · in-progress 2026-12-24 · S · agent · med
 - PRs: App-Director #61 (open)
 - Touches: work/App-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
@@ -246,14 +253,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368
 - Brief: Scope › Framework features
 
-### T383 · Godot-Director: the assistant can't read the file with Godot's export passwords · proposed · S · agent
+### T383 · Godot-Director: the assistant can't read the file with Godot's export passwords · todo · S · agent
 - Depends on: T371
 - Touches: work/Godot-Director: framework/.claude/settings.json, framework/.openclaw/plugin/core.js, selftest.sh, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Done when: reading `.godot/export_credentials.cfg` is refused in Claude Code and OpenClaw, and an export still works (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T382 · Merging a pull request asks first, in all three frameworks · proposed · S · agent
+### T382 · Merging a pull request asks first, in all three frameworks · todo · S · agent
 - Depends on: T371, T378
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: the command guard, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: `gh pr merge`, and the same through `gh api`, ask the director first, as a push to main does (test) · each selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -282,10 +289,10 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: ad hoc, after 1.17.0
 - Brief: Scope › Planned framework changes
 
-### T364 · Docs follow App-Director 1.17.1, with OpenClaw · todo · M · agent
-- Depends on: T381
+### T364 · Docs follow App-Director 1.17.2, with OpenClaw · todo · M · agent
+- Depends on: T384
 - Touches: frameworks.lock, docs/**/*.md (the App-Director links, installing, the App-Director page, troubleshooting)
-- Done when: `frameworks.lock` and every App-Director link are at v1.17.1 (check) · the pages say how to install App-Director for OpenClaw, run the doctor and approve a summary there, and that it's tested on Windows (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Done when: `frameworks.lock` and every App-Director link are at v1.17.2 (check) · the pages say how to install App-Director for OpenClaw, run the doctor and approve a summary there, and that it's tested on Windows (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Framework features
 
 ### B5 · The Claude Code allow-list lets the agent run any code without a prompt (A01:2025 Broken Access Control) · done 2026-10-29 · S · agent · med
