@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B98 · R11
+**Next IDs:** T385 · B99 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -237,7 +237,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · in-progress 2026-12-24 · S · agent · low
-- PRs: App-Director #62 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
@@ -251,7 +251,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · in-progress 2026-12-24 · M · agent · med
-- PRs: App-Director #62 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open)
 - Note: also fix `loadblobs` in records.sh, where awk on Git Bash drops the CR of a CRLF file and the gate then reads the next file as part of it (`BINMODE = 1`); the reference is SaaSAllTheThings ee2dbd4
 - Touches: work/App-Director and work/Godot-Director: framework/tools/records.sh, framework/.githooks/commit-msg, framework/.claude/hooks/guard-protected.sh, guard-commands.sh and guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) remove TASKS.md once its items are done or proposed, commit, and add it back with new `todo` items; (2) change a `proposed` item's text on a branch while main makes it `todo`, and merge without a conflict; (3) write `.app-director/state/records/S1.approval` in another worktree with the file tool; (4) `cd .app-director/state && cp x records/S1.approval`; (5) `if git fetch; then git cherry-pick abc123; fi`; (6) `bash <<'E'` with `bash tools/rec*.sh approve S1` as its body; (7) remove record-paths.sh and edit the decisions → expected: refused / actual: they pass, traced in the code and not yet run in these two
@@ -267,6 +267,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 ### B97 · SaaSAllTheThings: PowerShell can write an approval after a cd into the state folder · todo · XS · agent · high
 - Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard the PowerShell command `cd .satt/state; Copy-Item x records\S1.approval` → expected: refused, as App-Director does / actual: it passes
+- Found in: B92
+- Brief: Scope › Planned framework changes
+
+### B98 · All three frameworks: the command guard keeps a cd made inside parentheses · in-progress 2026-12-24 · S · agent · med
+- Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: give the guard `(cd src && ls); rm director/notes.md` → expected: refused / actual: it passes; and `(cd director && ls); rm src/a` → expected: passes / actual: refused
+- Note: in SaaSAllTheThings `rm build/*/*/*` is also refused, as if it named the approvals; Godot-Director d9e6aaf has the fix
 - Found in: B92
 - Brief: Scope › Planned framework changes
 
