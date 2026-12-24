@@ -4,7 +4,7 @@
 
 > Ask one question. A read-only researcher looks into it in a fresh context and saves a dated note with options, trade-offs, sources and a recommendation. It informs; you decide.
 
-All three frameworks ship `/research`: App-Director, Godot-Director and SaaSAllTheThings. Nothing to install: run it in Claude Code, in the project where the framework is installed.
+All three frameworks ship `/research`: App-Director, Godot-Director and SaaSAllTheThings. Nothing more to install: run it in Claude Code, or with App-Director in OpenClaw too, in the project where the framework is installed.
 
 ## Two ways to do it
 
@@ -39,6 +39,6 @@ Notes are named `YYYY-MM-DD-<slug>.md`. They go in `design/research/` in Godot-D
 ## Related
 
 - The [`/research` skill page](../skills/research.md), and the concept [Design calls](../concept/design-calls.md).
-- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.16.4/framework/.app-director/procedures/research.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/research.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/research.md).
+- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/research.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/research.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/research.md).
 
 <div class="takeaway"><span>Ask one question, read the note from the top, then make the call.</span><span class="url"><a href="index.md">All questions</a></span></div>

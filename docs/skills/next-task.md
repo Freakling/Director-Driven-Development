@@ -32,14 +32,15 @@ One task, one commit, written as `rules.md` describes: the item's files and its 
 
 When the director asks for a run, such as "grab tasks until you're blocked", "work through the queue" or "the next N tasks", the request approves the run's commits in advance. Each task commits without pausing, and the final report lists every commit. The run stops when an item is blocked on the director, a build fails, or the director declines a commit. It also ends when nothing is ready.
 
-A run covers commits only, not pushes, deploys or cloud changes. Each framework's settings allow `git commit` without a prompt, so the director's approval is asked for in the conversation, while pushes ask every time.
+A run covers commits only, not pushes, deploys or cloud changes. The director's approval of a commit is asked for in the conversation: in Claude Code each framework's settings allow `git commit` without a prompt, while pushes ask every time. App-Director's guard also asks before a push to main ([what asks you first](../frameworks/app-director.md#what-asks-you-first)).
 
 ## Unique per repo
 
 ### App-Director
 
-The procedure is at [`framework/.app-director/procedures/next-task.md`](https://github.com/Freakling/App-Director/tree/v1.16.4/framework/.app-director/procedures/next-task.md) in the App-Director repository.
+The procedure is at [`framework/.app-director/procedures/next-task.md`](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/next-task.md) in the App-Director repository.
 
+- In OpenClaw the project's agent starts its builder, reviewer and researcher as OpenClaw agents, each with the model for the item's size from `Model sizing for OpenClaw` in Project rules.
 - The building state file is `.app-director/state/building`. The Stop hook checks for it and leaves half-built files alone while it exists.
 - The review diff is written to `.app-director/state/review.diff`.
 - Step 4 runs the check's fast tier, `bash tools/check.sh --fast --if-changed`. Before a commit the skill asks `bash tools/check.sh --due` and, when the full tier is due, runs it in the background first, so the pre-commit hook reuses that pass. A run of several items ends with one full run, and a failure there becomes a bug item. See [the fast and the full tier](../frameworks/app-director.md#the-fast-and-the-full-tier).

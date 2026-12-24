@@ -6,6 +6,7 @@ Three frameworks put Director-Driven Development to work. The same loop runs all
 |---|---|---|---|
 | For | Small web, mobile and desktop apps | Games in Godot 4 | Multi-tenant B2B SaaS on Azure |
 | Stacks | TypeScript, Flutter, Python | GDScript | .NET by default; TypeScript and Python |
+| Built and tested on | Claude Code, and [OpenClaw](app-director.md#claude-code-and-openclaw) on Windows | Claude Code | Claude Code |
 | The director owns | Product vision and design | Design, balance, art direction | The product; the framework owns the architecture |
 | The check fails on | UI importing the data layer, secrets, failing types, lint or tests | Game rules in screen scripts, secrets (when gitleaks is installed), load errors, failing tests, layout lint findings on the screens it enforces, smoke autoplay findings once the game's adapter is wired | Architecture rules (layers, tenancy, secrets, sizes, cost SKUs), failing build or tests |
 | Security baseline | OWASP Top 10 (2025), assessed by `/security` | `/security` isn't shipped | OWASP Top 10 (2025), assessed by `/security` |
@@ -22,7 +23,7 @@ Three frameworks put Director-Driven Development to work. The same loop runs all
 - A builder, a read-only reviewer and a read-only researcher as Claude Code subagents.
 - `bash tools/check.sh` with result caching (`--if-changed`), and a git pre-commit hook that runs it when a commit touches code.
 - Hooks in Claude Code that run the check before the agent ends its turn, but only for a session that changed code itself, so a design session beside a build session isn't held up by the other's code. A guard hook blocks work-destroying git commands in both the Bash and the PowerShell tool, with the deny rules mirrored for PowerShell. It also blocks the git flags that write a file, read a file outside the repository or run a configured command, and a Python that reads its script from a heredoc or has nothing to run. The hooks also keep the agent out of the gh, git credential and SSH stores.
-- Two session-start hooks. One tells you, at most once a day, when the project is behind the latest release, by reading GitHub's public list of the framework's release tags. The other lists Python, node, shell, Godot and headless browser processes over an hour old whose parent shell is gone, and stops nothing. Each has an environment variable that turns it off, named in the framework's `PRIVACY.md`.
+- Two session-start hooks in Claude Code. One tells you, at most once a day, when the project is behind the latest release, by reading GitHub's public list of the framework's release tags. The other lists Python, node, shell, Godot and headless browser processes over an hour old whose parent shell is gone, and stops nothing. Each has an environment variable that turns it off, named in the framework's `PRIVACY.md`.
 - Installation as a skill (`npx skills add`), as a Claude Code plugin, or by hand, each taking the latest release, followed by onboarding that ends in one commit for you to approve.
 - MIT licence. Each framework runs on your machine and sends no project data anywhere. What leaves the machine is the web searches its researcher makes and the release check's request for GitHub's list of release tags.
 

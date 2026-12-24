@@ -332,7 +332,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: ad hoc, after 1.17.0
 - Brief: Scope › Planned framework changes
 
-### T364 · Docs follow App-Director 1.17.2, with OpenClaw · in-progress 2026-12-24 · M · agent
+### T364 · Docs follow App-Director 1.17.2, with OpenClaw · done · M · agent
 - Depends on: T384
 - Touches: frameworks.lock, docs/**/*.md (the App-Director links, installing, the App-Director page, troubleshooting)
 - Done when: `frameworks.lock` and every App-Director link are at v1.17.2 (check) · the pages say how to install App-Director for OpenClaw, run the doctor and approve a summary there, and that it's tested on Windows (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)

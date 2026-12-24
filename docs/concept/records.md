@@ -24,7 +24,7 @@ A duplicate is a bug. Two copies of the same fact drift apart, and then neither 
 
 ## The records gate
 
-In App-Director a commit refuses the record lines no approval of yours covers, and names them. The agent registers a summary of the exact lines, you approve it, and the commit message names the approval. What it covers, how you approve and its limits are on [the App-Director page](../frameworks/app-director.md#the-records-gate); what to do when something is refused is in [A commit was refused](../how-to/trouble.md#a-commit-was-refused-or-an-ok-didnt-count).
+In App-Director a commit refuses the record lines no approval of yours covers, and names them. The agent registers a summary of the exact lines, you approve it (in Claude Code, in OpenClaw or in your own terminal), and the commit message names the approval. What it covers, how you approve and its limits are on [the App-Director page](../frameworks/app-director.md#the-records-gate); what to do when something is refused is in [A commit was refused](../how-to/trouble.md#a-commit-was-refused-or-an-ok-didnt-count).
 
 ## Why clearing a session loses nothing
 

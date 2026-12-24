@@ -4,7 +4,7 @@
 
 > Set the model for each task size with `/refresh-model-sizing`, then use the habits below. Most of the savings are built in.
 
-All three frameworks ship `/refresh-model-sizing`: App-Director, Godot-Director and SaaSAllTheThings. Nothing to install: run it in Claude Code, in the project where the framework is installed.
+All three frameworks ship `/refresh-model-sizing`: App-Director, Godot-Director and SaaSAllTheThings. Nothing more to install: run it in Claude Code, or with App-Director in OpenClaw too, in the project where the framework is installed.
 
 ## Short answer
 
@@ -36,10 +36,10 @@ Saying it and typing the command run the same procedure. The explicit command pa
 
 ## Steps
 
-1. **Run it.** The agent checks that your assistant can do two things: start a builder subagent, and choose that subagent's model for each call. Claude Code can do both. In App-Director the agent looks for the `builder` agent definition in `.claude/agents/`, and it stops if that is missing.
+1. **Run it.** The agent checks that your assistant can do two things: start a builder subagent, and choose that subagent's model for each call. Claude Code can do both, and so can OpenClaw with App-Director. In App-Director the agent looks for the `builder` agent definition in `.claude/agents/`, or in OpenClaw for the project's builder in its instructions, and it stops if that is missing.
 2. **Read the current map.** The agent reports whether sizing is on and which model each size uses now.
 3. **Say which models you can use.** In Godot-Director the agent asks first whether you have access to each model, since Opus needs a plan that includes it and Fable needs Claude platform access or usage credits. In the other two, you name any model you can't access when you confirm the proposal.
-4. **Review the proposal.** For Claude Code, the proposal is Haiku for XS and S, Sonnet for M, and Opus for L and XL, with a one-line reason for each size. Fable is an alternative for XL if your account has access. In other assistants you get the same tiers with that assistant's model names, and the agent may ask you for the model IDs.
+4. **Review the proposal.** For Claude Code, the proposal is Haiku for XS and S, Sonnet for M, and Opus for L and XL, with a one-line reason for each size. Fable is an alternative for XL if your account has access. In OpenClaw, App-Director writes a block of its own with `provider/model` entries for models that [passed the doctor](start.md#set-it-up-for-openclaw). In other assistants you get the same tiers with that assistant's model names, and the agent may ask you for the model IDs.
 5. **Confirm or change it.** Accept the map, or ask for a size to be mapped differently, for example L on Sonnet as an easy saving. The agent adjusts and asks again. A failed build still escalates one size up.
 6. **Check the result.** The agent writes `Model sizing: on` with five entries (XS to XL) into `AGENTS.md` › Project rules and reports the final map in a table.
 
@@ -51,7 +51,7 @@ Saying it and typing the command run the same procedure. The explicit command pa
 - **Every launch names its model.** The builder, the reviewer, the researcher and a retry each get the model for the item's size in the launch itself, or the session's model where the size has no entry. No subagent inherits a model by default, so switching the session's model changes only the sizes without an entry. See [Task and model sizing](../concept/sizing.md#the-model-map).
 - **A run keeps reports.** A session that works through a queue holds one short report per task, which is small but not zero. Clear after a batch, not only after a task.
 - **Framework differences.**
-    - App-Director: the new block replaces any existing `Model sizing` lines, and turns sizing on if it was off.
+    - App-Director: the new block replaces the `Model sizing` lines of the same assistant, and turns sizing on if it was off.
     - Godot-Director: if sizing is off, the agent asks before turning it on. In an assistant that can't do both things, it suggests a note such as `Model sizing: not supported` in Project rules, so later sessions don't ask again.
     - SaaSAllTheThings: if a block with five entries already exists, the agent shows the values and asks whether to update them or leave them. To turn sizing off, ask for it: the agent writes `Model sizing: off` and removes the size entries.
 
@@ -60,6 +60,6 @@ Saying it and typing the command run the same procedure. The explicit command pa
 - The [`/refresh-model-sizing` skill page](../skills/refresh-model-sizing.md), and the concepts [Task and model sizing](../concept/sizing.md), [Built-in cost savings](../concept/cost-built-in.md) and [Cost tuning for developers](../concept/cost-tuning.md).
 - [What directing AI agents costs: three projects, measured](https://saemundsson.se/2026/10/19/what-directing-ai-agents-costs/) on saemundsson.se, the measurement behind these answers.
 - Building in runs or one task at a time: [How do I get things built?](build.md)
-- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.16.4/framework/.app-director/procedures/refresh-model-sizing.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/refresh-model-sizing.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/refresh-model-sizing.md).
+- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/refresh-model-sizing.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/refresh-model-sizing.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/refresh-model-sizing.md).
 
 <div class="takeaway"><span>Refresh the map when the models change, and the cost of each task follows its size.</span><span class="url"><a href="index.md">All questions</a></span></div>

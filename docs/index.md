@@ -104,7 +104,7 @@ Multi-tenant B2B SaaS on Azure, with an architecture the check enforces.
 </div>
 </div>
 
-All three are MIT licensed, run locally, and designed to work with any AI coding assistant that reads `AGENTS.md`. They are built and tested on Claude Code; other assistants are untested.
+All three are MIT licensed, run locally, and designed to work with any AI coding assistant that reads `AGENTS.md`. They are built and tested on Claude Code, and [App-Director also on OpenClaw](frameworks/app-director.md#claude-code-and-openclaw), on Windows; other assistants are untested.
 
 ## Built with the frameworks
 

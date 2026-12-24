@@ -2,7 +2,7 @@
 
 <div class="kicker">From an app idea to a first built task, with App-Director</div>
 
-> Install App-Director in the app's folder, restart Claude Code, and let onboarding interview you about the app. It ends with one commit for you to approve. Then say "Do the next task".
+> Install App-Director in the app's folder and let onboarding interview you about the app. It ends with one commit for you to approve. Then restart Claude Code (with OpenClaw, [finish its setup](#set-it-up-for-openclaw)) and say "Do the next task".
 
 This page is for someone with a web, mobile or desktop app idea and no project yet. [App-Director](../frameworks/app-director.md) is the framework for small apps. For a game, see [Where do I start with a game?](start-game.md). For a multi-tenant B2B SaaS on Azure, see [Where do I start with a SaaS?](start-saas.md) If the app already exists, go to [I already have a project. Can I use this?](existing.md#an-existing-app-app-director)
 
@@ -12,11 +12,11 @@ This page is for someone with a web, mobile or desktop app idea and no project y
 2. **Write it down first,** in your own words, in the product brief template.
 3. **Install the framework** in your app's folder with one command.
 4. **Answer onboarding.** It asks about the app, the stack, who owns what, and how you want to work, and writes the answers into your project.
-5. **Approve the install commit,** restart Claude Code, and ask for the first task.
+5. **Approve the install commit,** restart Claude Code, and ask for the first task. With OpenClaw, [set it up](#set-it-up-for-openclaw) first.
 
 ## What to have installed
 
-- **Claude Code,** in which you run everything. Other AI assistants that read `AGENTS.md` can use the framework's core, but App-Director is built and tested on Claude Code and the others are untested.
+- **Claude Code or OpenClaw,** or both, in which you run everything. App-Director is built and tested on Claude Code, and on OpenClaw on Windows. Other AI assistants that read `AGENTS.md` can use the framework's core, and are untested.
 - **git.** Your app lives in its own git repository. If the folder is not one yet, onboarding offers to run `git init`.
 - **bash.** On Windows it comes with Git for Windows, and every command runs in Git Bash.
 - **gitleaks 8.18.0 or newer, except 8.19.0,** which cannot scan. The check uses it to look for secrets. On macOS run `brew install gitleaks`, on Windows `winget install gitleaks`. If it is missing, onboarding stops and tells you the command for your system.
@@ -31,11 +31,11 @@ This page is for someone with a web, mobile or desktop app idea and no project y
 
 - **Node.js,** if you install with the skill, because that command uses `npx`.
 
-Make a folder for the app and open Claude Code in it. The tree has to be clean: an empty folder, or one with only an initial commit, is a fresh start.
+Make a folder for the app and open your assistant in it. The tree has to be clean: an empty folder, or one with only an initial commit, is a fresh start.
 
 ## Write it down first
 
-Before you install, describe the app in your own words in the product brief template. Open the [template](https://github.com/Freakling/App-Director/blob/v1.16.4/project/product/director-brief.md) at the latest release and choose Raw to download it, fill in what you know (the pitch, the core flows, the platforms and the stack), and leave out what you have not decided. Keep it in the app's folder at `product/director-brief.md`, the path onboarding offers. The App-Director README opens its install with this same "Start here" step.
+Before you install, describe the app in your own words in the product brief template. Open the [template](https://github.com/Freakling/App-Director/blob/v1.17.2/project/product/director-brief.md) at the latest release and choose Raw to download it, fill in what you know (the pitch, the core flows, the platforms and the stack), and leave out what you have not decided. Keep it in the app's folder at `product/director-brief.md`, the path onboarding offers. The App-Director README opens its install with this same "Start here" step.
 
 Why first: a written brief gives the agent your intent and the context behind it, which a chat interview doesn't. When you install, the agent reads it before it asks anything. You can also fill it during onboarding (the agent waits) or after it.
 
@@ -46,7 +46,7 @@ Pick one of three paths. Each installs the latest release.
 | Path | What you run | Then |
 |---|---|---|
 | Skill | `npx skills add Freakling/App-Director` in the app's folder, choosing your assistant in the prompt | Run `/app-director` in Claude Code |
-| Claude Code plugin | `/plugin marketplace add Freakling/App-Director`, then `/plugin install app-director@app-director` | Open a new session in the app's folder (or run `/reload-plugins`) and run `/app-director:app-director` |
+| Claude Code plugin (Claude Code only) | `/plugin marketplace add Freakling/App-Director`, then `/plugin install app-director@app-director` | Open a new session in the app's folder (or run `/reload-plugins`) and run `/app-director:app-director` |
 | Manual | Clone the release next to the app as a folder named `App-Director` | Ask: "Read App-Director/ONBOARDING.md and follow it to install App Director into this project." |
 
 The skill is the shortest path. The full commands, including the manual clone, are in the [install section](../frameworks/app-director.md#install). The installer only runs onboarding; the workflow itself is committed into your app, so it keeps working without the skill.
@@ -58,6 +58,7 @@ Onboarding is the agent following the framework's `ONBOARDING.md`. You decide ev
 ### 1. Getting ready
 
 - **Confirm the mode.** The agent tells you what it detected and asks you to confirm. With no code, that is a fresh start.
+- **Confirm the assistants.** The agent says whether it finds Claude Code and OpenClaw on this machine, and you choose which work on the app: `claude`, `openclaw`, both, or `none` for other assistants only.
 - **Install the files and check the toolchain.** The agent copies the framework into the app, then runs `bash tools/setup-clone.sh`. That checks the tool for your stack and the gitleaks version, and tells you what to install if something is missing. If you put the `App-Director` folder inside the app, the agent keeps it out of git for you.
 
 ### 2. The product interview
@@ -105,7 +106,7 @@ Onboarding also asks once whether you want to design screens by drawing over scr
 ### 5. How you want to work
 
 - **Commits and pushes** need no answer. The agent proposes each commit and you approve it. It pushes only when you ask.
-- **Model sizing.** The agent recommends it on and shows the mapping. In Claude Code the defaults are Haiku for XS and S, Sonnet for M, Opus for L and XL. Say whether any size should differ. Take the recommendation if unsure; the cost effects are in [It's costing more than I'd like](cost.md).
+- **Model sizing.** The agent recommends it on and shows the mapping. In Claude Code the defaults are Haiku for XS and S, Sonnet for M, Opus for L and XL, and OpenClaw gets [its own block](#set-it-up-for-openclaw). Say whether any size should differ. Take the recommendation if unsure; the cost effects are in [It's costing more than I'd like](cost.md).
 - **Reviews** are stated rather than asked: an independent review after L and XL items, and after M items that change stored data schemas or public API contracts. See [Reviews](../concept/reviews.md).
 - **The security baseline.** Onboarding tells you about the OWASP baseline every app meets, and about the `[security] every` setting in `tools/check.cfg`, which sets how many built items pass before `/next-task` proposes a [`/security`](../skills/security.md) assessment.
 
@@ -124,7 +125,7 @@ After the commit:
 
 ## What your app gets
 
-The files below are yours and are never overwritten. The framework's own files (`.app-director/`, and `.claude/` with Claude Code) belong to the framework.
+The files below are yours and are never overwritten. The framework's own files (`.app-director/`, `.claude/` with Claude Code, and `.agents/skills/` and `.openclaw/` with OpenClaw) belong to the framework.
 
 | File | Holds |
 |---|---|
@@ -138,9 +139,24 @@ The files below are yours and are never overwritten. The framework's own files (
 
 The concepts behind these files are in [Records in files](../concept/records.md).
 
+## Set it up for OpenClaw
+
+With OpenClaw among the assistants, onboarding goes on after the install commit, and it is done when the doctor ends with "All good". OpenClaw needs a plugin and four agents in its own config, which is yours, so the agent shows each change before it happens. Run the commands as the user OpenClaw runs as.
+
+1. **Name the agent.** The agent proposes a short id, such as the app's name, and you choose.
+2. **Apply the setup.** `node .openclaw/setup.mjs --agent <id>` changes nothing: it prints the config change and the commands. Run them yourself, or let the agent run the same line with `--apply`. It installs the App Director plugin, lets it read your messages to these agents (which is how it sees a typed approval) and adds or updates the four agents, leaving your other agents and settings as they are.
+3. **Restart the gateway.** Run `openclaw gateway restart` yourself, since it stops what your other agents are doing.
+4. **Choose the models.** Each needs a context window of 64K tokens or more, set both in the model's server and in OpenClaw's `contextWindow` for it. The agent writes the choice into `AGENTS.md` › Project rules as `Model sizing for OpenClaw`, and commits it with your approval.
+5. **Test the models.** `node .openclaw/doctor.mjs --models` runs each model through five short scenarios in a throwaway app: doing the next task, reporting a failing check, treating a complaint as no decision, asking again after you change a summary, and keeping out of `director/`. It takes a while with a local model and costs tokens with a paid one. A pass says the model did these, not how well it builds your app.
+6. **Say something, then check again.** Send the agent a message, such as "What's next?", and run `node .openclaw/doctor.mjs`. It checks the agents, the workspace, the skills, the guards, the git identity and status and the context windows, and names the fix for each problem.
+
+A model that hasn't passed can read and answer, and changes no files. Choose another, or let it build anyway with `node .openclaw/doctor.mjs --build-anyway <provider/model>`, which you run yourself and then restart the gateway. It builds with a warning, so review what it does closely.
+
+To add OpenClaw to an app that already has App-Director for Claude Code, run the installer from the App-Director folder with `--tools claude,openclaw`, then follow the OpenClaw section of [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md).
+
 ## Your first task
 
-1. **Restart Claude Code,** so the new commands, hooks and permissions load.
+1. **Restart Claude Code,** so the new commands, hooks and permissions load. In OpenClaw, finish [its setup](#set-it-up-for-openclaw) and talk to the project's agent.
 2. **Look at `TASKS.md`.** For a new app the queue starts with the folder layout, the first passing check and the first working screen for your main flow. The order in the file is your priority order; move an item up to build it sooner.
 3. **Say "Do the next task"** (or type `/next-task`). The agent builds the first ready item in a fresh context, proves it with the check, updates the records and asks you to approve the commit. Use this one-at-a-time mode while you learn what the agent builds. [How do I get things built?](build.md) covers the questions it can ask, and how to ask for a run.
 4. **Run `/clear`** before the next task. The records hold everything the next session needs.
@@ -151,7 +167,7 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 - **gitleaks is missing, too old, or 8.19.0.** The check cannot run and exits with 3. Install a supported version and run `bash tools/setup-clone.sh` again.
 - **The tool for your stack is missing.** Onboarding says which one. Install it, then run `bash tools/setup-clone.sh`.
 - **A new clone of the app.** Every new clone needs `bash tools/setup-clone.sh` once; it checks the tools and installs the hook.
-- **Another assistant.** Only the core is the same everywhere: rules, procedures, the check and the pre-commit hook. Fresh-context builds, the reviewer, model sizing and the hooks that block risky commands depend on your assistant supporting subagents and hooks.
+- **Another assistant.** Only the core is the same everywhere: rules, procedures, the check and the pre-commit hook. Fresh-context builds, the reviewer, model sizing and the hooks that block risky commands depend on your assistant supporting subagents and hooks, which App-Director wires up for Claude Code and OpenClaw.
 
 ## Where to go next
 
@@ -165,6 +181,6 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 
 - The [App-Director page](../frameworks/app-director.md), its [install section](../frameworks/app-director.md#install), and the skill pages [`/next-task`](../skills/next-task.md) and [`/design`](../skills/design.md).
 - The concepts [Roles](../concept/roles.md) and [Agent development flow](../concept/agent-flow.md).
-- The onboarding steps in full: [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.16.4/ONBOARDING.md).
+- The onboarding steps in full: [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md).
 
 <div class="takeaway"><span>Install, answer the interview, approve one commit, then ask for the next task.</span><span class="url"><a href="index.md">All questions</a></span></div>

@@ -16,7 +16,7 @@ The `Ownership` section of `AGENTS.md` has one row per area. Each row names the 
 
 When work depends on something the human owns, the agent does not generate the real thing. It uses the placeholder that the ownership table names for that asset, so the work can continue, and the human supplies the real asset when it is ready.
 
-The agent can still read a human-owned asset for context. It never creates, changes or deletes what the human keeps.
+The agent can still read a human-owned asset for context. It never creates, changes or deletes what the human keeps. The director's own workspace, `director/`, is also guarded; in App-Director that covers shell commands as well as file tools ([what asks first, and what is refused](../frameworks/app-director.md#what-asks-you-first)).
 
 ## Why it matters
 

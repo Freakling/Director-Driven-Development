@@ -4,7 +4,7 @@
 
 > Say "Check the docs are aligned", or type `/align`. The agent checks that the design, the decisions, the queue, the settings and the code still agree, fixes what is mechanical and lists what needs you.
 
-All three frameworks ship `/align`: App-Director, Godot-Director and SaaSAllTheThings. Nothing to install: run it in Claude Code, in the project where the framework is installed.
+All three frameworks ship `/align`: App-Director, Godot-Director and SaaSAllTheThings. Nothing more to install: run it in Claude Code, or with App-Director in OpenClaw too, in the project where the framework is installed.
 
 ## Short answer
 
@@ -49,6 +49,6 @@ Saying it and typing the command run the same procedure. The explicit command pa
 
 - The [`/align` skill page](../skills/align.md), with what the pass checks in each framework, and the concept [Align and drift reset](../concept/drift.md).
 - When the pass keeps finding the same conflict: [The system was not built as I intended](drift.md).
-- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.16.4/framework/.app-director/procedures/align.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/align.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/align.md).
+- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/align.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/align.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/align.md).
 
 <div class="takeaway"><span>Run it after every big design change and catch the drift while it is small.</span><span class="url"><a href="index.md">All questions</a></span></div>

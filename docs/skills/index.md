@@ -27,6 +27,6 @@ Every framework ships a core set of skills that work the same way across all thr
 
 A skill is a short file that reads a procedure and follows it. The procedure lives in the framework repository and is the only source of truth for that skill's behaviour. The skill page here describes the behaviour and links to the procedure; it doesn't copy it.
 
-In Claude Code, skills appear as slash commands. In other assistants, they work the same way: the skill file is passed to the assistant with the user's request.
+In Claude Code, skills appear as slash commands. In OpenClaw, App-Director installs the same skills in `.agents/skills/`. In other assistants, they work the same way: the skill file is passed to the assistant with the user's request.
 
 <div class="takeaway"><span>The procedure is the contract; the skill is the shortcut.</span><span class="url"><a href="https://github.com/Freakling">github.com/Freakling</a></span></div>

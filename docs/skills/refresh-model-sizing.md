@@ -26,10 +26,11 @@ The procedure is at [`framework/.godot-director/procedures/refresh-model-sizing.
 
 ### App-Director
 
-The procedure is at [`framework/.app-director/procedures/refresh-model-sizing.md`](https://github.com/Freakling/App-Director/tree/v1.16.4/framework/.app-director/procedures/refresh-model-sizing.md) in the App-Director repository.
+The procedure is at [`framework/.app-director/procedures/refresh-model-sizing.md`](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/refresh-model-sizing.md) in the App-Director repository.
 
 - The capability check looks for the `builder` agent definition in `.claude/agents/`, and for a way to pass a different model to each subagent call. If either is missing, the skill stops.
 - The new block replaces any existing `Model sizing` lines in Project rules. If sizing was off, it is switched on.
+- In OpenClaw, the capability check looks for the project's builder in the agent's instructions. The block is its own, `Model sizing for OpenClaw`, with `provider/model` entries for models the doctor has passed, and it replaces only the lines of the same assistant.
 
 ### SaaSAllTheThings
 

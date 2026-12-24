@@ -35,7 +35,7 @@ The stricter path is to let CI run the same steps, which pays off once you relea
     - Godot-Director uploads each preset with its `uat` command. Production needs you to ask for the promotion in the request, a passing UAT upload of the same commit and your yes. If the environment lacks the production credentials, you get the exact command to run.
     - SaaSAllTheThings deploys dev with your approval at each Azure step. For prod, you run the pipeline or the commands, and the agent hands you the what-if summary.
 6. **Read the smoke test.** App-Director walks the primary core flow once after a web deploy. SaaSAllTheThings checks `GET /api/health` on each function app and, if the environment has a test tenant, one read as a test user. A failed smoke test is a `high` bug. Godot-Director reports each preset's command and result instead.
-7. **Keep the record.** App-Director tags the commit `v<version>`, SaaSAllTheThings tags a prod release `v<YYYY.MM.DD>`, and both push the tag only when you ask. In Godot-Director, the report is the record, and nothing is written to `TASKS.md`.
+7. **Keep the record.** App-Director tags the commit `v<version>`, SaaSAllTheThings tags a prod release `v<YYYY.MM.DD>`, and both push the tag only when you ask. App-Director's guard [asks you](../frameworks/app-director.md#what-asks-you-first) before the tag, the push and a production deploy. In Godot-Director, the report is the record, and nothing is written to `TASKS.md`.
 
 ## What can go wrong
 
@@ -47,6 +47,6 @@ The stricter path is to let CI run the same steps, which pays off once you relea
 ## Related
 
 - The [`/release` skill page](../skills/release.md), and the [Godot-Director page](../frameworks/godot-director.md#commands) for `/export`.
-- The procedures: [Godot-Director `/release`](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/release.md) and [`/export`](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/export.md), [App-Director](https://github.com/Freakling/App-Director/tree/v1.16.4/framework/.app-director/procedures/release.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/release.md).
+- The procedures: [Godot-Director `/release`](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/release.md) and [`/export`](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/export.md), [App-Director](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/release.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/release.md).
 
 <div class="takeaway"><span>The check gates the build, and you gate the release.</span><span class="url"><a href="index.md">All questions</a></span></div>

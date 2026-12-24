@@ -9,7 +9,7 @@ Every page here describes the latest release of each framework. If a command, a 
 ## Short answer
 
 1. **Update to the latest release** with the command for the way you installed. The table below has one per framework and install path.
-2. **Restart Claude Code.** Skills, hooks and permissions load when a session starts.
+2. **Restart Claude Code.** Skills, hooks and permissions load when a session starts. With OpenClaw, [install the plugin again](#make-sure-youre-on-the-latest-release) and restart the gateway.
 3. **Still stuck?** Find your symptom under [Common causes](#common-causes).
 
 ## Make sure you're on the latest release
@@ -26,6 +26,8 @@ Each of these takes you to the agent, which sees the install already there and r
 
 **Restart Claude Code afterwards.** A new skill, hook or permission loads only when a session starts, so a session that was open during the update still has the old ones.
 
+**With OpenClaw (App-Director),** the plugin is a copy that lives outside your project, so install it again after an upgrade: run the `openclaw plugins install` command that `node .openclaw/setup.mjs` prints, then `openclaw gateway restart`. `node .openclaw/doctor.mjs` says when the installed plugin isn't the project's version.
+
 The install paths themselves are on each framework page: [App-Director](../frameworks/app-director.md#install), [Godot-Director](../frameworks/godot-director.md#install) and [SaaSAllTheThings](../frameworks/saasallthethings.md#install).
 
 ## Common causes
@@ -38,6 +40,18 @@ The install paths themselves are on each framework page: [App-Director](../frame
 - **It's an older install.** Update as above. A command added in a later release isn't in an older install.
 
 You can always say what you want in plain words, such as "Do the next task". The agent follows the same procedure as the command.
+
+### Something is wrong in OpenClaw
+
+Run `node .openclaw/doctor.mjs` as the user OpenClaw runs as: each problem it finds comes with its fix. The setup itself is in [Set it up for OpenClaw](start.md#set-it-up-for-openclaw).
+
+| What you see | What to do |
+|---|---|
+| The agent reads and answers, but changes nothing | Its model hasn't passed the test. Run `node .openclaw/doctor.mjs --models` |
+| A build fills the context and never finishes | Give the model a context window of 64K tokens or more, in its server and in OpenClaw's `contextWindow` |
+| The rules or the guards aren't there | The agent's `cwd` has to be the project, and the plugin installed and running. The doctor checks both |
+| A typed approval isn't seen | Type it in OpenClaw's own chat, or run `bash tools/records.sh approve <id>` in your terminal |
+| The approval is refused because the sender isn't the owner | Approve from the owner's account (`commands.ownerAllowFrom` in OpenClaw), or in your terminal |
 
 ### The check fails, or exits with 3
 
@@ -75,11 +89,11 @@ A guard in each framework, which reads the commands of the Bash and the PowerShe
 | A `sleep` over 280 seconds | A shorter sleep, or a `timeout` loop of 280 seconds or less |
 | Godot-Director only: a direct Godot run with no time limit | `timeout 120` before the Godot command; `tools/check.sh`, `tools/autoplay.sh` and `tools/ui_capture.sh` cap their own runs |
 
-A command that does move to the background is stopped by the subagent before it reports, naming it in the report's `Background:` line, and by the session after it. At session start a hook also lists Python, node, shell, Godot and headless browser processes over an hour old whose parent shell is gone. It stops nothing: you decide which to end. `APP_DIRECTOR_ORPHAN_REPORT=0`, `GODOT_DIRECTOR_ORPHAN_REPORT=0` or `SATT_ORPHAN_REPORT=0` turns it off.
+A command that does move to the background is stopped by the subagent before it reports, naming it in the report's `Background:` line, and by the session after it. In Claude Code, at session start a hook also lists Python, node, shell, Godot and headless browser processes over an hour old whose parent shell is gone. It stops nothing: you decide which to end. `APP_DIRECTOR_ORPHAN_REPORT=0`, `GODOT_DIRECTOR_ORPHAN_REPORT=0` or `SATT_ORPHAN_REPORT=0` turns it off.
 
 ### The session says the project is behind
 
-At session start, at most once a day, a hook reads GitHub's public list of the framework's release tags and says when a newer release is out. It sends no project data, works offline by staying silent and never blocks a session. The upgrade commands are in the table at the top of this page. `APP_DIRECTOR_RELEASE_CHECK=0`, `GODOT_DIRECTOR_RELEASE_CHECK=0` or `SATT_RELEASE_CHECK=0` turns it off, for example in `.claude/settings.local.json` under `env`; each framework's `PRIVACY.md` says what it reads.
+In Claude Code, at session start and at most once a day, a hook reads GitHub's public list of the framework's release tags and says when a newer release is out. It sends no project data, works offline by staying silent and never blocks a session. The upgrade commands are in the table at the top of this page. `APP_DIRECTOR_RELEASE_CHECK=0`, `GODOT_DIRECTOR_RELEASE_CHECK=0` or `SATT_RELEASE_CHECK=0` turns it off, for example in `.claude/settings.local.json` under `env`; each framework's `PRIVACY.md` says what it reads.
 
 ### A Godot test fails only in the check
 
@@ -97,16 +111,20 @@ Everything in the project is committed except the per-machine setup. In a new cl
 
 ### A write to `director/` was refused
 
-This is by design, in all three frameworks. `director/` is your own workspace for reference art, drawings, sketches and notes. The agent reads it for context and never writes there, whether the path is relative or absolute. Put files in it yourself.
+This is by design, in all three frameworks. `director/` is your own workspace for reference art, drawings, sketches and notes. The agent reads it for context and never writes there, whether the path is relative or absolute. In App-Director a shell command that writes, moves or deletes there is refused too. Put files in it yourself.
 
 ### A commit was refused, or an "ok" didn't count
 
 This is App-Director's records gate, working as intended ([Records in files](../concept/records.md#the-records-gate)).
 
 - **A commit is refused for record lines no approval covers.** The message names the lines. The agent registers a summary of them, shows it with its id, and commits once you approve it. A message that isn't only an approval word withdraws an approval that isn't committed, so the agent shows the summary again.
-- **Your "ok" didn't count.** It wasn't only the approval word (alone or with the id), or no summary had been registered since your previous message. Answer with the word and the summary's id, such as `ok S7`. Without Claude Code's hook, run `bash tools/records.sh approve <id>` in your own terminal.
+- **Your "ok" didn't count.** It wasn't only the approval word (alone or with the id), or no summary had been registered since your previous message. Answer with the word and the summary's id, such as `ok S7`. Claude Code records it, and so does OpenClaw when its owner types it in OpenClaw's own chat. Otherwise, run `bash tools/records.sh approve <id>` in your own terminal.
 - **The agent's `git revert`, `cherry-pick`, `rebase` or `am` is refused.** They make commits without the gate, so you run them yourself.
 - **A write to the brief or the decisions with a file tool is refused.** It needs an open approval: one that is given and not yet used by a commit.
+
+### You're asked before a push, a tag, a release or a deploy
+
+This is App-Director's command guard, in Claude Code and OpenClaw, asking for your yes at that moment ([what asks you first](../frameworks/app-director.md#what-asks-you-first)). Claude Code shows a permission prompt and OpenClaw an approval request. Without a yes, the command doesn't run.
 
 ### The agent asks before every commit
 
@@ -115,6 +133,6 @@ This is by design too: the agent commits only with your approval. Asking for a r
 ## Related
 
 - The install sections of [App-Director](../frameworks/app-director.md#install), [Godot-Director](../frameworks/godot-director.md#install) and [SaaSAllTheThings](../frameworks/saasallthethings.md#install).
-- The procedures: [App-Director onboarding](https://github.com/Freakling/App-Director/blob/v1.16.4/ONBOARDING.md), [Godot-Director onboarding](https://github.com/Freakling/Godot-Director/blob/v4.10.4/ONBOARDING.md) and [SaaSAllTheThings onboarding](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/ONBOARDING.md).
+- The procedures: [App-Director onboarding](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md), [Godot-Director onboarding](https://github.com/Freakling/Godot-Director/blob/v4.10.4/ONBOARDING.md) and [SaaSAllTheThings onboarding](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/ONBOARDING.md).
 
 <div class="takeaway"><span>Update, restart, and the commands you expect are there.</span><span class="url"><a href="index.md">All questions</a></span></div>

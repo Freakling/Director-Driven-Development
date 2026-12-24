@@ -4,7 +4,7 @@
 
 > Say "Do the next task". The agent builds the next ready item, proves it with the check, updates the records and asks you to approve the commit. Put the items in the order you want them in `TASKS.md`.
 
-All three frameworks ship `/next-task`: App-Director, Godot-Director and SaaSAllTheThings. Nothing to install: run it in Claude Code, in the project where the framework is installed.
+All three frameworks ship `/next-task`: App-Director, Godot-Director and SaaSAllTheThings. Nothing more to install: run it in Claude Code, or with App-Director in OpenClaw too, in the project where the framework is installed.
 
 ## Two ways to do it
 
@@ -26,11 +26,11 @@ Saying it and typing the command run the same procedure.
 
 ## Two sessions that build at once
 
-Give each its own git worktree, whether they are design and coding or two coding sessions: `git worktree add ../<folder>`, then `bash tools/setup-clone.sh` in the new worktree. In one working tree, one session's half-written files fail the other's check, and the two share the same build state: in App-Director and SaaSAllTheThings the build artefacts, in Godot-Director `.godot/` and the check's lock. The Stop hook runs the check only for a session that changed code itself, so a session that edits only documentation isn't held up by the other's code. A claim in `TASKS.md` protects only its own worktree, so only one session per project picks items, and the others name the item they work on. The rule and its reason are in each framework's `rules.md`: [App-Director](https://github.com/Freakling/App-Director/blob/v1.16.4/framework/.app-director/rules.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.10.4/framework/.godot-director/rules.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/framework/.satt/rules.md).
+Give each its own git worktree, whether they are design and coding or two coding sessions: `git worktree add ../<folder>`, then `bash tools/setup-clone.sh` in the new worktree. In one working tree, one session's half-written files fail the other's check, and the two share the same build state: in App-Director and SaaSAllTheThings the build artefacts, in Godot-Director `.godot/` and the check's lock. In Claude Code the Stop hook runs the check only for a session that changed code itself, so a session that edits only documentation isn't held up by the other's code. A claim in `TASKS.md` protects only its own worktree, so only one session per project picks items, and the others name the item they work on. The rule and its reason are in each framework's `rules.md`: [App-Director](https://github.com/Freakling/App-Director/blob/v1.17.2/framework/.app-director/rules.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.10.4/framework/.godot-director/rules.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/framework/.satt/rules.md).
 
 ## What can go wrong
 
-- **A run stops.** It stops when an item is blocked on you, a build fails, or you decline a commit. A run commits only: pushes ask every time.
+- **A run stops.** It stops when an item is blocked on you, a build fails, or you decline a commit. A run commits only: it approves no push.
 - **Nothing is ready.** The agent reports what is blocked and on what: dependencies, items assigned to you, or open questions. That is a result, not a failure.
 - **A failed check blocks the commit.** The pre-commit hook runs the check, so a task that fails it cannot land.
 - **Two sessions on one tree.** Give each its own worktree, as [above](#two-sessions-that-build-at-once).
@@ -43,7 +43,7 @@ Give each its own git worktree, whether they are design and coding or two coding
 ## Related
 
 - The [`/next-task` skill page](../skills/next-task.md), and the concept [Agent development flow](../concept/agent-flow.md).
-- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.16.4/framework/.app-director/procedures/next-task.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/next-task.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/next-task.md).
+- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/next-task.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/next-task.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/next-task.md).
 - When the queue has no items yet: [How do I decide what gets built, or change how something works?](decide.md)
 
 <div class="takeaway"><span>One task, one check, one commit. Ask for a run when you trust the queue.</span><span class="url"><a href="index.md">All questions</a></span></div>

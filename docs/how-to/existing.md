@@ -12,7 +12,7 @@ A web, mobile or desktop app that already has code, for [App-Director](../framew
 
 ### Short answer
 
-- **Install it the way you would into a new app.** The paths and the commands are in the [install section](../frameworks/app-director.md#install), and [Where do I start with an app?](start.md#install-the-framework) compares them.
+- **Install it the way you would into a new app.** The paths and the commands are in the [install section](../frameworks/app-director.md#install), and [Where do I start with an app?](start.md#install-the-framework) compares them. With OpenClaw, [its setup](start.md#set-it-up-for-openclaw) follows the install commit.
 - **Onboarding detects the mode.** Source code and config files without App-Director mean an existing app. You confirm what it found.
 - **It reads, it does not interview.** The agent scans the code, fills in the records from what is there, and asks you only about what the code cannot tell.
 - **It overwrites nothing of yours.** A file you already have is kept and brought into the framework's shape; your content stays.
@@ -84,7 +84,7 @@ If the check passes, the agent installs the pre-commit hook. If it fails, the ho
 
 ### After the commit
 
-1. **Restart Claude Code,** so the commands, hooks and permissions load.
+1. **Restart Claude Code,** so the commands, hooks and permissions load. In OpenClaw, [finish its setup](start.md#set-it-up-for-openclaw).
 2. **Read the marked lines.** Confirm or correct everything marked `(inferred, please confirm)` in the brief, and answer the open questions in a design session. See [How do I decide what gets built, or change how something works?](decide.md)
 3. **Order the queue.** The items from failures and TODOs are in the order the agent found them; the file order is your priority, so move items up or down.
 4. **Say "Do the next task".** If the check failed at install, the first items fix those failures, crashes first. [How do I get things built?](build.md) covers the rest.
@@ -323,6 +323,6 @@ On an upgrade, the agent offers the GitHub Actions check workflow and the `compl
 
 - The framework pages: [App-Director](../frameworks/app-director.md), [Godot-Director](../frameworks/godot-director.md) and [SaaSAllTheThings](../frameworks/saasallthethings.md).
 - The skill pages [`/align`](../skills/align.md) and [Acceptance check](../skills/acceptance.md), and the concept [Align and drift reset](../concept/drift.md).
-- The onboarding steps in full: [App-Director](https://github.com/Freakling/App-Director/blob/v1.16.4/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.10.4/ONBOARDING.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/ONBOARDING.md).
+- The onboarding steps in full: [App-Director](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.10.4/ONBOARDING.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/ONBOARDING.md).
 
 <div class="takeaway"><span>Install into what you have. Onboarding reads it first and marks every guess.</span><span class="url"><a href="index.md">All questions</a></span></div>
