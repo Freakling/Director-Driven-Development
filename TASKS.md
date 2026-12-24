@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T381 · B84 · R11
+**Next IDs:** T382 · B84 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -204,6 +204,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 - Stories: -
 
+### T381 · Release App-Director 1.17.1 · todo · S · agent
+- Depends on: B82, B83
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B82 and B83, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
 ### B83 · App-Director: five ways past the approval gate for records, or a false block by it · in-progress 2026-12-24 · M · agent · med
 - PRs: App-Director #60 (open)
 - Touches: work/App-Director: framework/tools/records.sh, framework/.claude/hooks/record-paths.sh, framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
@@ -218,10 +225,10 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: ad hoc, after 1.17.0
 - Brief: Scope › Planned framework changes
 
-### T364 · Docs follow App-Director 1.17.0, with OpenClaw · todo · M · agent
-- Depends on: T363
+### T364 · Docs follow App-Director 1.17.1, with OpenClaw · todo · M · agent
+- Depends on: T381
 - Touches: frameworks.lock, docs/**/*.md (the App-Director links, installing, the App-Director page, troubleshooting)
-- Done when: `frameworks.lock` and every App-Director link are at v1.17.0 (check) · the pages say how to install App-Director for OpenClaw, run the doctor and approve a summary there, and that it's tested on Windows (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Done when: `frameworks.lock` and every App-Director link are at v1.17.1 (check) · the pages say how to install App-Director for OpenClaw, run the doctor and approve a summary there, and that it's tested on Windows (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Framework features
 
 ### B5 · The Claude Code allow-list lets the agent run any code without a prompt (A01:2025 Broken Access Control) · done 2026-10-29 · S · agent · med
