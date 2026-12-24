@@ -205,23 +205,23 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 - Stories: -
 
-### T381 · Release App-Director 1.17.1 · in-progress 2026-12-24 · S · agent
-- PRs: App-Director #60 (open)
+### T381 · Release App-Director 1.17.1 · done 2026-12-24 · S · agent
+- PRs: App-Director #60 (merged)
 - Depends on: B82, B83
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B82 and B83, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### B83 · App-Director: five ways past the approval gate for records, or a false block by it · in-progress 2026-12-24 · M · agent · med
-- PRs: App-Director #60 (open)
+### B83 · App-Director: five ways past the approval gate for records, or a false block by it · done 2026-12-24 · M · agent · med
+- PRs: App-Director #60 (merged)
 - Touches: work/App-Director: framework/tools/records.sh, framework/.claude/hooks/record-paths.sh, framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) commit the deletion of `tools/check.cfg`, then add it back with `bugs = all`; (2) put a form feed before `[records]` in it; (3) run `timeout 60 bash tools/rec*.sh approve S1 ...`, the same without `bash`, or with `record{s..s}.sh`; (4) set the brief's path to `product/./brief.md`; (5) run `bash -n tools/*.sh` → expected: 1 to 4 are refused or judged as usual, and 5 passes / actual: 1 to 4 switch the gate off or forge an approval, and 5 is blocked
 - Found in: T365's review, by reading; not run in App-Director
 - Brief: Scope › Framework features
 
-### B82 · App-Director: shell commands can change files in director/ when the project is in Windows' temp folder · in-progress 2026-12-24 · S · agent · low
-- PRs: App-Director #60 (open)
+### B82 · App-Director: shell commands can change files in director/ when the project is in Windows' temp folder · done 2026-12-24 · S · agent · low
+- PRs: App-Director #60 (merged)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: in a project under Windows' temp folder, with CLAUDE_PROJECT_DIR set to its C:/ path, run `rm director/notes.md` → expected: the guard blocks it, as in any other folder / actual: it passes, since Git Bash calls that folder /tmp and the two paths don't match
 - Found in: ad hoc, after 1.17.0
