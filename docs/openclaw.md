@@ -10,7 +10,7 @@ App-Director works in both Claude Code and OpenClaw. You direct your app the sam
 
 <div class="ddd-flow" markdown>
 <div class="ddd-flow__box ddd-flow__box--you" markdown>
-**You**
+**You, the director**
 Decide what gets built, approve it, and answer when something needs a yes. You do it all in OpenClaw's chat.
 </div>
 <div class="ddd-flow__arrow">you talk to one agent</div>
@@ -18,8 +18,8 @@ Decide what gets built, approve it, and answer when something needs a yes. You d
 <p class="ddd-flow__title">OpenClaw on your computer <span class="tag tag--tertiary">not in git</span></p>
 <div class="ddd-flow__row ddd-flow__row--one" markdown>
 <div markdown>
-**Your app's agent**
-The one you talk to. It plans the work and hands it to its three helpers.
+**Orchestrator**
+The agent you talk to. It picks the next task, hands the work to the three below, and keeps the records.
 </div>
 </div>
 <div class="ddd-flow__row" markdown>
@@ -67,7 +67,7 @@ Has to pass before anything is committed
 </div>
 </div>
 
-With Claude Code, the middle box is just Claude Code itself: the agents and the checks come from files in your app's folder.
+These are the same [roles](concept/roles.md) as in Claude Code. There, the orchestrator is the session you open, and the middle box needs no setup: the agents and the checks come from files in your app's folder.
 
 ## What you need before you start
 
@@ -78,24 +78,24 @@ With Claude Code, the middle box is just Claude Code itself: the agents and the 
 
 ## Set it up
 
-This is who does what, in order. "The agent" is the one you ask to install App-Director: Claude Code, or an agent you already have in OpenClaw.
+This is who does what, in order. The installing agent is the one you ask to set up App-Director: Claude Code, or an agent you already have in OpenClaw. The orchestrator doesn't exist until step 5.
 
-| Step | You | The agent |
+| Step | You | The installing agent |
 |---|---|---|
 | 1. Install | Ask it to set up App-Director in your app's folder, and answer its questions about your app | Puts App-Director's files in the folder and shows you what it wants to commit |
 | 2. Commit | Say yes, or say what to change | Commits the files. Nothing has changed in OpenClaw yet |
-| 3. Name | Choose what your app's agent will be called in OpenClaw | Suggests a name |
+| 3. Name | Choose what your app's orchestrator will be called in OpenClaw. The app's name works well | Suggests a name |
 | 4. Preview | Read what will change, and say if the agent should do it or if you'd rather run the commands yourself | Runs `node .openclaw/setup.mjs --agent <name>`, which only shows the changes |
 | 5. Connect | Nothing, unless you chose to run the commands | Runs the same line with `--apply`. It creates the four agents and installs the plugin |
 | 6. Restart | Run `openclaw gateway restart`. It interrupts what your other agents are doing, so pick a good moment | Waits. It never restarts OpenClaw itself |
 | 7. Models | Say which of your models should do small, medium and large tasks, and say yes to the commit | Saves your choice in `AGENTS.md` |
 | 8. Model test | Choose another model if one fails | Runs `node .openclaw/doctor.mjs --models`. It takes a while on your own computer, and a paid model costs tokens |
-| 9. First message | Open OpenClaw and send your app's new agent a message, such as "What's next?" | Waits for you |
+| 9. First message | Open OpenClaw and send your new orchestrator a message, such as "What's next?" | Waits for you |
 | 10. Last check | Do the fixes that only you can do | Runs `node .openclaw/doctor.mjs`, which looks through the whole setup and says what is wrong and how to fix it. You're done when it says "All good" |
 
-From then on you talk to your app's own agent, and it builds what you ask for.
+From then on you talk to the orchestrator, and the installing agent isn't needed any more.
 
-**If OpenClaw runs under a Windows account of its own,** the agent can't reach it. Then you run the commands in steps 4, 5, 8 and 10 in that account, in your app's folder, and tell the agent what they printed.
+**If OpenClaw runs under a Windows account of its own,** the installing agent can't reach it. Then you run the commands in steps 4, 5, 8 and 10 in that account, in your app's folder, and tell the installing agent what they printed.
 
 If something doesn't work later on, run the command in step 10 again, or look at [Something is wrong in OpenClaw](how-to/trouble.md#something-is-wrong-in-openclaw).
 
@@ -121,27 +121,71 @@ Look closely at what it builds, since you already know it breaks some of the rul
 
 You can use both on the same app. Run the installer from the App-Director folder with `--tools claude,openclaw`, and then follow the steps above from step 2. The agent's own version of them is in [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md).
 
-## What is stored where
+## Where everything is
 
-| | Claude Code | OpenClaw |
+In Claude Code, everything is in the `.claude` folder in your app. In OpenClaw it's split in two: some files are in your app, and the rest is in OpenClaw's own folder on your computer.
+
+### In your app's folder, saved in git
+
+| What | OpenClaw | Claude Code |
 |---|---|---|
-| The rules, the tasks and the check | In your app's folder | In your app's folder |
-| The skills | In your app's folder | In your app's folder |
-| The agents | In your app's folder | In OpenClaw's settings on your computer |
-| What stops forbidden commands | In your app's folder | A plugin installed in OpenClaw |
-| Which AI models may do the work | Claude's own models | Any model you've added to OpenClaw, once it passes a test |
+| The rules and how to do each kind of work | `AGENTS.md` and `.app-director/` | The same files |
+| The design and the task list | `product/` and `TASKS.md` | The same files |
+| The check | `tools/` and `.githooks/` | The same files |
+| The skills | `.agents/skills/` | `.claude/skills/` |
+| What the builder, the reviewer and the researcher are told | `.openclaw/plugin/roles/` | `.claude/agents/` |
+| The scripts that stop or ask | `.openclaw/plugin/guards/` | `.claude/hooks/` and `.claude/settings.json` |
+| The setup and the test | `.openclaw/setup.mjs` and `.openclaw/doctor.mjs` | Not needed |
+
+The skills are read straight from your app's folder, so there is nothing to install for them.
+
+### In OpenClaw's folder, on your computer only
+
+It's called `.openclaw` and is in your user folder, such as `C:\Users\you\.openclaw`. It isn't the same as the `.openclaw` folder in your app. With an orchestrator called `myapp`, the parts that matter here are:
+
+```
+.openclaw/
+  openclaw.json                  OpenClaw's settings, with your four agents
+  extensions/app-director/       the installed plugin, a copy of the one in your app
+  app-director/                  which models passed the test, and the git name in use
+  workspace-myapp/               the orchestrator's own folder
+  workspace-myapp-builder/       the builder's own folder
+  workspace-myapp-reviewer/      the reviewer's own folder
+  workspace-myapp-researcher/    the researcher's own folder
+```
+
+### Each agent has two folders
+
+- **The folder it works in** is your app's folder. All four share it, and all code goes there. OpenClaw calls it `cwd`.
+- **The folder it calls its own** is where OpenClaw keeps what belongs to that agent, such as `SOUL.md` for its personality and `MEMORY.md` for what it remembers. OpenClaw calls it the `workspace`.
+
+Don't put rules for your app in a workspace. It isn't in git, and the other three agents never see it. Put them in `AGENTS.md`, which all four are given, and which comes before anything in a workspace.
+
+### How each agent is configured
+
+| Agent | Name in OpenClaw | What it may do | Which model it uses |
+|---|---|---|---|
+| Orchestrator | `myapp` | Everything the plugin lets through. The only one that starts the others | The one you choose in OpenClaw |
+| Builder | `myapp-builder` | Everything the plugin lets through | The one for the task's size, from `AGENTS.md` |
+| Reviewer | `myapp-reviewer` | Read files, and run commands that only read | The one for the task's size, from `AGENTS.md` |
+| Researcher | `myapp-researcher` | The same as the reviewer, and search and read the web | The one for the task's size, from `AGENTS.md` |
+
+Two settings are the same for all four:
+
+- **OpenClaw's sandbox is off.** A sandbox is a sealed-off copy to work in. These agents work in your real folder, so what keeps them in line is the plugin and the questions you get.
+- **OpenClaw asks before a command it doesn't know.** Click Allow Always for the ones you trust, and the questions get fewer.
+
+To see the exact settings, run `node .openclaw/setup.mjs` without `--apply`. It prints them and changes nothing.
 
 ## Why we set it up like this
 
 ### Your app gets four agents of its own
 
-Each helper starts fresh, without the whole conversation in its head, so the reviewer judges the code with new eyes. Claude Code starts helpers like these from files in your app's folder. In OpenClaw they have to exist as agents in its settings, which is why you get four.
+The builder, the reviewer and the researcher start fresh each time, without the whole conversation in their heads. That keeps the work focused, and the reviewer judges the code with new eyes. Claude Code can start agents like these from files in your app. OpenClaw needs each one in its settings, which is why you get four.
 
-### They work in your app's folder, and keep their own things elsewhere
+### Their own files stay out of your app
 
-OpenClaw keeps files of its own for every agent. We put those outside your app, so they don't end up in your git history.
-
-The agents work directly on your computer, not in a sealed-off copy. The next two points are what keeps them in line.
+OpenClaw writes files of its own for every agent. If they landed in your app's folder, they would end up in your git history, so we point each workspace somewhere else.
 
 ### A plugin watches what they do
 
@@ -152,10 +196,6 @@ A plugin is an add-on that OpenClaw loads. Ours does three things:
 - **It sees when you approve something.** That's why it needs to read your messages to these four agents. A message only counts when it comes from you, in OpenClaw's own chat.
 
 It uses the same checks as in Claude Code, and it leaves your other agents in OpenClaw alone.
-
-### OpenClaw asks you about commands it doesn't know
-
-On top of the plugin, these agents ask you before they run a command that isn't on OpenClaw's own list of allowed commands. You'll get many questions in the beginning. Click Allow Always for the commands you trust, and they get fewer.
 
 ### A model has to pass a test before it may build
 

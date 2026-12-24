@@ -40,7 +40,7 @@ A run covers commits only, not pushes, deploys or cloud changes. The director's 
 
 The procedure is at [`framework/.app-director/procedures/next-task.md`](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/next-task.md) in the App-Director repository.
 
-- In OpenClaw the project's agent starts its builder, reviewer and researcher as OpenClaw agents, each with the model for the item's size from `Model sizing for OpenClaw` in Project rules.
+- In OpenClaw the orchestrator starts its builder, reviewer and researcher as OpenClaw agents, each with the model for the item's size from `Model sizing for OpenClaw` in Project rules.
 - The building state file is `.app-director/state/building`. The Stop hook checks for it and leaves half-built files alone while it exists.
 - The review diff is written to `.app-director/state/review.diff`.
 - Step 4 runs the check's fast tier, `bash tools/check.sh --fast --if-changed`. Before a commit the skill asks `bash tools/check.sh --due` and, when the full tier is due, runs it in the background first, so the pre-commit hook reuses that pass. A run of several items ends with one full run, and a failure there becomes a bug item. See [the fast and the full tier](../frameworks/app-director.md#the-fast-and-the-full-tier).

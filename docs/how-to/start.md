@@ -141,7 +141,7 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 
 ## Your first task
 
-1. **Restart Claude Code,** so the new commands, hooks and permissions load. In OpenClaw, finish [its setup](../openclaw.md#set-it-up) and talk to the project's agent.
+1. **Restart Claude Code,** so the new commands, hooks and permissions load. In OpenClaw, finish [its setup](../openclaw.md#set-it-up) and talk to the orchestrator it gave you.
 2. **Look at `TASKS.md`.** For a new app the queue starts with the folder layout, the first passing check and the first working screen for your main flow. The order in the file is your priority order; move an item up to build it sooner.
 3. **Say "Do the next task"** (or type `/next-task`). The agent builds the first ready item in a fresh context, proves it with the check, updates the records and asks you to approve the commit. Use this one-at-a-time mode while you learn what the agent builds. [How do I get things built?](build.md) covers the questions it can ask, and how to ask for a run.
 4. **Run `/clear`** before the next task. The records hold everything the next session needs.
