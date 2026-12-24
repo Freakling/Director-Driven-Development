@@ -82,7 +82,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 - PRs: App-Director #59 (open)
-- Note: the trial ran in both assistants, in OpenClaw with a local 9B model through the override; it waits for the director to accept the result.
+- Note: the trial ran in both assistants, in OpenClaw with a local 9B model through the override; the director accepted the result on 2026-12-24.
 
 ### B5 · The Claude Code allow-list lets the agent run any code without a prompt (A01:2025 Broken Access Control) · done 2026-10-29 · S · agent · med
 - Touches: .claude/settings.json, selftest.sh
