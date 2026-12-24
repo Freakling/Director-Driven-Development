@@ -172,13 +172,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T375 · SaaSAllTheThings installs for OpenClaw, with a plugin for the rules, guards and approvals · in-progress 2026-12-24 · L · agent
+- PRs: SaaSAllTheThings #53 (open)
 - Depends on: T373, T374
 - Touches: work/SaaSAllTheThings: install.sh, framework/.openclaw/plugin/ (new), tests/openclaw-plugin.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: the installer takes the assistants to install for (Claude Code by default) and copies the skills for OpenClaw from their one source (test) · in a SaaSAllTheThings project the plugin adds `AGENTS.md`, the rules and the skill triggers, runs the same guard scripts and records a typed approval, and it leaves other projects alone, those of the other two frameworks included (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T376 · SaaSAllTheThings: the three agents, the doctor and the model test in OpenClaw · todo · M · agent
+### T376 · SaaSAllTheThings: the three agents, the doctor and the model test in OpenClaw · in-progress 2026-12-24 · M · agent
 - Depends on: T375
 - Touches: work/SaaSAllTheThings: framework/.openclaw/setup.mjs, doctor.mjs, qualify.mjs and openclaw.mjs (new), framework/.satt/procedures/next-task.md and refresh-model-sizing.md, project/AGENTS.md, tests/openclaw-scripts.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: setup makes the builder, the reviewer and the researcher as OpenClaw agents, and the last two can't write (test) · the doctor names each problem with its fix, and tests a model on this framework's own procedures; a model that fails can't change files unless the user overrides it (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -186,6 +187,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T377 · SaaSAllTheThings: one onboarding for both assistants, tried on a throwaway project · todo · M · agent
+- Note: bring back that an app may deploy to dev without a prompt (ONBOARDING.md section 8, project/AGENTS.md): T375 moved those prompts into the guard, so it needs a setting there, read from the last commit and kept by the approval gate
 - Depends on: T376
 - Touches: work/SaaSAllTheThings: ONBOARDING.md, README.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: onboarding detects the assistants, has the user confirm them, and ends when the doctor finds nothing to fix (check) · one item goes from onboarding to an approved commit in Claude Code and in OpenClaw on a throwaway project (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
