@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B94 · R11
+**Next IDs:** T385 · B95 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -238,6 +238,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
+- Brief: Scope › Planned framework changes
+
+### B94 · App-Director and Godot-Director in OpenClaw: a path that ends in `</arg_value>>` passes the file guards · todo · S · agent · high
+- Touches: work/App-Director and work/Godot-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
+- Repro: in OpenClaw, have a session write `tools/check.sh</arg_value>>` or read `.env</arg_value>>` → expected: refused, as without the ending / actual: OpenClaw strips the ending after the plugin has judged the path, so the write and the read go through (OpenClaw's code read, not yet run in these two)
+- Note: also show in an approval request that a long command was cut, as SaaSAllTheThings does since T375
+- Found in: T375, whose fix is the reference
 - Brief: Scope › Planned framework changes
 
 ### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · todo · M · agent · med
