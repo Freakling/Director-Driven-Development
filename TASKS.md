@@ -139,14 +139,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T371 · Release Godot-Director 4.11.0 · todo · S · agent
+### T371 · Release Godot-Director 4.11.0 · in-progress 2026-12-24 · S · agent
 - Depends on: T370
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T365 to T370, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T372 · SaaSAllTheThings: a commit gate for records and the director's approval · todo · L · agent
+### T372 · SaaSAllTheThings: a commit gate for records and the director's approval · in-progress 2026-12-24 · L · agent
 - Depends on: -
 - Touches: work/SaaSAllTheThings: framework/tools/records.sh (new), framework/.githooks/pre-commit, framework/.githooks/commit-msg (new), framework/.claude/hooks/record-approval.sh (new), framework/.claude/hooks/record-watch.sh (new), framework/.claude/hooks/record-paths.sh (new), guard-authority.sh and guard-commands.sh, framework/.claude/settings.json, framework/tools/setup-clone.sh, project/tools/check.cfg, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a commit that changes the PRD, the decisions, an ADR, a confirmed user story, or an item's status or outcomes is refused unless the director approved a summary with exactly those lines, as in App-Director (test) · only a message that is nothing but an approval word, or the question dialog's Approve option, records an approval, and any other message withdraws one that isn't committed yet (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
