@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T365 · B82 · R11
+**Next IDs:** T381 · B83 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -90,6 +90,124 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
+
+### T365 · Godot-Director: a commit gate for records and the director's approval · todo · L · agent
+- Depends on: -
+- Touches: work/Godot-Director: framework/tools/records.sh (new), framework/.githooks/pre-commit, framework/.githooks/commit-msg (new), framework/.claude/hooks/record-approval.sh (new), framework/.claude/hooks/record-watch.sh (new), framework/.claude/hooks/record-paths.sh (new), guard-protected.sh and guard-git.sh, framework/.claude/settings.json, framework/tools/setup-clone.sh, project/tools/check.cfg, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: a commit that changes the GDD, the decisions, a confirmed user story where the game keeps them, or an item's status or outcomes is refused unless the director approved a summary with exactly those lines, as in App-Director (test) · only a message that is nothing but an approval word, or the question dialog's Approve option, records an approval, and any other message withdraws one that isn't committed yet (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T366 · Godot-Director: `proposed` items, and the procedures write records through the approved summary · todo · M · agent
+- Depends on: T365
+- Touches: work/Godot-Director: framework/.godot-director/rules.md, framework/.godot-director/tasks.md, framework/.godot-director/procedures/*.md, framework/.claude/agents/*.md, project/tools/check.cfg, ONBOARDING.md, README.md, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: an item the assistant files by itself is `proposed` and no procedure picks it, with the bugs rule and its setting as in App-Director (check) · every procedure that writes records from a conversation registers a summary, shows its lines and waits for the approval (check) · the CHANGELOG has the upgrade steps for the hooks, the git hook and the settings, and the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T367 · Godot-Director: actions that publish ask first, and shell commands stay out of `director/` · todo · M · agent
+- Depends on: T365
+- Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: a push to main, a tag, a GitHub release and a change of git's settings each ask the director first, and reading them or pushing another branch doesn't (test) · a shell command that writes, moves or deletes in `director/` is blocked, also for a project in Windows' temp folder, and reading there passes (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T368 · Godot-Director installs for OpenClaw, with a plugin for the rules, guards and approvals · todo · L · agent
+- Depends on: T366, T367
+- Touches: work/Godot-Director: install.sh, framework/.openclaw/plugin/ (new), tests/openclaw-plugin.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: the installer takes the assistants to install for (Claude Code by default) and copies the skills for OpenClaw from their one source (test) · in a Godot-Director project the plugin adds `AGENTS.md`, the rules and the skill triggers, runs the same guard scripts and records a typed approval, and it leaves other projects alone, those of the other two frameworks included (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T369 · Godot-Director: the three agents, the doctor and the model test in OpenClaw · todo · M · agent
+- Depends on: T368
+- Touches: work/Godot-Director: framework/.openclaw/setup.mjs, doctor.mjs, qualify.mjs and openclaw.mjs (new), framework/.godot-director/procedures/next-task.md and refresh-model-sizing.md, project/AGENTS.md, tests/openclaw-scripts.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: setup makes the builder, the reviewer and the researcher as OpenClaw agents, and the last two can't write (test) · the doctor names each problem with its fix, Godot itself included, and tests a model on this framework's own procedures; a model that fails can't change files unless the user overrides it (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T370 · Godot-Director: one onboarding for both assistants, tried on a throwaway project · todo · M · agent
+- Depends on: T369
+- Touches: work/Godot-Director: ONBOARDING.md, README.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: onboarding detects the assistants, has the user confirm them, and ends when the doctor finds nothing to fix (check) · one item goes from onboarding to an approved commit in Claude Code and in OpenClaw on a throwaway project (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T371 · Release Godot-Director 4.11.0 · todo · S · agent
+- Depends on: T370
+- Touches: work/Godot-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries T365 to T370, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T372 · SaaSAllTheThings: a commit gate for records and the director's approval · todo · L · agent
+- Depends on: -
+- Touches: work/SaaSAllTheThings: framework/tools/records.sh (new), framework/.githooks/pre-commit, framework/.githooks/commit-msg (new), framework/.claude/hooks/record-approval.sh (new), framework/.claude/hooks/record-watch.sh (new), framework/.claude/hooks/record-paths.sh (new), guard-authority.sh and guard-commands.sh, framework/.claude/settings.json, framework/tools/setup-clone.sh, project/tools/check.cfg, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: a commit that changes the PRD, the decisions, an ADR, a confirmed user story, or an item's status or outcomes is refused unless the director approved a summary with exactly those lines, as in App-Director (test) · only a message that is nothing but an approval word, or the question dialog's Approve option, records an approval, and any other message withdraws one that isn't committed yet (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T373 · SaaSAllTheThings: `proposed` items, and the procedures write records through the approved summary · todo · M · agent
+- Depends on: T372
+- Touches: work/SaaSAllTheThings: framework/.satt/rules.md, framework/.satt/tasks.md, framework/.satt/procedures/*.md, framework/.claude/agents/*.md, project/tools/check.cfg, ONBOARDING.md, README.md, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: an item the assistant files by itself is `proposed` and no procedure picks it, with the bugs rule and its setting as in App-Director (check) · every procedure that writes records from a conversation registers a summary, shows its lines and waits for the approval (check) · the CHANGELOG has the upgrade steps for the hooks, the git hook and the settings, and the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T374 · SaaSAllTheThings: actions that publish ask first, and shell commands stay out of `director/` · todo · M · agent
+- Depends on: T372
+- Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: a push to main, a tag, a GitHub release and a change of git's settings each ask the director first, and reading them or pushing another branch doesn't (test) · a shell command that writes, moves or deletes in `director/` is blocked, also for a project in Windows' temp folder, and reading there passes (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T375 · SaaSAllTheThings installs for OpenClaw, with a plugin for the rules, guards and approvals · todo · L · agent
+- Depends on: T373, T374
+- Touches: work/SaaSAllTheThings: install.sh, framework/.openclaw/plugin/ (new), tests/openclaw-plugin.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: the installer takes the assistants to install for (Claude Code by default) and copies the skills for OpenClaw from their one source (test) · in a SaaSAllTheThings project the plugin adds `AGENTS.md`, the rules and the skill triggers, runs the same guard scripts and records a typed approval, and it leaves other projects alone, those of the other two frameworks included (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T376 · SaaSAllTheThings: the three agents, the doctor and the model test in OpenClaw · todo · M · agent
+- Depends on: T375
+- Touches: work/SaaSAllTheThings: framework/.openclaw/setup.mjs, doctor.mjs, qualify.mjs and openclaw.mjs (new), framework/.satt/procedures/next-task.md and refresh-model-sizing.md, project/AGENTS.md, tests/openclaw-scripts.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: setup makes the builder, the reviewer and the researcher as OpenClaw agents, and the last two can't write (test) · the doctor names each problem with its fix, and tests a model on this framework's own procedures; a model that fails can't change files unless the user overrides it (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T377 · SaaSAllTheThings: one onboarding for both assistants, tried on a throwaway project · todo · M · agent
+- Depends on: T376
+- Touches: work/SaaSAllTheThings: ONBOARDING.md, README.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: onboarding detects the assistants, has the user confirm them, and ends when the doctor finds nothing to fix (check) · one item goes from onboarding to an approved commit in Claude Code and in OpenClaw on a throwaway project (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T378 · Release SaaSAllTheThings 0.19.0 · todo · S · agent
+- Depends on: T377
+- Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries T372 to T377, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T379 · Trial: a local 9B model replays four PKSEI tasks in OpenClaw · todo · M · agent
+- Depends on: T371, T378
+- Touches: product/research/ (a new note); PKSEI is cloned into a throwaway folder and nothing is pushed to it
+- Done when: PKSEI's T3, T4, T5 and B1 are each built by the 9B model in OpenClaw from the commit before the original, on the released Godot-Director, without the model seeing the original solution (check) · the note gives, per task, whether the check and the original tests pass, a review with Claude against the original commit, the time and tokens, and every rule the model broke or a guard stopped (check) · the note ends with a recommendation on rebuilding PKSEI from the start, for the director to decide (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T380 · Docs follow Godot-Director 4.11.0 and SaaSAllTheThings 0.19.0 · todo · M · agent
+- Depends on: T371, T378
+- Touches: frameworks.lock, docs/**/*.md (the links to both, installing, the framework pages, design sessions and records)
+- Done when: `frameworks.lock` and every link to the two are at the new releases (check) · the pages say what the releases ship about OpenClaw and the approval of records, checked against them (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Framework features
+- Stories: -
+
+### B82 · App-Director: shell commands can change files in director/ when the project is in Windows' temp folder · todo · S · agent · low
+- Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: in a project under Windows' temp folder, with CLAUDE_PROJECT_DIR set to its C:/ path, run `rm director/notes.md` → expected: the guard blocks it, as in any other folder / actual: it passes, since Git Bash calls that folder /tmp and the two paths don't match
+- Found in: ad hoc, after 1.17.0
+- Brief: Scope › Planned framework changes
 
 ### T364 · Docs follow App-Director 1.17.0, with OpenClaw · todo · M · agent
 - Depends on: T363
