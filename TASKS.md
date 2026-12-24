@@ -140,6 +140,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T371 · Release Godot-Director 4.11.0 · in-progress 2026-12-24 · S · agent
+- PRs: Godot-Director #58 (open)
 - Depends on: T370
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T365 to T370, the bundle is merged and `tools/work-release.sh` has tagged and published it
