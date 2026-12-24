@@ -209,6 +209,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T380 · Docs follow Godot-Director 4.11.0 and SaaSAllTheThings 0.19.0 · todo · M · agent
+- Note: docs/openclaw.md covers App-Director only; add the other two there (folders, plugin names, what differs), in plain words, with every term explained where it first appears
 - Depends on: T371, T378
 - Touches: frameworks.lock, docs/**/*.md (the links to both, installing, the framework pages, design sessions and records)
 - Done when: `frameworks.lock` and every link to the two are at the new releases (check) · the pages say what the releases ship about OpenClaw and the approval of records, checked against them (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)

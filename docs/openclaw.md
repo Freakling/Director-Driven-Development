@@ -123,7 +123,7 @@ You can use both on the same app. Run the installer from the App-Director folder
 
 ## Where everything is
 
-In Claude Code, everything is in the `.claude` folder in your app. In OpenClaw it's split in two: some files are in your app, and the rest is in OpenClaw's own folder on your computer.
+With Claude Code, everything is in your app's folder, and Claude Code's own parts are under `.claude`. With OpenClaw it's split in two: some files are in your app's folder, and the rest is in OpenClaw's own folder on your computer.
 
 ### In your app's folder, saved in git
 
