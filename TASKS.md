@@ -214,25 +214,27 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T367, confirmed against 1.17.1
 - Brief: Scope › Planned framework changes
 
-### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · todo · S · agent · low
+### B85 · Onboarding creates director/ with a command or file tool that the guards refuse once they are loaded · in-progress 2026-12-24 · S · agent · low
 - Touches: work/App-Director and work/Godot-Director: ONBOARDING.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: run onboarding in a project whose hooks are already loaded and that has no `director/` → expected: the folder and its README are made / actual: the guard blocks both (from reading; the guard's answer to `mkdir -p director` is confirmed)
 - Found in: T367
 - Brief: Scope › Framework features
 
 ### B88 · App-Director: ways past the guards and the approval in OpenClaw, and writes into .git in both assistants · in-progress 2026-12-24 · M · agent · high
+- PRs: App-Director #61 (open)
 - Touches: work/App-Director: framework/.openclaw/plugin/core.js, framework/.claude/hooks/guard-commands.sh and guard-protected.sh, tests/openclaw-plugin.mjs, selftest.sh, README.md, framework/.app-director/rules.md, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw, run `bash "$R" "$A" S7 --hook --word ok --by prompt` with `R=tools/records.sh` and `A=approve` in the exec call's `env`; or write `.git/hooks/pre-commit` with a file tool or `cp`, in Claude Code too → expected: refused / actual: it runs, so an approval is forged or the commit gate is gone
 - Found in: T368's review, reproduced on 8dcc672 (1.17.1 and B84); the smaller gaps its fixes closed in Godot-Director were reproduced there too
 - Brief: Scope › Planned framework changes
 
-### B89 · A write inside a substitution gets past the guards of director/ and .git · todo · S · agent · med
+### B89 · A write inside a substitution gets past the guards of director/ and .git · in-progress 2026-12-24 · M · agent · med
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, and work/Godot-Director: framework/.claude/hooks/guard-git.sh; both: selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `echo $(rm director/notes.md)` or `echo $(cp x .git/config)` → expected: refused, as without the substitution / actual: it passes in both frameworks
 - Found in: T368
 - Brief: Scope › Planned framework changes
 
 ### B86 · App-Director: a session in OpenClaw can change another framework's plugin · in-progress 2026-12-24 · S · agent · med
+- PRs: App-Director #61 (open)
 - Touches: work/App-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: with the App-Director and Godot-Director plugins in one gateway, have a session in an App-Director project edit a file in OpenClaw's `extensions/godot-director` → expected: refused, as for `extensions/app-director` / actual: allowed (from reading the code, not reproduced)
 - Found in: T368
