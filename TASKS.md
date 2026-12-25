@@ -187,7 +187,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T377 · SaaSAllTheThings: one onboarding for both assistants, tried on a throwaway project · todo · M · agent
+### T377 · SaaSAllTheThings: one onboarding for both assistants, tried on a throwaway project · in-progress 2026-12-25 · M · agent
 - Note: waits for T387 too, which changes the onboarding it joins
 - Note: bring back that an app may deploy to dev without a prompt (ONBOARDING.md section 8, project/AGENTS.md): T375 moved those prompts into the guard, so it needs a setting there, read from the last commit and kept by the approval gate
 - Depends on: T376
@@ -234,6 +234,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T387 · SaaSAllTheThings in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
+- PRs: SaaSAllTheThings #53 (open)
 - Depends on: T376, T385
 - Touches: work/SaaSAllTheThings: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: it does what T385 does, with the programs of the app's stack, such as .NET, Node and the Azure CLI (test) · the same real run in OpenClaw passes in a throwaway app (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
