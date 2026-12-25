@@ -366,6 +366,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B104 · Godot-Director: key files can be read by a shell command and by Claude Code's Read tool · in-progress 2026-12-25 · XS · agent · med
+- PRs: Godot-Director #59 (open)
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, framework/.claude/settings.json, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: read a `.pem` or `.key` file in a game with a shell command or the Read tool → expected: refused, as App-Director and this framework's OpenClaw file tools do / actual: it passes (found by the builder in the code)
 - Found in: B103
@@ -396,6 +397,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B105 · All three frameworks: a commit message that puts a reader's name before a secret file's is refused · todo · S · agent · low
+- Note: the same goes for text a heredoc writes to a file, and for a key file: `var type = event.key` in GDScript written with a heredoc is refused
 - Touches: as B100
 - Repro: give the guard `git commit -m` with a message that says "more" and then names an env file → expected: it passes, since a message reads nothing / actual: refused as a read (run by the builder in Godot-Director; App-Director's code reads messages the same way)
 - Found in: B103
