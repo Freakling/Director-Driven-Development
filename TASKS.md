@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B104 · R11
+**Next IDs:** T392 · B104 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -215,6 +215,55 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: frameworks.lock, docs/**/*.md (the links to both, installing, the framework pages, design sessions and records)
 - Done when: `frameworks.lock` and every link to the two are at the new releases (check) · the pages say what the releases ship about OpenClaw and the approval of records, checked against them (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Framework features
+- Stories: -
+
+### T385 · App-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · todo · M · agent
+- Depends on: -
+- Touches: work/App-Director: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: setup fills each project agent's workspace with short files of ours, keeps a file that is already there, and turns off OpenClaw's instruction files and memory search for these agents only (test) · the agents are told that temporary files go in their workspace and everything of the app in the project (test) · setup finds the programs the workflow and the app's stack need, lists them with their folders, and saves the folders for these agents, keeping any already set (test) · the doctor names a program an agent can't run, a leftover first-run file and a setting that differs, each with its fix (test) · onboarding shows the user the programs and has them confirm (check) · in a real OpenClaw with default settings and only Windows' own PATH, an agent runs `bash tools/records.sh`, puts a temporary script in its workspace and leaves git status clean (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T386 · Godot-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · todo · M · agent
+- Depends on: T385
+- Touches: work/Godot-Director: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: it does what T385 does, with Godot among the programs (test) · the same real run in OpenClaw passes in a throwaway game (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T387 · SaaSAllTheThings in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · todo · M · agent
+- Depends on: T376, T385
+- Touches: work/SaaSAllTheThings: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: it does what T385 does, with the programs of the app's stack, such as .NET, Node and the Azure CLI (test) · the same real run in OpenClaw passes in a throwaway app (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T388 · The intro says what DDD is: agentic development on top of an agent harness, not vibe coding · todo · S · agent
+- Depends on: -
+- Touches: docs/index.md, README.md
+- Done when: the home page opens with the text the director approved: "Director-Driven Development is a framework for agentic development: AI agents plan, build and test, and you direct. It isn't vibe coding, where you accept what the AI writes and hope it holds. Here you make the design decisions, and every task has to pass a check. It runs on top of an agent harness, such as Claude Code or OpenClaw." (check) · the README says the same in short, and agent harness is explained where it first appears (check) · `bash tools/check.sh` passes (check)
+- Brief: Pitch
+- Stories: -
+
+### T389 · Release App-Director 1.18.0 · todo · S · agent
+- Depends on: T385
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries T385 and the fixes built since 1.17.2, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T390 · Release Godot-Director 4.12.0 · todo · S · agent
+- Depends on: T386
+- Touches: work/Godot-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries T386, T383 and the fixes built since 4.11.0, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T391 · Docs: workspaces, memory and programs in OpenClaw, at the new releases · todo · M · agent
+- Depends on: T380, T389, T390
+- Touches: frameworks.lock, docs/openclaw.md, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
+- Done when: `docs/openclaw.md` says in plain words where the app and the temporary files go, that memory is off and why, which programs the agents need, how onboarding finds them and what to do when one is missing, checked against the releases (check) · the pins and links are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Planned framework changes
 - Stories: -
 
 ### B84 · App-Director: a push to main, a tag or a release combined with some commands doesn't ask · done · S · agent · med

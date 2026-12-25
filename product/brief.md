@@ -7,6 +7,8 @@
 
 The how-to reference for Director-Driven Development, centred on the three frameworks: what the method is, how the loop and its roles work, how to keep token costs down, and how to install and use Godot-Director, App-Director and SaaSAllTheThings. The blog at saemundsson.se explains why, and pages link to the post behind them where one explains it; this site explains how. Each framework's repository stays the source of truth for its procedures.
 
+**What it is:** a framework for agentic development, where AI agents plan, build and test and the human directs. It isn't vibe coding: the human makes the design decisions, and every task has to pass a check. It runs on top of an agent harness, such as Claude Code or OpenClaw, and isn't one itself.
+
 **Who it's for:** anyone who wants to use AI coding agents to build software and stay in control of what gets built. The site is aimed at hands-on builders as the most likely first audience, but the framework is not limited to developers or tech leads.
 
 **What a visit should lead to:** the reader installs one of the frameworks, or applies the roles, the loop and the check in their own setup.
@@ -118,6 +120,7 @@ Changes the director has decided that aren't released yet.
 - **A pilot of SaaSAllTheThings in Azure:** the director deploys the example app to an Azure sandbox with Azure Policy Deny assignments and Defender for Cloud, tests it from outside and records the results.
 - **SaaSAllTheThings' check gets faster in two steps:** first its backend stack, Bicep compile and project steps run side by side; then a fast tier checks each build and commit by area and by package, and the full check runs when it's due, before a push, at the end of a run and for a release. The architecture rules and the secrets scan run in full every time.
 - **OpenClaw support in Godot-Director and SaaSAllTheThings:** the same workflow in Claude Code and OpenClaw, as App-Director has it: one source of rules, skills and guard scripts, one onboarding that detects the assistant and sets it up, and a doctor script that verifies the setup and tests whether the model can follow the procedures. Each also gets App-Director's gate that refuses records nobody approved. A trial with a local model on tasks from PKSEI follows.
+- **OpenClaw agents work like Claude Code's, in all three frameworks:** the project's git repository holds the app and its records, and each agent's own workspace holds only its temporary files. OpenClaw's own instruction files and its memory are off for the project's agents, and no other agent of the user changes. Onboarding finds the programs the workflow needs, shows them to the user and saves where they are for these agents, and the doctor checks that they work.
 - **Approval for actions that publish:** in both assistants and all three frameworks, a push to main, a tag, a release and a change to git config each need the director's approval at that moment.
 
 ## Core Flows
