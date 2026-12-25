@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T392 · B108 · R11
+**Next IDs:** T393 · B110 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -188,6 +188,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T377 · SaaSAllTheThings: one onboarding for both assistants, tried on a throwaway project · in-progress 2026-12-25 · M · agent
+- PRs: SaaSAllTheThings #53 (open)
 - Note: waits for T387 too, which changes the onboarding it joins
 - Note: bring back that an app may deploy to dev without a prompt (ONBOARDING.md section 8, project/AGENTS.md): T375 moved those prompts into the guard, so it needs a setting there, read from the last commit and kept by the approval gate
 - Depends on: T376
@@ -268,6 +269,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Depends on: T380, T389, T390
 - Touches: frameworks.lock, docs/openclaw.md, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
 - Done when: `docs/openclaw.md` says in plain words where the app and the temporary files go, that memory is off and why, which programs the agents need, how onboarding finds them and what to do when one is missing, checked against the releases (check) · the pins and links are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Planned framework changes
+- Stories: -
+
+### T392 · SaaSAllTheThings: ask before the other deploys to Azure too · proposed · S · agent
+- Depends on: -
+- Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Done when: `az webapp`, `az containerapp`, `az stack`, the Az PowerShell deploys and `gh workflow run` for an environment ask as `func azure` and `az deployment` do, and not only when they say prod (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
@@ -360,6 +368,18 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, framework/.claude/settings.json, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: read a `.pem` or `.key` file in a game with a shell command or the Read tool → expected: refused, as App-Director and this framework's OpenClaw file tools do / actual: it passes (found by the builder in the code)
 - Found in: B103
+- Brief: Scope › Planned framework changes
+
+### B108 · All three frameworks: in OpenClaw on Windows, nothing tells the agent how to write the Approved line in PowerShell · todo · S · agent · med
+- Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
+- Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
+- Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B109 · All three frameworks: after an approval, the notice says no approval covers lines while they are being written · todo · S · agent · low
+- Touches: the framework/.claude/hooks/record-watch.sh of each clone under work/, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: approve a summary, then write only some of its lines → expected: the notice says which approved lines are still missing / actual: it says that no approval of the human's covers them (run by the builder in SaaSAllTheThings)
+- Found in: T377
 - Brief: Scope › Planned framework changes
 
 ### B107 · All three frameworks: rarer ways to run printed text or a moved folder get past the command guard · todo · S · agent · low
