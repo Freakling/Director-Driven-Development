@@ -22,9 +22,24 @@ It uses the same checks as in Claude Code, and it leaves your other agents in Op
 
 OpenClaw can use almost any AI model, including small ones that run on your own computer. Some of them forget the rules halfway, or say that something works when it doesn't. So each model does five small jobs in a practice app first. A model that fails can still answer your questions, but it can't change your files.
 
-## A model needs room to think
+## A model needs a context window of 64K
 
-That's why we ask for 64K tokens. With half of that, the rules and instructions alone fill it up, and it never finishes a task.
+Much of it is taken before the agent has done anything. This is roughly what the orchestrator uses when it starts on a task:
+
+| What | Tokens |
+|---|---|
+| OpenClaw's own instructions and its tools | 12K |
+| App-Director's rules and your `AGENTS.md` | 6K |
+| The instructions for the kind of work, such as building the next task | 5K |
+| **Used before the work starts** | **23K** |
+
+The rest is for the work itself: your task list and design, the code it reads, what the commands and the check print, and its own answers. All of that adds up while it works.
+
+- **With 32K,** about 9K is left. A few code files fill that, so the agent runs out in the middle of a task and never finishes it.
+- **With 64K,** about 40K is left, which is enough for one task at a time.
+- **With more,** it can read more of your code at once. That helps when the app grows or a task touches many files.
+
+The builder, the reviewer and the researcher each have a context window of their own, so what they read doesn't fill the orchestrator's.
 
 ## What it doesn't protect against
 

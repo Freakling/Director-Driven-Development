@@ -5,7 +5,7 @@ You do this once for each app and computer. Most of it is done by an agent, and 
 ## What you need before you start
 
 - **OpenClaw,** installed and working, so that you can chat with an agent in it.
-- **At least one AI model** in OpenClaw with room for 64K tokens. That's how much text it can keep in mind at once. Set it in two places: where the model runs, and as `contextWindow` for that model in OpenClaw.
+- **At least one AI model** in OpenClaw with a context window of 64K tokens or more. The rules, OpenClaw's own tools and the instructions for a task take about 23K before any work is done, and your code has to fit in the rest ([how it's used](why.md#a-model-needs-a-context-window-of-64k)). Set the size in two places: where the model runs, and as `contextWindow` for that model in OpenClaw.
 - **The same programs as for Claude Code:** git, bash and gitleaks, and the tools for the kind of app you build. They're listed in [What to have installed](../how-to/start.md#what-to-have-installed).
 - **A folder for your app,** new or existing.
 
