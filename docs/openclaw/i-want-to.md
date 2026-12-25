@@ -36,7 +36,30 @@ Then restart OpenClaw with `openclaw gateway restart`.
 
 ## I want to use both Claude Code and OpenClaw
 
-You can use both on the same app. If it already uses Claude Code, ask Claude Code to add OpenClaw to the framework, and follow [the setup](setup.md#set-it-up) from step 2. To do it by hand, run the framework's installer with `--tools claude,openclaw`. Its `ONBOARDING.md` shows how: [App-Director](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.12.0/ONBOARDING.md) or [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.19.0/ONBOARDING.md).
+You can use both on the same app. If it already uses Claude Code, ask Claude Code to add OpenClaw to the framework, and follow [the setup](setup.md#set-it-up) from step 2. To do it by hand, run the framework's installer with `--tools claude,openclaw`. Its `ONBOARDING.md` shows how: [App-Director](https://github.com/Freakling/App-Director/blob/v1.19.0/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.13.0/ONBOARDING.md) or [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.0/ONBOARDING.md).
+
+## I want to try something in a prototype
+
+A prototype is a separate copy of your project where you try an idea fast ([how prototypes work](../how-to/prototype.md)). An OpenClaw agent always works in the folder it was set up for, so the copy gets agents of its own.
+
+1. Ask your orchestrator for one, for example `/prototype quick-add`. It makes the copy in a new folder beside your project and tells you where.
+2. Open a terminal in that new folder and add the agents. The restart also stops what your other agents are doing, so wait until they're done:
+
+    ```
+    node .openclaw/setup.mjs --agent proto-quick-add --apply
+    openclaw gateway restart
+    ```
+
+3. In OpenClaw, choose the agent `proto-quick-add` and try your idea with it.
+4. When you've seen enough, go back to your usual orchestrator and ask for `/prototype harvest quick-add`. You then decide what to keep.
+5. When the copy has been removed, remove its four agents too:
+
+    ```
+    openclaw agents delete proto-quick-add
+    openclaw agents delete proto-quick-add-builder
+    openclaw agents delete proto-quick-add-reviewer
+    openclaw agents delete proto-quick-add-researcher
+    ```
 
 ## I want to upgrade the framework
 
@@ -70,4 +93,4 @@ The commands here are for App-Director. For the other two, use [their name in Op
 2. Open the `.openclaw` folder in your user folder. Delete `app-director/` and the four workspace folders with your app's name.
 3. Remove the four agents from `openclaw.json` in the same folder.
 
-Your app and its git history stay as they are. Each framework's `PRIVACY.md` lists everything the setup stores on your computer: [App-Director](https://github.com/Freakling/App-Director/blob/v1.18.0/PRIVACY.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.12.0/PRIVACY.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.19.0/PRIVACY.md).
+Your app and its git history stay as they are. Each framework's `PRIVACY.md` lists everything the setup stores on your computer: [App-Director](https://github.com/Freakling/App-Director/blob/v1.19.0/PRIVACY.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.13.0/PRIVACY.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.0/PRIVACY.md).

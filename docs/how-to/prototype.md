@@ -4,7 +4,7 @@
 
 > Say "Let me try a quick-add button in a prototype", or type `/prototype quick-add`. The agent makes a separate copy of the project on its own branch, you try the change there fast, and a harvest later turns what felt right into decisions, user stories and items that are built from main. The prototype itself is never merged.
 
-All three frameworks ship `/prototype`: App-Director, Godot-Director and SaaSAllTheThings. Nothing to install: run it in Claude Code, in the project where the framework is installed.
+All three frameworks ship `/prototype`: App-Director, Godot-Director and SaaSAllTheThings. Nothing to install: run it in Claude Code or OpenClaw, in the project where the framework is installed.
 
 ## Two ways to do it
 
@@ -36,7 +36,7 @@ A prototype is for feeling an idea, so it skips the parts of the loop that make 
 
 1. **Start in the main session.** Say what you want to try and give it a name, in lowercase letters, digits and dashes, such as `quick-add`, or let the agent propose one. It runs `bash tools/prototype.sh start <name>`, which creates the worktree `../<project folder>-proto-<name>` on a new branch `proto/<name>` from your local `main`, with no upstream. It runs `bash tools/setup-clone.sh` there and commits `PROTOTYPE.md`, your notes under *What we're trying*, *How it felt* and *What to keep*. Uncommitted changes in your checkout don't go with it. If `origin/main`, as last fetched, is ahead of `main`, it creates nothing and offers two ways on: bring main up to date first (you approve the `git pull --ff-only`), or start from main as it is.
 2. **Capture the screens before.** Where the project has screens, the agent offers to capture the ones the prototype will change, now and in the main checkout ([How do I work with UI changes?](ui.md)).
-3. **Open the second session** in the new folder. Where the tool can't start one itself, the agent says how: in Claude Code, open a new terminal there and run `claude`. Gitignored files aren't in the worktree, so if the app needs its `.env` or local settings, copy them there yourself. The agent never reads or copies them. Dependencies are installed as in any new clone.
+3. **Open the second session** in the new folder. Where the tool can't start one itself, the agent says how: in Claude Code, open a new terminal there and run `claude`. In OpenClaw, the prototype gets [agents of its own](../openclaw/i-want-to.md#i-want-to-try-something-in-a-prototype). Gitignored files aren't in the worktree, so if the app needs its `.env` or local settings, copy them there yourself. The agent never reads or copies them. Dependencies are installed as in any new clone.
 4. **Try it.** Ask for the smallest change that lets you feel the idea. Run the app or game and tell the agent how it felt. It writes your words in `PROTOTYPE.md` and commits them with the work, and the harvest reads them.
 5. **Capture the screens after,** when you want to compare. They land in the worktree's `captures/` folder under the same names as the before in the main checkout.
 6. **Finish.** When you have seen enough, the agent commits everything and asks you to stop the prototype's app or game and close its session. Go back to the main session.
@@ -64,6 +64,6 @@ A prototype is for feeling an idea, so it skips the parts of the loop that make 
 
 - The [`/prototype` skill page](../skills/prototype.md), with what the gates are in each framework.
 - The harvest files stories as well as decisions: [User stories](../concept/user-stories.md), and [How do I decide what gets built?](decide.md) for the session itself.
-- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.18.0/framework/.app-director/procedures/prototype.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.12.0/framework/.godot-director/procedures/prototype.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.19.0/framework/.satt/procedures/prototype.md).
+- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.19.0/framework/.app-director/procedures/prototype.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.13.0/framework/.godot-director/procedures/prototype.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.20.0/framework/.satt/procedures/prototype.md).
 
 <div class="takeaway"><span>Try it fast in a prototype, then build what you keep from main.</span><span class="url"><a href="index.md">All questions</a></span></div>

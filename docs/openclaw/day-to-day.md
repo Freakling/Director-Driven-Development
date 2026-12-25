@@ -6,7 +6,7 @@ You talk to the orchestrator in OpenClaw's chat, and it gets the work done with 
 
 **When the orchestrator wants to write down a decision,** it shows you the exact text first. Type `ok` and nothing else, in OpenClaw's own chat. Claude Code has an Approve button for this, and OpenClaw doesn't. If your ok doesn't seem to count, see [An approval isn't recognised](../how-to/trouble.md#an-approval-isnt-recognised).
 
-**When an agent wants to run a command,** OpenClaw asks if you haven't allowed that command before. Choose Allow Always for the ones you trust, and you'll be asked less and less. Some things you're asked about every time, such as pushing to main or publishing a release.
+**When an agent wants to run a command,** OpenClaw asks if you haven't allowed that command before. Choose Allow Always for the ones you trust, and you'll be asked less and less. Some things you're asked about every time, such as pushing to main, merging a pull request or publishing a release.
 
 ## Other differences
 

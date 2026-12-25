@@ -33,6 +33,7 @@ Three frameworks put Director-Driven Development to work. The same loop runs all
 In Claude Code and in OpenClaw, the agent has to ask you every time before it:
 
 - pushes to main, master or the remote's default branch;
+- merges a pull request, or sets one to merge by itself;
 - creates, moves, deletes or pushes a tag;
 - creates, changes or deletes a GitHub release;
 - releases to production;

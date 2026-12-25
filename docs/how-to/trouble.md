@@ -125,7 +125,7 @@ This is [the records gate](../concept/records.md#the-records-gate), working as i
 - **The agent's `git revert`, `cherry-pick`, `rebase` or `am` is refused.** They make commits without the gate, so you run them yourself.
 - **A write to the design document or the decisions with a file tool is refused.** It needs an open approval: one that is given and not yet used by a commit.
 
-### You're asked before a push, a tag, a release or a deploy
+### You're asked before a push, a merge, a tag, a release or a deploy
 
 This is the framework's command guard, in Claude Code and OpenClaw, asking for your yes at that moment ([what asks you first](../frameworks/index.md#what-asks-you-first)). Claude Code shows a permission prompt and OpenClaw an approval request. Without a yes, the command doesn't run.
 
@@ -136,6 +136,6 @@ This is by design too: the agent commits only with your approval. Asking for a r
 ## Related
 
 - The install sections of [App-Director](../frameworks/app-director.md#install), [Godot-Director](../frameworks/godot-director.md#install) and [SaaSAllTheThings](../frameworks/saasallthethings.md#install).
-- The procedures: [App-Director onboarding](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md), [Godot-Director onboarding](https://github.com/Freakling/Godot-Director/blob/v4.12.0/ONBOARDING.md) and [SaaSAllTheThings onboarding](https://github.com/Freakling/SaaSAllTheThings/blob/v0.19.0/ONBOARDING.md).
+- The procedures: [App-Director onboarding](https://github.com/Freakling/App-Director/blob/v1.19.0/ONBOARDING.md), [Godot-Director onboarding](https://github.com/Freakling/Godot-Director/blob/v4.13.0/ONBOARDING.md) and [SaaSAllTheThings onboarding](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.0/ONBOARDING.md).
 
 <div class="takeaway"><span>Update, restart, and the commands you expect are there.</span><span class="url"><a href="index.md">All questions</a></span></div>
