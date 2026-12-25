@@ -147,48 +147,48 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: -
 - Stories: -
 
-### T372 · SaaSAllTheThings: a commit gate for records and the director's approval · in-progress 2026-12-24 · L · agent
-- PRs: SaaSAllTheThings #53 (open)
+### T372 · SaaSAllTheThings: a commit gate for records and the director's approval · done 2026-12-25 · L · agent
+- PRs: SaaSAllTheThings #53 (merged)
 - Depends on: -
 - Touches: work/SaaSAllTheThings: framework/tools/records.sh (new), framework/.githooks/pre-commit, framework/.githooks/commit-msg (new), framework/.claude/hooks/record-approval.sh (new), framework/.claude/hooks/record-watch.sh (new), framework/.claude/hooks/record-paths.sh (new), guard-authority.sh and guard-commands.sh, framework/.claude/settings.json, framework/tools/setup-clone.sh, project/tools/check.cfg, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a commit that changes the PRD, the decisions, an ADR, a confirmed user story, or an item's status or outcomes is refused unless the director approved a summary with exactly those lines, as in App-Director (test) · only a message that is nothing but an approval word, or the question dialog's Approve option, records an approval, and any other message withdraws one that isn't committed yet (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T373 · SaaSAllTheThings: `proposed` items, and the procedures write records through the approved summary · in-progress 2026-12-24 · M · agent
-- PRs: SaaSAllTheThings #53 (open)
+### T373 · SaaSAllTheThings: `proposed` items, and the procedures write records through the approved summary · done 2026-12-25 · M · agent
+- PRs: SaaSAllTheThings #53 (merged)
 - Depends on: T372
 - Touches: work/SaaSAllTheThings: framework/.satt/rules.md, framework/.satt/tasks.md, framework/.satt/procedures/*.md, framework/.claude/agents/*.md, project/tools/check.cfg, ONBOARDING.md, README.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: an item the assistant files by itself is `proposed` and no procedure picks it, with the bugs rule and its setting as in App-Director (check) · every procedure that writes records from a conversation registers a summary, shows its lines and waits for the approval (check) · the CHANGELOG has the upgrade steps for the hooks, the git hook and the settings, and the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T374 · SaaSAllTheThings: actions that publish ask first, and shell commands stay out of `director/` · in-progress 2026-12-24 · M · agent
-- PRs: SaaSAllTheThings #53 (open)
+### T374 · SaaSAllTheThings: actions that publish ask first, and shell commands stay out of `director/` · done 2026-12-25 · M · agent
+- PRs: SaaSAllTheThings #53 (merged)
 - Depends on: T372
 - Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a push to main, a tag, a GitHub release and a change of git's settings each ask the director first, and reading them or pushing another branch doesn't (test) · a shell command that writes, moves or deletes in `director/` is blocked, also for a project in Windows' temp folder, and reading there passes (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T375 · SaaSAllTheThings installs for OpenClaw, with a plugin for the rules, guards and approvals · in-progress 2026-12-24 · L · agent
-- PRs: SaaSAllTheThings #53 (open)
+### T375 · SaaSAllTheThings installs for OpenClaw, with a plugin for the rules, guards and approvals · done 2026-12-25 · L · agent
+- PRs: SaaSAllTheThings #53 (merged)
 - Depends on: T373, T374
 - Touches: work/SaaSAllTheThings: install.sh, framework/.openclaw/plugin/ (new), tests/openclaw-plugin.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: the installer takes the assistants to install for (Claude Code by default) and copies the skills for OpenClaw from their one source (test) · in a SaaSAllTheThings project the plugin adds `AGENTS.md`, the rules and the skill triggers, runs the same guard scripts and records a typed approval, and it leaves other projects alone, those of the other two frameworks included (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T376 · SaaSAllTheThings: the three agents, the doctor and the model test in OpenClaw · in-progress 2026-12-24 · M · agent
-- PRs: SaaSAllTheThings #53 (open)
+### T376 · SaaSAllTheThings: the three agents, the doctor and the model test in OpenClaw · done 2026-12-25 · M · agent
+- PRs: SaaSAllTheThings #53 (merged)
 - Depends on: T375
 - Touches: work/SaaSAllTheThings: framework/.openclaw/setup.mjs, doctor.mjs, qualify.mjs and openclaw.mjs (new), framework/.satt/procedures/next-task.md and refresh-model-sizing.md, project/AGENTS.md, tests/openclaw-scripts.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: setup makes the builder, the reviewer and the researcher as OpenClaw agents, and the last two can't write (test) · the doctor names each problem with its fix, and tests a model on this framework's own procedures; a model that fails can't change files unless the user overrides it (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T377 · SaaSAllTheThings: one onboarding for both assistants, tried on a throwaway project · in-progress 2026-12-25 · M · agent
-- PRs: SaaSAllTheThings #53 (open)
+### T377 · SaaSAllTheThings: one onboarding for both assistants, tried on a throwaway project · done 2026-12-25 · M · agent
+- PRs: SaaSAllTheThings #53 (merged)
 - Note: waits for T387 too, which changes the onboarding it joins
 - Note: bring back that an app may deploy to dev without a prompt (ONBOARDING.md section 8, project/AGENTS.md): T375 moved those prompts into the guard, so it needs a setting there, read from the last commit and kept by the approval gate
 - Depends on: T376
@@ -197,8 +197,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T378 · Release SaaSAllTheThings 0.19.0 · in-progress 2026-12-25 · S · agent
-- PRs: SaaSAllTheThings #53 (open)
+### T378 · Release SaaSAllTheThings 0.19.0 · done 2026-12-25 · S · agent
+- PRs: SaaSAllTheThings #53 (merged)
 - Depends on: T377
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T372 to T377, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -236,8 +236,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T387 · SaaSAllTheThings in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
-- PRs: SaaSAllTheThings #53 (open)
+### T387 · SaaSAllTheThings in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · done 2026-12-25 · M · agent
+- PRs: SaaSAllTheThings #53 (merged)
 - Depends on: T376, T385
 - Touches: work/SaaSAllTheThings: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: it does what T385 does, with the programs of the app's stack, such as .NET, Node and the Azure CLI (test) · the same real run in OpenClaw passes in a throwaway app (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -305,7 +305,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · in-progress 2026-12-24 · S · agent · low
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
@@ -328,28 +328,28 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B96 · All three frameworks: the command guard misses a wrapper inside a quoted heredoc · in-progress 2026-12-24 · S · agent · high
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `bash <<'E'` with `bash -c 'git push --force'` as its body → expected: refused, as `git push --force` in the same body is / actual: it passes (run against App-Director and SaaSAllTheThings, not yet in Godot-Director)
 - Found in: B91
 - Brief: Scope › Planned framework changes
 
 ### B100 · All three frameworks: a long script outlasts the command guard, and then runs unjudged in Claude Code · in-progress 2026-12-25 · M · agent · high
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard a 17 KB `bash <<'E'` body with many `$(...)` that ends in `git push --force` → expected: refused within the hook's 10 seconds, with the advice to split it or put it in a file when it can't be read in time / actual: no answer after 25 seconds (run in App-Director), and a hook that times out doesn't block
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
 ### B99 · All three frameworks: a commit message that holds a heredoc's start hides the commands after it · in-progress 2026-12-25 · S · agent · high
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
 - Touches: as B100
 - Repro: give the guard `git commit -m 'see <<E'`, then the line `git push --force`, then the line `E` → expected: refused / actual: it passes (run in App-Director and Godot-Director)
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
 ### B101 · All three frameworks: a command piped into a shell, and a cd in a function or a case, get past the command guard · in-progress 2026-12-25 · M · agent · med
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
 - Touches: as B100
 - Repro: give the guard `echo 'git push --force' | bash`, `f() { cd director; rm notes.md; }; f`, `case x in x) cd director; rm notes.md;; esac`, `sudo -u x git rebase main`, or the PowerShell command `(cd director); Remove-Item notes.md` → expected: refused / actual: they pass (run by the builder in SaaSAllTheThings, which found the same in App-Director)
 - Found in: B96
@@ -414,15 +414,15 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B103
 - Brief: Scope › Planned framework changes
 
-### B97 · SaaSAllTheThings: PowerShell can write an approval after a cd into the state folder · in-progress 2026-12-25 · XS · agent · high
-- PRs: SaaSAllTheThings #53 (open)
+### B97 · SaaSAllTheThings: PowerShell can write an approval after a cd into the state folder · done 2026-12-25 · XS · agent · high
+- PRs: SaaSAllTheThings #53 (merged)
 - Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard the PowerShell command `cd .satt/state; Copy-Item x records\S1.approval` → expected: refused, as App-Director does / actual: it passes
 - Found in: B92
 - Brief: Scope › Planned framework changes
 
 ### B98 · All three frameworks: the command guard keeps a cd made inside parentheses · in-progress 2026-12-24 · S · agent · med
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `(cd src && ls); rm director/notes.md` → expected: refused / actual: it passes; and `(cd director && ls); rm src/a` → expected: passes / actual: refused
 - Note: in SaaSAllTheThings `rm build/*/*/*` is also refused, as if it named the approvals; Godot-Director d9e6aaf has the fix
@@ -435,8 +435,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T364
 - Brief: Scope › Planned framework changes
 
-### B93 · SaaSAllTheThings: an accepted ADR that isn't committed excuses a violation in the commit's check · in-progress 2026-12-25 · S · agent · low
-- PRs: SaaSAllTheThings #53 (open)
+### B93 · SaaSAllTheThings: an accepted ADR that isn't committed excuses a violation in the commit's check · done 2026-12-25 · S · agent · low
+- PRs: SaaSAllTheThings #53 (merged)
 - Touches: work/SaaSAllTheThings: framework/tools/check.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: write an accepted ADR with an `Exception:` line, leave it unstaged, and commit the code that breaks the rule → expected: the commit is refused / actual: it passes, since the check reads `adr/` from the working tree
 - Found in: T372
