@@ -355,7 +355,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
-### B102 · All three frameworks: a push that names many branches can be refused as too long on a busy machine · todo · S · agent · low
+### B102 · All three frameworks: a push that names many branches can be refused as too long on a busy machine · in-progress 2026-12-25 · S · agent · low
 - Touches: as B100
 - Repro: with the machine busy, give the guard a `git push` with nine words → expected: judged as quickly as a push with two / actual: git is started twice per word in each of three readings (54 times), which can pass the guard's 6 seconds (run by the builder in SaaSAllTheThings)
 - Found in: B100
@@ -375,50 +375,50 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B103
 - Brief: Scope › Planned framework changes
 
-### B108 · All three frameworks: in OpenClaw on Windows, nothing tells the agent how to write the Approved line in PowerShell · todo · S · agent · med
+### B108 · All three frameworks: in OpenClaw on Windows, nothing tells the agent how to write the Approved line in PowerShell · in-progress 2026-12-25 · S · agent · med
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
 - Brief: Scope › Planned framework changes
 
-### B112 · All three frameworks, OpenClaw: running a script by its path looks like a pass · todo · S · agent · med
+### B112 · All three frameworks, OpenClaw: running a script by its path looks like a pass · in-progress 2026-12-25 · S · agent · med
 - Touches: framework/.openclaw/plugin/ of each clone under work/ (saas-all-the-things: its own plugin folder), selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: on Windows, an OpenClaw agent runs `C:\...\tools\check.sh` (no `bash` in front) on code that doesn't load → expected: the call is refused, with `bash tools/check.sh` as the command to use / actual: "(no output)", which the model reads as a pass and reports as done
 - Found in: T379
 - Brief: Scope › Planned framework changes
 
-### B111 · All three frameworks, OpenClaw: agents get stuck on `cd <folder> && bash tools/check.sh` · todo · S · agent · med
+### B111 · All three frameworks, OpenClaw: agents get stuck on `cd <folder> && bash tools/check.sh` · in-progress 2026-12-25 · S · agent · med
 - Touches: as B112, and the rules text the plugin gives an agent
 - Repro: an OpenClaw agent in its app's folder runs `cd <that folder> && bash tools/check.sh` → expected: the refusal says it is already in the folder and to run `bash tools/check.sh` alone / actual: OpenClaw answers "approval cannot safely bind this command", also when the director would have said yes; in the trial one build never ran its test because of it
 - Found in: T379
 - Brief: Scope › Planned framework changes
 
-### B110 · All three frameworks: after a cd to a folder that doesn't exist, the command guard loses track of the folder · todo · S · agent · low
+### B110 · All three frameworks: after a cd to a folder that doesn't exist, the command guard loses track of the folder · in-progress 2026-12-25 · S · agent · low
 - Touches: as B100
 - Repro: with no director/art, give the guard `cd director; cd art; rm a.md` → expected: refused, since the shell is still in director/ / actual: it passes (run by the builder in SaaSAllTheThings and App-Director)
 - Found in: B101
 - Brief: Scope › Planned framework changes
 
-### B109 · All three frameworks: after an approval, the notice says no approval covers lines while they are being written · todo · S · agent · low
+### B109 · All three frameworks: after an approval, the notice says no approval covers lines while they are being written · in-progress 2026-12-25 · S · agent · low
 - Touches: the framework/.claude/hooks/record-watch.sh of each clone under work/, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: approve a summary, then write only some of its lines → expected: the notice says which approved lines are still missing / actual: it says that no approval of the human's covers them (run by the builder in SaaSAllTheThings)
 - Found in: T377
 - Brief: Scope › Planned framework changes
 
-### B107 · All three frameworks: rarer ways to run printed text or a moved folder get past the command guard · todo · S · agent · low
+### B107 · All three frameworks: rarer ways to run printed text or a moved folder get past the command guard · in-progress 2026-12-25 · S · agent · low
 - Note: false refusal too, in all three: a heredoc written to a file inside a `case` branch is read as commands
 - Touches: as B100
 - Repro: give the guard `bash <(echo '...')`, `echo '...' > >(bash)`, `echo '...' | bash -c 'bash'` or `f() { echo '...'; }; f | bash` with a force push as the text, `f() { rm notes.md; }; cd director; f`, or in PowerShell `function f { cd director; ri notes.md }; f` → expected: refused / actual: they pass (run by the builder in App-Director)
 - Found in: B101
 - Brief: Scope › Planned framework changes
 
-### B106 · All three frameworks: the doctor's model test runs without the programs setup saved · todo · XS · agent · low
+### B106 · All three frameworks: the doctor's model test runs without the programs setup saved · in-progress 2026-12-25 · XS · agent · low
 - Touches: the framework/.openclaw/qualify.mjs of each clone under work/, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
 - Repro: in a terminal without Git's bash on its PATH, run `node .openclaw/doctor.mjs --models` → expected: the test agents find the programs setup saved for the project's agents / actual: they have only the terminal's PATH, so a model can fail for want of bash (read by the builder in the code)
 - Found in: T385
 - Brief: Scope › Planned framework changes
 
-### B105 · All three frameworks: a commit message that puts a reader's name before a secret file's is refused · todo · S · agent · low
+### B105 · All three frameworks: a commit message that puts a reader's name before a secret file's is refused · in-progress 2026-12-25 · S · agent · low
 - Note: also `echo 'cat .godot/export_credentials.cfg' > n.txt` in Godot-Director
 - Note: the same goes for text a heredoc writes to a file, and for a key file: `var type = event.key` in GDScript written with a heredoc is refused
 - Touches: as B100
@@ -441,7 +441,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B92
 - Brief: Scope › Planned framework changes
 
-### B95 · All three frameworks: the prototype procedure doesn't say how to open a prototype's session in OpenClaw · todo · S · agent · low
+### B95 · All three frameworks: the prototype procedure doesn't say how to open a prototype's session in OpenClaw · in-progress 2026-12-25 · S · agent · low
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: procedures/prototype.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw, ask for `/prototype quick-add` and follow Start, step 4 → expected: the steps to talk to an agent in the new folder / actual: it names Claude Code only, and the plugin refuses a session started in another folder
 - Found in: T364
@@ -498,7 +498,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T382 · Merging a pull request asks first, in all three frameworks · todo · S · agent
+### T382 · Merging a pull request asks first, in all three frameworks · in-progress 2026-12-25 · S · agent
 - Depends on: T371, T378
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: the command guard, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: `gh pr merge`, and the same through `gh api`, ask the director first, as a push to main does (test) · each selftest passes, following AGENTS.md › Project rules for framework work (check)
