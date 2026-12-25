@@ -56,6 +56,8 @@ OpenClaw is made for personal assistants, so an agent normally has its own instr
 
 The setup does this for you. The list is here in case you open `openclaw.json` and wonder what something is for.
 
+<div class="ddd-settings" markdown>
+
 | Setting | We set it to | What it means |
 |---|---|---|
 | `cwd` | Your app's folder | The agents work directly on your app's files |
@@ -67,6 +69,8 @@ The setup does this for you. The list is here in case you open `openclaw.json` a
 | `sandbox.mode` | `off` | Commands run directly on your computer, because the agents need your real files and programs |
 | `tools.allow` | For the reviewer and the researcher: read files and run commands. The researcher also gets the web | They have no tool for changing files, and the plugin refuses commands that would |
 | `subagents.allowAgents` | For the orchestrator: the other three | It can start them when there is work for them |
+
+</div>
 
 These settings only apply to the four agents. If `agents.ownership` is empty, we also set it to `explicit`, which OpenClaw needs when it has several agents.
 

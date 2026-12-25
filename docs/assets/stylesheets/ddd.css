@@ -81,6 +81,8 @@ code, kbd, pre { font-family: "IBM Plex Mono", ui-monospace, monospace; }
   font-size: 0.78rem;
 }
 .md-typeset table:not([class]) th { background: var(--card-highlight); color: var(--text); }
+/* A settings table: a setting's name stays on one line. */
+.md-typeset .ddd-settings td:first-child code { white-space: nowrap; }
 
 /* Buttons: outlined in the accent; the primary one filled. */
 .md-typeset .md-button {
