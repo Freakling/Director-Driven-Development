@@ -12,11 +12,11 @@ This page is for someone with a B2B SaaS idea and no code yet. [SaaSAllTheThings
 2. **Write it down first,** in your own words, in the product brief template.
 3. **Install the framework** in your app's repository with one command.
 4. **Answer onboarding.** It settles the backend stack, interviews you about the product, agrees who owns what, and plans the first stages.
-5. **Approve the install commit,** restart Claude Code, and ask for the first task.
+5. **Approve the install commit,** restart Claude Code, and ask for the first task. With OpenClaw, [set it up](../openclaw/setup.md#set-it-up) first.
 
 ## What to have installed
 
-- **Claude Code,** in which you run everything. Other AI assistants that read `AGENTS.md` can use the framework's core, but SaaSAllTheThings is built and tested on Claude Code and the others are untested.
+- **Claude Code or OpenClaw,** or both, in which you run everything. SaaSAllTheThings is built and tested on Claude Code, and on OpenClaw on Windows. Other AI assistants that read `AGENTS.md` can use the framework's core, and are untested.
 - **git.** The SaaS lives in its own git repository. If the folder is not one yet, onboarding offers to run `git init`.
 - **bash.** On Windows it comes with Git for Windows, and every command runs in Git Bash.
 - **The toolchain of your backend stack.** The default is .NET (C#) and needs the .NET SDK 8 or newer. TypeScript and Python are the other stacks that fit Azure Functions, and each needs its own runtime. Onboarding asks which stack you want and recommends .NET.
@@ -27,7 +27,7 @@ Make a folder for the app and open Claude Code in it. An empty folder, or one wi
 
 ## Write it down first
 
-Before you install, describe the product in your own words in the product brief template. Open the [template](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/project/product/director-brief.md) at the latest release and choose Raw to download it. Fill in the product, and the four sections for your customer's architect or product owner if you have one: the enterprise architecture, the requirements, the security requirements and the control frameworks. Leave out what you have not decided. Keep it in the app's repository at `product/director-brief.md`, the path onboarding offers. The SaaSAllTheThings README opens its how-to-use section with this same "Start here" step.
+Before you install, describe the product in your own words in the product brief template. Open the [template](https://github.com/Freakling/SaaSAllTheThings/blob/v0.19.0/project/product/director-brief.md) at the latest release and choose Raw to download it. Fill in the product, and the four sections for your customer's architect or product owner if you have one: the enterprise architecture, the requirements, the security requirements and the control frameworks. Leave out what you have not decided. Keep it in the app's repository at `product/director-brief.md`, the path onboarding offers. The SaaSAllTheThings README opens its how-to-use section with this same "Start here" step.
 
 Why first: a written brief gives the agent your intent and the context behind it, which a chat interview doesn't, and the customer's own requirements anchor every later session in their security framework. When you install, the agent reads it before it asks anything. You can also fill it during onboarding (the agent waits), after it, or with the customer.
 
@@ -50,7 +50,7 @@ Onboarding is the agent following the framework's `ONBOARDING.md`. You decide ev
 ### 1. Getting ready
 
 - **Confirm the mode.** The agent tells you what it detected and asks you to confirm. With no source code yet (documents are fine), that is a fresh start.
-- **Which assistants will work on the app?** The default is Claude Code (`claude`). Answer `none` if you will only use other assistants; you then get the tool-neutral core, which works through `AGENTS.md`.
+- **Which assistants will work on the app?** The agent says whether it finds Claude Code and OpenClaw on this machine, and you choose `claude`, `openclaw` or both. Answer `none` if you will only use other assistants; you then get the tool-neutral core, which works through `AGENTS.md`.
 - **Files are installed.** The agent copies the framework into the app. If you put the `SaaSAllTheThings` folder inside the app, it keeps that folder out of git for you.
 
 ### 2. The backend stack
@@ -141,7 +141,7 @@ Later, `integrations/` holds one contract per external system, and `assessment/`
 
 ## Your first task
 
-1. **Restart Claude Code,** so the new commands, hooks and permissions load.
+1. **Restart Claude Code,** so the new commands, hooks and permissions load. In OpenClaw, finish [its setup](../openclaw/setup.md#set-it-up) and talk to the orchestrator it gave you.
 2. **Look at `TASKS.md`.** The queue starts with the Foundation stage: the layered skeleton, the check passing on a clean clone, and the first domain rule with a test. The order in the file is your priority order; move an item up to build it sooner.
 3. **Say "Do the next task"** (or type `/next-task`). The agent builds the first ready item in a fresh context, within the reference architecture, proves it with the check, updates the records and asks you to approve the commit. Use this one-at-a-time mode while you learn what the agent builds. [How do I get things built?](build.md) covers the questions it can ask, and how to ask for a run.
 4. **Plan ahead when a stage is nearly done:** say "Plan the next stage", or run `/roadmap`.
@@ -149,7 +149,7 @@ Later, `integrations/` holds one contract per external system, and `assessment/`
 
 ## What can go wrong
 
-- **The commands are missing.** See [Something isn't there, or doesn't work](trouble.md).
+- **The commands are missing.** See [Troubleshooting](trouble.md).
 - **The toolchain is missing.** The check exits with 3 until the stack's toolchain is installed. Install it, then run `bash tools/setup-clone.sh`.
 - **A build stops and asks about the architecture.** That is the framework doing its job: a build that cannot comply never works around a rule. You get options with "comply" first, and a deviation becomes an ADR you accept.
 - **A new clone of the app.** Every new clone needs `bash tools/setup-clone.sh` once; it checks the toolchain, restores dependencies and installs the hook.
@@ -168,6 +168,6 @@ Later, `integrations/` holds one contract per external system, and `assessment/`
 - The [SaaSAllTheThings page](../frameworks/saasallthethings.md), its [install section](../frameworks/saasallthethings.md#install), and the skill pages [`/next-task`](../skills/next-task.md) and [`/design`](../skills/design.md).
 - The concepts [Roles](../concept/roles.md) and [Agent development flow](../concept/agent-flow.md).
 - The step-by-step guide on the blog: [Build a B2B SaaS on Azure with Director-Driven Development](https://saemundsson.se/2026/10/09/build-a-b2b-saas-on-azure-with-director-driven-development/).
-- The onboarding steps in full: [`ONBOARDING.md`](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/ONBOARDING.md).
+- The onboarding steps in full: [`ONBOARDING.md`](https://github.com/Freakling/SaaSAllTheThings/blob/v0.19.0/ONBOARDING.md).
 
 <div class="takeaway"><span>Install, settle the stack, answer the interview, approve one commit, then ask for the next task.</span><span class="url"><a href="index.md">All questions</a></span></div>

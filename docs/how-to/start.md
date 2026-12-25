@@ -148,7 +148,7 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 
 ## What can go wrong
 
-- **The commands are missing.** See [Something isn't there, or doesn't work](trouble.md).
+- **The commands are missing.** See [Troubleshooting](trouble.md).
 - **gitleaks is missing, too old, or 8.19.0.** The check cannot run and exits with 3. Install a supported version and run `bash tools/setup-clone.sh` again.
 - **The tool for your stack is missing.** Onboarding says which one. Install it, then run `bash tools/setup-clone.sh`.
 - **A new clone of the app.** Every new clone needs `bash tools/setup-clone.sh` once; it checks the tools and installs the hook.

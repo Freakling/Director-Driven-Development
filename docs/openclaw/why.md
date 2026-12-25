@@ -10,7 +10,7 @@ Claude Code can start agents like these from files in your app. OpenClaw only kn
 
 A plugin is an add-on that OpenClaw loads. Ours gives the agents your app's rules when they start, and then checks every command and file change before it happens.
 
-Most things go straight through. Some are refused, such as writing in your `director/` folder or reading files with passwords. Others wait until you've said yes, such as pushing to main or publishing a release ([the full list](../frameworks/app-director.md#what-asks-you-first)). If the plugin can't check a command, the command doesn't run.
+Most things go straight through. Some are refused, such as writing in your `director/` folder or reading files with passwords. Others wait until you've said yes, such as pushing to main or publishing a release ([the full list](../frameworks/index.md#what-asks-you-first)). If the plugin can't check a command, the command doesn't run.
 
 The plugin also reads your messages to these four agents, because that's how it knows you've approved something. It does nothing with your other agents in OpenClaw.
 
@@ -30,6 +30,8 @@ A good part of it is used before the agent has done anything. This is roughly wh
 | App-Director's rules and your `AGENTS.md` | 6K |
 | The instructions for the kind of work, such as building the next task | 5K |
 | **Total** | **23K** |
+
+This is with App-Director. Godot-Director and SaaSAllTheThings use 1K to 2K more.
 
 Your task list, the code it reads and the results of every command have to fit in what's left. With 32K, a few code files fill it, and the agent never finishes the task. 64K is enough for one task at a time. More helps when your app grows, or when a task touches many files.
 

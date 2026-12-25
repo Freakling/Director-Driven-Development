@@ -25,14 +25,16 @@ Each option names the user stories it serves and drafts the new or changed ones 
 
 ### Godot-Director
 
-The procedure is at [`framework/.godot-director/procedures/design.md`](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/design.md) in the Godot-Director repository.
+The procedure is at [`framework/.godot-director/procedures/design.md`](https://github.com/Freakling/Godot-Director/tree/v4.12.0/framework/.godot-director/procedures/design.md) in the Godot-Director repository.
 
 - It reads the Design Pillars and the GDD's Open Questions, and records decisions in `design/gdd.md` and `design/decisions.md`.
 - If an idea contradicts a Design Pillar, the skill stops and asks which gives way, the pillar or the idea.
 - New items carry a `GDD:` heading and follow the format in `.godot-director/tasks.md`. A big rework is planned in stages: first move rules out of screens, then rework the systems, then rebuild the UI.
 - The session leaves data and scenes alone. Tunable values are placeholders the director edits in the `.tres` files.
+- It registers the summary's exact lines with `tools/records.sh`, and the commit refuses record lines you haven't approved ([the records gate](../concept/records.md#the-records-gate)).
 - Research notes go in `design/research/`.
 - User stories are optional. The procedure turns them on or off when the director asks, and asks about stories only in a game that uses them.
+- It commits everything the approved summary lists at once as `docs: <summary>`, with the decisions in the body and the `Approved:` line that `bash tools/records.sh trailer` prints.
 
 ### App-Director
 
@@ -42,21 +44,23 @@ The procedure is at [`framework/.app-director/procedures/design.md`](https://git
 - Before the options, it quotes the related lines from `product/decisions.md` word for word, so the director sees the state of play first.
 - New items carry a `Brief:` heading and follow the format in `.app-director/tasks.md`. Numbers and thresholds are set by the human in config or environment variables.
 - Where an option touches security (input, authentication, sessions, secrets, data access, file or network access, dependencies), it states the OWASP item it touches and whether it meets, strengthens or would deviate from the [OWASP baseline](../frameworks/app-director.md#the-owasp-baseline). An option that would deviate is shown with the accepted decision it needs, and is never recommended without saying so.
-- The agent registers the summary's exact lines with [`tools/records.sh`](https://github.com/Freakling/App-Director/blob/v1.18.0/framework/tools/records.sh) and shows them word for word with the summary's id. You approve with a message that is only an approval word, alone or with the id (`ok S7`): in Claude Code, where the Approve option of a question dialog that names the summary counts too, or typed by the owner in OpenClaw's own chat. Any other message is a scope change: it withdraws an approval that isn't committed yet, and the agent registers and shows a new summary. The approval words are the `[approval] words` setting in `tools/check.cfg`. With another assistant, or a chat app that adds text around your message, you approve by running `bash tools/records.sh approve <id>` in your own terminal.
+- It registers the summary's exact lines with `tools/records.sh`, and the commit refuses record lines you haven't approved ([the records gate](../concept/records.md#the-records-gate)).
 - It commits everything the approved summary lists at once as `docs: <summary>`, with the decisions in the body and the `Approved:` line that `bash tools/records.sh trailer` prints, and the session's research notes and `R<n>` items go in the same commit.
 - Items the agent files by itself, such as follow-ups from research, stay `proposed` until a summary that lists them is approved, and then become `todo`.
 - Research notes go in `product/research/`.
 
 ### SaaSAllTheThings
 
-The procedure is at [`framework/.satt/procedures/design.md`](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/design.md) in the SaaSAllTheThings repository.
+The procedure is at [`framework/.satt/procedures/design.md`](https://github.com/Freakling/SaaSAllTheThings/tree/v0.19.0/framework/.satt/procedures/design.md) in the SaaSAllTheThings repository.
 
 - It records decisions in the PRD (`product/prd.md`) and `product/decisions.md`, and ADR text in `adr/`. A decision about an external system's data also goes into `integrations/<system>/contract.md`.
 - Questions about how the system is built, such as a data store, a client's UI technology or a deviation from the reference, are not product calls. The skill hands them to `/architect` (the `architect.md` procedure).
 - If an idea contradicts a Product Pillar, the skill asks which gives way. New items carry a `PRD:` heading and follow the format in `.satt/tasks.md`, and limits, quotas, prices and timeouts stay `PLACEHOLDER` values.
 - New stories can also come from a workshop's notes (their User stories section, recorded by `assess.md` › Process workshop notes) or from onboarding.
 - An ADR is accepted only by the director's approval of the summary that lists it, with its status. In a live group workshop, the read-back at the end is the summary the room approves, and the notes are written from it.
+- It registers the summary's exact lines with `tools/records.sh`, and the commit refuses record lines you haven't approved ([the records gate](../concept/records.md#the-records-gate)).
 - It accepts both `/design questions` and `/design {topic}`. `/product` still runs the same session; it is a deprecated name for `/design`.
 - Research notes go in `product/research/`.
+- It commits everything the approved summary lists at once as `docs: <summary>`, with the decisions in the body and the `Approved:` line that `bash tools/records.sh trailer` prints.
 
 <div class="takeaway"><span>Write down only what the director decides. Bring your next open question to <code>/design</code> in a fresh session.</span><span class="url"><a href="https://saemundsson.se/2026/10/07/director-driven-development/">Why: the blog post</a></span></div>

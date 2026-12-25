@@ -36,17 +36,17 @@ Then restart OpenClaw with `openclaw gateway restart`.
 
 ## I want to use both Claude Code and OpenClaw
 
-You can use both on the same app. If it already uses Claude Code, ask Claude Code to add OpenClaw to App-Director, and follow [the setup](setup.md#set-it-up) from step 2. To do it by hand, run App-Director's installer with `--tools claude,openclaw`, as described in [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md).
+You can use both on the same app. If it already uses Claude Code, ask Claude Code to add OpenClaw to the framework, and follow [the setup](setup.md#set-it-up) from step 2. To do it by hand, run the framework's installer with `--tools claude,openclaw`. Its `ONBOARDING.md` shows how: [App-Director](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.12.0/ONBOARDING.md) or [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.19.0/ONBOARDING.md).
 
-## I want to upgrade App-Director
+## I want to upgrade the framework
 
-1. Ask the orchestrator to upgrade App-Director. It updates the files in your app, and you approve the commit.
+1. Ask the orchestrator to upgrade App-Director, or the framework you use. It updates the files in your app, and you approve the commit.
 2. Run `node .openclaw/setup.mjs` to see what will change in OpenClaw.
 3. Run it again with `--apply`.
 4. Restart OpenClaw with `openclaw gateway restart`.
 5. Run `node .openclaw/doctor.mjs`, and fix what it finds.
 
-If you have several apps with App-Director on the same computer, upgrade them all. They share one copy of the plugin.
+If you have several apps with the same framework on one computer, upgrade them all. They share one copy of the plugin.
 
 ## I want to move to a new computer
 
@@ -64,8 +64,10 @@ It goes through the whole setup and says how to fix what's wrong. Commit your ch
 
 ## I want to remove it
 
+The commands here are for App-Director. For the other two, use [their name in OpenClaw](files.md#names-in-each-framework) instead.
+
 1. Run `openclaw plugins uninstall app-director`.
 2. Open the `.openclaw` folder in your user folder. Delete `app-director/` and the four workspace folders with your app's name.
 3. Remove the four agents from `openclaw.json` in the same folder.
 
-Your app and its git history stay as they are. [`PRIVACY.md`](https://github.com/Freakling/App-Director/blob/v1.18.0/PRIVACY.md) lists everything the setup stores on your computer.
+Your app and its git history stay as they are. Each framework's `PRIVACY.md` lists everything the setup stores on your computer: [App-Director](https://github.com/Freakling/App-Director/blob/v1.18.0/PRIVACY.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.12.0/PRIVACY.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.19.0/PRIVACY.md).

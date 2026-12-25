@@ -1,6 +1,6 @@
 # Working in OpenClaw
 
-App-Director works in both Claude Code and OpenClaw. You direct your app the same way in both, with the same rules, the same task list and the same tests before every commit. The difference is that OpenClaw needs more setup.
+[App-Director](../frameworks/app-director.md), [Godot-Director](../frameworks/godot-director.md) and [SaaSAllTheThings](../frameworks/saasallthethings.md) all work in both Claude Code and OpenClaw. You direct your app the same way in both, with the same rules, the same task list and the same tests before every commit. The difference is that OpenClaw needs more setup. These pages say "your app", and it's the same for a game or a SaaS.
 
 You open Claude Code in your app's folder, and it reads the rules, skills and permissions from the files there. They're saved in git with your app, so it works the same on any computer.
 
@@ -42,7 +42,7 @@ Finds things out, can only read
 They do the thinking for the four agents. They can run on your computer or online.
 </div>
 <div markdown>
-**App-Director's plugin**
+**The framework's plugin**
 Checks each command and file change before it happens: let it through, stop it, or ask you.
 </div>
 </div>
@@ -75,4 +75,5 @@ These are the same [roles](../concept/roles.md) as in Claude Code. There, the or
 - **[Day to day](day-to-day.md):** how you approve things, and what is different from Claude Code.
 - **[Where everything is](files.md):** the files, what each agent may do, and the settings we change in OpenClaw.
 - **[Why it's set up like this](why.md):** why there are four agents, a plugin and a model test.
+- **[Troubleshooting with OpenClaw](trouble.md):** what to do when something doesn't work.
 - **[I want to...](i-want-to.md):** change the model, upgrade, move to a new computer and more.

@@ -32,7 +32,7 @@ The procedure is at [`framework/.app-director/procedures/release.md`](https://gi
 
 ### Godot-Director
 
-The procedure is at [`framework/.godot-director/procedures/release.md`](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/release.md) in the Godot-Director repository.
+The procedure is at [`framework/.godot-director/procedures/release.md`](https://github.com/Freakling/Godot-Director/tree/v4.12.0/framework/.godot-director/procedures/release.md) in the Godot-Director repository.
 
 - Godot Director knows no store. `release.cfg` in the project root has one section per export preset, with a `uat` command, an optional `production` command and the names of the secrets the commands read. Only names are in the file, never values.
 - The request names the stage, `uat` (the default) or `production`, and optionally one preset. The skill exports with [`/export`](../frameworks/godot-director.md), shows a dry run, then runs `tools/release.sh uat`.
@@ -45,7 +45,7 @@ The procedure is at [`framework/.godot-director/procedures/release.md`](https://
 
 ### SaaSAllTheThings
 
-The procedure is at [`framework/.satt/procedures/release.md`](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/release.md) in the SaaSAllTheThings repository.
+The procedure is at [`framework/.satt/procedures/release.md`](https://github.com/Freakling/SaaSAllTheThings/tree/v0.19.0/framework/.satt/procedures/release.md) in the SaaSAllTheThings repository.
 
 - The request names the environment, `dev` (the default) or `prod`. Dev deploys from `main`; prod deploys from a tag.
 - Before it proposes the release, it runs a [`/security`](security.md) assessment when none exists yet or something was built since the last report. An open `high` bug that names an OWASP item blocks the release, unless an accepted ADR deviates from that item.
@@ -53,5 +53,6 @@ The procedure is at [`framework/.satt/procedures/release.md`](https://github.com
 - A complete-mode deployment and resource deletion are never run. Production is yours to run: the skill prepares everything and hands over the pipeline run or the commands, with the what-if summary.
 - The smoke test checks `GET /api/health` on each function app and, when the environment has a test tenant, one read as a test user.
 - A prod release is tagged `v<YYYY.MM.DD>` after your approval, and the tag is pushed only when you ask. The release record names the CI run and its artifact (or the local check result when the app has no workflow) and the security report. The `(demo)` outcomes now deployed go into the next acceptance check, with their environment.
+- The exception is new code for the function apps you've named under `[deploy] dev-apps` in `tools/check.cfg`, which goes out [without a question](../frameworks/saasallthethings.md#deploys-to-your-dev-environment). The command has to stand alone, or after one `cd <folder> &&`, without quotes.
 
 <div class="takeaway"><span>The check gates the build, and you gate the release.</span><span class="url"><a href="https://saemundsson.se/2026/10/07/director-driven-development/">Why: the blog post</a></span></div>

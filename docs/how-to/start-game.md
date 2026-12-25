@@ -12,11 +12,11 @@ This page is for someone with a game idea and no project yet. [Godot-Director](.
 2. **Write it down first,** in your own words, in the design document template.
 3. **Install the framework** in your game's folder with one command.
 4. **Answer onboarding.** It asks about the game, who owns what, and how you want to work, and writes the answers into your project.
-5. **Approve the install commit,** restart Claude Code, and ask for the first task.
+5. **Approve the install commit,** restart Claude Code, and ask for the first task. With OpenClaw, [set it up](../openclaw/setup.md#set-it-up) first.
 
 ## What to have installed
 
-- **Claude Code,** in which you run everything. Other AI assistants that read `AGENTS.md` can use the framework's core, but Godot-Director is built and tested on Claude Code and the others are untested.
+- **Claude Code or OpenClaw,** or both, in which you run everything. Godot-Director is built and tested on Claude Code, and on OpenClaw on Windows. Other AI assistants that read `AGENTS.md` can use the framework's core, and are untested.
 - **Godot 4.5 or newer.** Onboarding finds it and records the path for this machine. You do not need to create the project in Godot first.
 - **git.** Your game lives in its own git repository.
 - **bash.** On Windows it comes with Git for Windows, and every command runs in Git Bash.
@@ -27,7 +27,7 @@ Make an empty folder for the game and open Claude Code in it. If the folder is n
 
 ## Write it down first
 
-Before you install, describe the game in your own words in the Game Design Document template. Open the [template](https://github.com/Freakling/Godot-Director/blob/v4.10.4/project/design/director-gdd.md) at the latest release and choose Raw to download it, fill in what you know (the pitch, the feeling, the pillars, the loop), and leave out what you have not decided. Keep it in the game's folder at `design/director-gdd.md`, the path onboarding offers. The Godot-Director README opens its install with this same "Start here" step.
+Before you install, describe the game in your own words in the Game Design Document template. Open the [template](https://github.com/Freakling/Godot-Director/blob/v4.12.0/project/design/director-gdd.md) at the latest release and choose Raw to download it, fill in what you know (the pitch, the feeling, the pillars, the loop), and leave out what you have not decided. Keep it in the game's folder at `design/director-gdd.md`, the path onboarding offers. The Godot-Director README opens its install with this same "Start here" step.
 
 Why first: a written document gives the agent your intent and the context behind it, which a chat interview doesn't. When you install, the agent reads it before it asks anything. You can also fill it during onboarding (the agent waits) or after it.
 
@@ -51,7 +51,7 @@ Onboarding is the agent following the framework's `ONBOARDING.md`. You decide ev
 
 - **Close the Godot editor** for this project if it is open. The editor rewrites `project.godot`, so keep it closed until onboarding is done.
 - **Confirm the mode.** The agent tells you what it detected and asks you to confirm. With no `project.godot` and no code, that is a fresh start.
-- **Which assistants will work on the game?** The default is Claude Code (`claude`). Answer `none` if you will only use other assistants; you then get the tool-neutral core, which works through `AGENTS.md`. For a first game in Claude Code, take the default.
+- **Which assistants will work on the game?** The agent says whether it finds Claude Code and OpenClaw on this machine, and you choose `claude`, `openclaw` or both. Answer `none` if you will only use other assistants; you then get the tool-neutral core, which works through `AGENTS.md`.
 - **Where is Godot?** The agent finds Godot 4.5 or newer on its own. If it cannot, it asks for the path. On Windows, give the `*_console.exe` build, so the agent can read Godot's output. The path is saved in `tools/godot_bin.local`, which stays on your machine and is never committed.
 
 ### 2. The design interview
@@ -140,7 +140,7 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 
 ## Your first task
 
-1. **Restart Claude Code,** so the new commands, hooks and permissions load.
+1. **Restart Claude Code,** so the new commands, hooks and permissions load. In OpenClaw, finish [its setup](../openclaw/setup.md#set-it-up) and talk to the orchestrator it gave you.
 2. **Open the project in the Godot editor once,** and commit the `.uid` and `.import` files it creates.
 3. **Look at `TASKS.md`.** For a new game the queue starts with the folder layout, a first autoload for game state, a first rule class with a test, and a first playable grey-box scene set as the main scene. The order in the file is your priority order; move an item up to build it sooner.
 4. **Say "Do the next task"** (or type `/next-task`). The agent builds the first ready item in a fresh context, proves it with the check, updates the records and asks you to approve the commit. Use this one-at-a-time mode while you learn what the agent builds. [How do I get things built?](build.md) covers the questions it can ask, and how to ask for a run.
@@ -149,7 +149,7 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 ## What can go wrong
 
 - **The editor is open during setup.** It rewrites `project.godot`, so keep it closed until onboarding is done.
-- **The commands are missing.** See [Something isn't there, or doesn't work](trouble.md).
+- **The commands are missing.** See [Troubleshooting](trouble.md).
 - **Godot is not found.** Give the agent the path to Godot 4.5 or newer. Until it is saved, the check cannot run and exits with 3.
 - **A new clone of the game.** Every new clone needs `bash tools/setup-clone.sh` once; it finds Godot and installs the hook.
 - **Another assistant.** Only the core is the same everywhere: rules, procedures, the check and the pre-commit hook. Fresh-context builds, the reviewer, model sizing and the hooks that block risky commands depend on your assistant supporting subagents and hooks.
@@ -166,6 +166,6 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 
 - The [Godot-Director page](../frameworks/godot-director.md), its [install section](../frameworks/godot-director.md#install), and the skill pages [`/next-task`](../skills/next-task.md) and [`/design`](../skills/design.md).
 - The concepts [Roles](../concept/roles.md) and [Agent development flow](../concept/agent-flow.md).
-- The onboarding steps in full: [`ONBOARDING.md`](https://github.com/Freakling/Godot-Director/blob/v4.10.4/ONBOARDING.md).
+- The onboarding steps in full: [`ONBOARDING.md`](https://github.com/Freakling/Godot-Director/blob/v4.12.0/ONBOARDING.md).
 
 <div class="takeaway"><span>Install, answer the interview, approve one commit, then ask for the next task.</span><span class="url"><a href="index.md">All questions</a></span></div>

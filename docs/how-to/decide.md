@@ -4,7 +4,7 @@
 
 > Start a design session. The agent briefs you, offers options and writes down only what you decide. Your decisions become design text, a decision-log line and task items.
 
-All three frameworks ship `/design`: App-Director, Godot-Director and SaaSAllTheThings. Nothing more to install: run it in Claude Code, or with App-Director in OpenClaw too, in the project where the framework is installed.
+All three frameworks ship `/design`: App-Director, Godot-Director and SaaSAllTheThings. Nothing more to install: run it in Claude Code or OpenClaw, in the project where the framework is installed.
 
 ## Two ways to do it
 
@@ -27,8 +27,7 @@ Saying it and typing the command run the same procedure. The explicit session pa
 3. **Answer each question.** The agent asks one at a time, with two to four options. Each says what it would take to build and how it fits the project, and one is recommended. Pick an option or answer in your own words. If you answer only part of a question, only that part is recorded. If the agent had to interpret your answer, it writes down its reading and asks you to confirm it. Each option also names the user stories it serves and drafts the new or changed ones it needs, so you confirm them with the option ([User stories](../concept/user-stories.md)).
 4. **Let research run when facts are missing.** The agent starts the researcher, and its note appears in the research folder. See [I need facts before I decide](facts.md).
 5. **Review what was recorded.** One change holds the rewritten design text, one line in the decision log, the removed question, the stories you confirmed and the tasks the decision creates in `TASKS.md`. Each task names the stories it serves. The agent leaves `in-progress` items alone and tells you about any it would have changed.
-6. **Approve the commit.** The agent summarises what was decided and what is open, then commits the design files as `docs: <summary>` once you say yes. Run `/clear` before the next topic.
-    - **In App-Director** the agent shows the summary's exact lines with an id, such as `S7`. Approve with a message that is only an approval word (`ok`, `approved`, `godkänt`), alone or with the id, or in Claude Code with the Approve option of a question dialog that names the summary. Any other message, a question included, is a scope change and withdraws an approval that isn't committed. If an "ok" didn't count, answer with the word and the id. In OpenClaw, type the word in OpenClaw's own chat. You can always run `bash tools/records.sh approve <id>` in your own terminal instead, and with another assistant that is the way. More in [Records in files](../concept/records.md#the-records-gate).
+6. **Approve the summary.** The agent shows the exact lines it wants to write, with an id such as `S7`. If they're right, answer `ok` and nothing else. If you write something more, the agent takes it as a change and shows you the lines again. Then it commits the design files as `docs: <summary>`. More ways to approve are in [How you approve](../concept/records.md#how-you-approve). Run `/clear` before the next topic.
 
 ## What can go wrong
 
@@ -44,6 +43,6 @@ Saying it and typing the command run the same procedure. The explicit session pa
 ## Related
 
 - The [`/design` skill page](../skills/design.md), and the concepts [Design calls](../concept/design-calls.md), [User stories](../concept/user-stories.md) and [Agent development flow](../concept/agent-flow.md).
-- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.18.0/framework/.app-director/procedures/design.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/design.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/design.md).
+- The procedures: [App-Director](https://github.com/Freakling/App-Director/tree/v1.18.0/framework/.app-director/procedures/design.md), [Godot-Director](https://github.com/Freakling/Godot-Director/tree/v4.12.0/framework/.godot-director/procedures/design.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/tree/v0.19.0/framework/.satt/procedures/design.md).
 
 <div class="takeaway"><span>You make the call. The agent writes down only what you decided.</span><span class="url"><a href="index.md">All questions</a></span></div>

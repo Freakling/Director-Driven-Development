@@ -100,7 +100,7 @@ nav:
           - "How do I ship it?": how-to/ship.md
           - "I want to change something. Which file is it in?": how-to/where.md
       - When things go wrong:
-          - "Something isn't there, or doesn't work": how-to/trouble.md
+          - Troubleshooting: how-to/trouble.md
           - "The system was not built as I intended": how-to/drift.md
           - "The records and the code don't agree": how-to/align.md
           - "The task list is getting long": how-to/prune.md
@@ -116,6 +116,7 @@ nav:
       - Day to day: openclaw/day-to-day.md
       - Where everything is: openclaw/files.md
       - "Why it's set up like this": openclaw/why.md
+      - Troubleshooting with OpenClaw: openclaw/trouble.md
       - "I want to...": openclaw/i-want-to.md
   - Examples:
       - examples/index.md

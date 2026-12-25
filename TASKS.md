@@ -212,7 +212,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T380 · Docs follow Godot-Director 4.11.0 and SaaSAllTheThings 0.19.0 · todo · M · agent
+### T380 · Docs follow Godot-Director 4.11.0 and SaaSAllTheThings 0.19.0 · done 2026-12-25 · M · agent
 - Note: docs/openclaw/ covers App-Director only; add the other two there (folders, plugin names, what differs), in plain words, with every term explained where it first appears
 - Depends on: T371, T378
 - Touches: frameworks.lock, docs/**/*.md (the links to both, installing, the framework pages, design sessions and records)
@@ -267,7 +267,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: -
 - Stories: -
 
-### T391 · Docs: workspaces, memory and programs in OpenClaw, at the new releases · in-progress 2026-12-25 · M · agent
+### T391 · Docs: workspaces, memory and programs in OpenClaw, at the new releases · done 2026-12-25 · M · agent
 - Note: the App-Director part is done first, at 1.18.0; the Godot-Director and SaaSAllTheThings parts wait for their releases
 - Note: docs/openclaw.md is now the pages in docs/openclaw/; add to files.md a table of each OpenClaw setting we change for the four agents: what OpenClaw does by itself, what we set and why, with the exact setting name, and link why.md (the director asked 2026-12-25)
 - Depends on: T380, T389, T390

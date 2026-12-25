@@ -32,7 +32,7 @@ One task, one commit, written as `rules.md` describes: the item's files and its 
 
 When the director asks for a run, such as "grab tasks until you're blocked", "work through the queue" or "the next N tasks", the request approves the run's commits in advance. Each task commits without pausing, and the final report lists every commit. The run stops when an item is blocked on the director, a build fails, or the director declines a commit. It also ends when nothing is ready.
 
-A run covers commits only, not pushes, deploys or cloud changes. The director's approval of a commit is asked for in the conversation: in Claude Code each framework's settings allow `git commit` without a prompt, while pushes ask every time. App-Director's guard also asks before a push to main ([what asks you first](../frameworks/app-director.md#what-asks-you-first)).
+A run covers commits only, not pushes, deploys or cloud changes. The director's approval of a commit is asked for in the conversation: in Claude Code each framework's settings allow `git commit` without a prompt. A push to main asks every time ([what asks you first](../frameworks/index.md#what-asks-you-first)).
 
 ## Unique per repo
 
@@ -54,7 +54,7 @@ The procedure is at [`framework/.app-director/procedures/next-task.md`](https://
 
 ### Godot-Director
 
-The procedure is at [`framework/.godot-director/procedures/next-task.md`](https://github.com/Freakling/Godot-Director/tree/v4.10.4/framework/.godot-director/procedures/next-task.md) in the Godot-Director repository.
+The procedure is at [`framework/.godot-director/procedures/next-task.md`](https://github.com/Freakling/Godot-Director/tree/v4.12.0/framework/.godot-director/procedures/next-task.md) in the Godot-Director repository.
 
 - The building state file is `.godot/godot-director/building`. The Stop hook checks for it and leaves half-built files alone while it exists.
 - The review diff is written to `.godot/godot-director/review.diff`.
@@ -66,10 +66,11 @@ The procedure is at [`framework/.godot-director/procedures/next-task.md`](https:
 - After a passing check, recurring warnings may appear as `check: note: recurring warning (N×): <text>`. The skill has a procedure for verifying, proposing and applying suppressions via `tools/check.ignore`.
 - A research item (`R<n>`) goes to the `researcher` (which follows [`research.md`](research.md)) instead of the builder. No check runs and there is no review: the session writes the note to `design/research/` and commits it with the records.
 - An `(autoplay)` outcome is done once the report's `Autoplay:` line shows its scenario ran with the finding it names fixed or absent. A finding left unfixed becomes a `B` item that the run files without asking, as `autoplay.md` describes.
+- What the agent files by itself is `proposed`, and `/next-task` never picks it. The report at the end lists those items for you to approve or drop (`bash tools/records.sh report`), and says which built items wait for you to try them.
 
 ### SaaSAllTheThings
 
-The procedure is at [`framework/.satt/procedures/next-task.md`](https://github.com/Freakling/SaaSAllTheThings/tree/v0.18.0/framework/.satt/procedures/next-task.md) in the SaaSAllTheThings repository.
+The procedure is at [`framework/.satt/procedures/next-task.md`](https://github.com/Freakling/SaaSAllTheThings/tree/v0.19.0/framework/.satt/procedures/next-task.md) in the SaaSAllTheThings repository.
 
 - The building state file is `.satt/state/building`. The Stop hook checks for it and leaves half-built files alone while it exists.
 - The review diff is written to `.satt/state/review.diff`.
@@ -81,5 +82,6 @@ The procedure is at [`framework/.satt/procedures/next-task.md`](https://github.c
 - A research item (`R<n>`) goes to the `researcher` (which follows [`research.md`](research.md)) instead of the builder. No check runs and there is no review: the session writes the note to `product/research/` and commits it with the records.
 - The report notes that `(demo)` outcomes and bug fixes without regression tests will appear in the next acceptance check.
 - When a [`/security`](security.md) assessment is due, it proposes one before picking an item, and you can decline. In a run of several items it carries on picking and only names the assessment in the final report.
+- What the agent files by itself is `proposed`, and `/next-task` never picks it. The report at the end lists those items for you to approve or drop (`bash tools/records.sh report`), and says which built items wait for you to try them.
 
 <div class="takeaway"><span>One task, one check, one commit: the loop runs as fast as the check.</span><span class="url"><a href="https://saemundsson.se/2026/10/07/director-driven-development/">Why: the blog post</a></span></div>

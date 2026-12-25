@@ -183,7 +183,7 @@ If the check passes, the agent installs the pre-commit hook. If it fails, the ho
 
 ### After the commit
 
-1. **Restart Claude Code,** so the commands, hooks and permissions load.
+1. **Restart Claude Code,** so the commands, hooks and permissions load. In OpenClaw, [finish its setup](../openclaw/setup.md#set-it-up).
 2. **Open the project in the Godot editor once,** and commit the `.uid` and `.import` files it creates.
 3. **Read the marked lines.** Confirm or correct everything marked `(inferred, please confirm)` in the GDD and in `AGENTS.md`, and answer the open questions in a design session. See [How do I decide what gets built, or change how something works?](decide.md)
 4. **Order the queue.** The items from failures and TODOs are in the order the agent found them; the file order is your priority, so move items up or down.
@@ -304,7 +304,7 @@ On an upgrade, the agent offers the GitHub Actions check workflow and the `compl
 
 ### After the commit
 
-1. **Restart Claude Code,** so the commands, hooks and permissions load.
+1. **Restart Claude Code,** so the commands, hooks and permissions load. In OpenClaw, [finish its setup](../openclaw/setup.md#set-it-up).
 2. **Read the marked lines.** Confirm or correct everything marked `(inferred, please confirm)` in the PRD, and answer the open questions in a design session. See [How do I decide what gets built, or change how something works?](decide.md)
 3. **Settle the architecture calls.** Each "Decide" item, such as a client's UI technology, is an architecture session (`/architect`) that ends in an ADR you accept.
 4. **Order the queue.** The file order is your priority, so move items up or down.
@@ -323,6 +323,6 @@ On an upgrade, the agent offers the GitHub Actions check workflow and the `compl
 
 - The framework pages: [App-Director](../frameworks/app-director.md), [Godot-Director](../frameworks/godot-director.md) and [SaaSAllTheThings](../frameworks/saasallthethings.md).
 - The skill pages [`/align`](../skills/align.md) and [Acceptance check](../skills/acceptance.md), and the concept [Align and drift reset](../concept/drift.md).
-- The onboarding steps in full: [App-Director](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.10.4/ONBOARDING.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/ONBOARDING.md).
+- The onboarding steps in full: [App-Director](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.12.0/ONBOARDING.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.19.0/ONBOARDING.md).
 
 <div class="takeaway"><span>Install into what you have. Onboarding reads it first and marks every guess.</span><span class="url"><a href="index.md">All questions</a></span></div>

@@ -29,7 +29,7 @@ Start by writing down what you want, in your own words, in the framework's templ
 
 ## When things go wrong
 
-- [Something isn't there, or doesn't work](trouble.md)
+- [Troubleshooting](trouble.md)
 - [The system was not built as I intended](drift.md)
 - [The records and the code don't agree](align.md)
 - [The task list is getting long](prune.md)

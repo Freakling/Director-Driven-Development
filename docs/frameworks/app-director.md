@@ -30,16 +30,7 @@ The UI and data folders are set in `tools/check.cfg`. If gitleaks is missing, to
 
 ## The records gate
 
-The pre-commit hook also runs [`tools/records.sh`](https://github.com/Freakling/App-Director/blob/v1.18.0/framework/tools/records.sh), which holds a commit to what you decided. A commit refuses the record lines that no approval of yours covers, and names them: every added or removed line of the brief and the decisions, a confirmed story, an item that is added or moved on from `proposed`, and a changed outcome of an item. The commit message names the approval in an `Approved:` line. Status changes, notes, `unconfirmed` stories and `proposed` items are free.
-
-- **How you approve.** The agent registers the summary's exact lines and shows them with an id. A message that is only an approval word, alone or with the id (`Approve S7`), approves it:
-    - **Claude Code:** the message, or the Approve option of a question dialog that names the summary.
-    - **OpenClaw:** a message that the owner of your OpenClaw types in OpenClaw's own chat ([when an approval isn't recognised](../how-to/trouble.md#an-approval-isnt-recognised)).
-    - **A terminal, with any assistant:** you run `bash tools/records.sh approve <id>` yourself.
-
-    Steps in [how to decide](../how-to/decide.md).
-- **`proposed` items.** What the agent files by itself is `proposed`, and `/next-task` never picks it until a summary you approve makes it `todo`. A bug that names the brief heading or confirmed story it restores may be filed `todo`; `[records] bugs` in [`tools/check.cfg`](https://github.com/Freakling/App-Director/blob/v1.18.0/project/tools/check.cfg) sets that, and onboarding asks it.
-- **Limits.** The gate judges commits made with `git commit`. In Claude Code and OpenClaw the command guard refuses the agent's `git cherry-pick`, `revert`, `rebase` and `am`, which commit without it, so you run those yourself. It is a safety net, not a lock. If a commit is refused or an "ok" didn't count, see [the troubleshooting page](../how-to/trouble.md#a-commit-was-refused-or-an-ok-didnt-count).
+A commit is refused if it changes the brief, the decisions, a confirmed user story or the task list in a way you haven't approved. How you approve, and what needs it, is in [the records gate](../concept/records.md#the-records-gate). You can change the approval words, and which bugs the agent may file by itself, in [`tools/check.cfg`](https://github.com/Freakling/App-Director/blob/v1.18.0/project/tools/check.cfg).
 
 ## Claude Code and OpenClaw
 
@@ -47,17 +38,7 @@ Onboarding finds the assistants on your machine and has you confirm which ones w
 
 Claude Code needs no setup beyond the install. OpenClaw does: [Working in OpenClaw](../openclaw/index.md) explains what we set up there, why, and how.
 
-### What asks you first
-
-In Claude Code and OpenClaw the command guard asks you each time before these, and without your yes the command doesn't run:
-
-- a push to main, master, `gh-pages` or the remote's default branch;
-- creating, moving, deleting or pushing a tag;
-- creating, changing or deleting a GitHub release;
-- a deploy to production with `vercel --prod` or `netlify deploy --prod`;
-- a change of git's settings.
-
-The same guard refuses shell commands that write, move or delete files in `director/`, your own folder, or in `.git`. Reading and copying from `director/` work. It is a safety net, not a lock.
+The agent has to ask you before it pushes to main, publishes or changes git's settings ([what asks you first](index.md#what-asks-you-first)).
 
 ## The time limits
 

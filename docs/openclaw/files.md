@@ -4,7 +4,7 @@ You rarely need to open any of these files. This page is for when something is w
 
 ## In your app's folder
 
-Most of what App-Director adds is saved with your code in git. If you also use Claude Code, the last column shows where it looks for the same thing.
+Most of what the framework adds is saved with your code in git. If you also use Claude Code, the last column shows where it looks for the same thing. The names here are App-Director's, and [the other two](#names-in-each-framework) differ a little.
 
 | What | OpenClaw | Claude Code |
 |---|---|---|
@@ -36,6 +36,14 @@ None of this is in git, so if you move to another computer you [run the setup ag
 Your app has a folder named `.openclaw` too. It holds the setup scripts and the original of the plugin, and OpenClaw runs its own copy.
 
 Each workspace also has four short files that the setup made: `AGENTS.md`, `SOUL.md`, `IDENTITY.md` and `USER.md`. Keep them. They stop OpenClaw from creating its own and starting its usual introduction, where the agent asks who you are.
+
+### Names in each framework
+
+| Framework | Its rules in your app | The design | Its name in OpenClaw |
+|---|---|---|---|
+| App-Director | `.app-director/` | `product/` | `app-director` |
+| Godot-Director | `.godot-director/` | `design/` | `godot-director` |
+| SaaSAllTheThings | `.satt/` | `product/` | `saas-all-the-things` |
 
 ## What each agent may do
 

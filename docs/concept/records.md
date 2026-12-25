@@ -24,7 +24,30 @@ A duplicate is a bug. Two copies of the same fact drift apart, and then neither 
 
 ## The records gate
 
-In App-Director a commit refuses the record lines no approval of yours covers, and names them. The agent registers a summary of the exact lines, you approve it (in Claude Code, in OpenClaw or in your own terminal), and the commit message names the approval. What it covers, how you approve and its limits are on [the App-Director page](../frameworks/app-director.md#the-records-gate); what to do when something is refused is in [A commit was refused](../how-to/trouble.md#a-commit-was-refused-or-an-ok-didnt-count).
+The agent may not write down a decision you haven't approved, and the commit makes sure of it. Before each commit, a script (`tools/records.sh`) looks at what has changed in the records. If it finds something you haven't approved, it refuses the commit and names the lines.
+
+You approve:
+
+- every change to the design document and the decision log;
+- a change to a user story you've confirmed;
+- a new task, or a changed goal for a task you've already approved;
+- in SaaSAllTheThings, an architecture decision (ADR) that is accepted, rejected or replaced.
+
+Status changes and notes in the task list don't need your approval. Neither do ideas the agent files by itself. They're marked `proposed`, and nothing builds them until you've approved them. A bug can go straight on the list if it names the design text or the confirmed story it restores.
+
+### How you approve
+
+The agent shows you the exact lines it wants to write, with an id such as `S7`. If you agree, send a message with only an approval word, such as `ok`, `approved` or `godkänt`. You can add the id: `ok S7`.
+
+- **Claude Code** also takes the Approve button, when the agent asks with one.
+- **OpenClaw** takes the message in its own chat, from its owner.
+- **With any other assistant,** run `bash tools/records.sh approve <id>` in a terminal. This works with Claude Code and OpenClaw too.
+
+If you write anything else, the agent takes it as a change, and shows you new lines to approve. If your ok doesn't count, see [An approval isn't recognised](../how-to/trouble.md#an-approval-isnt-recognised).
+
+### What it doesn't catch
+
+It only looks at commits made with `git commit`. The agent isn't allowed to use `git cherry-pick`, `revert`, `rebase` or `am`, which commit without it, so you run those yourself. It catches mistakes, and it isn't a lock.
 
 ## Why clearing a session loses nothing
 
