@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T393 · B110 · R11
+**Next IDs:** T393 · B111 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -197,7 +197,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T378 · Release SaaSAllTheThings 0.19.0 · todo · S · agent
+### T378 · Release SaaSAllTheThings 0.19.0 · in-progress 2026-12-25 · S · agent
+- PRs: SaaSAllTheThings #53 (open)
 - Depends on: T377
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T372 to T377, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -377,6 +378,12 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B110 · All three frameworks: after a cd to a folder that doesn't exist, the command guard loses track of the folder · todo · S · agent · low
+- Touches: as B100
+- Repro: with no director/art, give the guard `cd director; cd art; rm a.md` → expected: refused, since the shell is still in director/ / actual: it passes (run by the builder in SaaSAllTheThings and App-Director)
+- Found in: B101
 - Brief: Scope › Planned framework changes
 
 ### B109 · All three frameworks: after an approval, the notice says no approval covers lines while they are being written · todo · S · agent · low
