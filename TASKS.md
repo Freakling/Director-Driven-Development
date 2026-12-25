@@ -269,12 +269,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B100 · All three frameworks: a long script outlasts the command guard, and then runs unjudged in Claude Code · in-progress 2026-12-25 · M · agent · high
+- PRs: App-Director #62 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard a 17 KB `bash <<'E'` body with many `$(...)` that ends in `git push --force` → expected: refused within the hook's 10 seconds, with the advice to split it or put it in a file when it can't be read in time / actual: no answer after 25 seconds (run in App-Director), and a hook that times out doesn't block
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
 ### B99 · All three frameworks: a commit message that holds a heredoc's start hides the commands after it · in-progress 2026-12-25 · S · agent · high
+- PRs: App-Director #62 (open)
 - Touches: as B100
 - Repro: give the guard `git commit -m 'see <<E'`, then the line `git push --force`, then the line `E` → expected: refused / actual: it passes (run in App-Director and Godot-Director)
 - Found in: B96
