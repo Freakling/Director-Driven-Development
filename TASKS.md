@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T393 · B111 · R11
+**Next IDs:** T393 · B113 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -205,7 +205,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: -
 - Stories: -
 
-### T379 · Trial: a local 9B model replays four PKSEI tasks in OpenClaw · todo · M · agent
+### T379 · Trial: a local 9B model replays four PKSEI tasks in OpenClaw · done 2026-12-25 · M · agent
 - Depends on: T371, T378
 - Touches: product/research/ (a new note); PKSEI is cloned into a throwaway folder and nothing is pushed to it
 - Done when: PKSEI's T3, T4, T5 and B1 are each built by the 9B model in OpenClaw from the commit before the original, on the released Godot-Director, without the model seeing the original solution (check) · the note gives, per task, whether the check and the original tests pass, a review with Claude against the original commit, the time and tokens, and every rule the model broke or a guard stopped (check) · the note ends with a recommendation on rebuilding PKSEI from the start, for the director to decide (check)
@@ -379,6 +379,18 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B112 · All three frameworks, OpenClaw: running a script by its path looks like a pass · todo · S · agent · med
+- Touches: framework/.openclaw/plugin/ of each clone under work/ (saas-all-the-things: its own plugin folder), selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: on Windows, an OpenClaw agent runs `C:\...\tools\check.sh` (no `bash` in front) on code that doesn't load → expected: the call is refused, with `bash tools/check.sh` as the command to use / actual: "(no output)", which the model reads as a pass and reports as done
+- Found in: T379
+- Brief: Scope › Planned framework changes
+
+### B111 · All three frameworks, OpenClaw: agents get stuck on `cd <folder> && bash tools/check.sh` · todo · S · agent · med
+- Touches: as B112, and the rules text the plugin gives an agent
+- Repro: an OpenClaw agent in its app's folder runs `cd <that folder> && bash tools/check.sh` → expected: the refusal says it is already in the folder and to run `bash tools/check.sh` alone / actual: OpenClaw answers "approval cannot safely bind this command", also when the director would have said yes; in the trial one build never ran its test because of it
+- Found in: T379
 - Brief: Scope › Planned framework changes
 
 ### B110 · All three frameworks: after a cd to a folder that doesn't exist, the command guard loses track of the folder · todo · S · agent · low
