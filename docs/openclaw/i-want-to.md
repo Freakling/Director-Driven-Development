@@ -1,20 +1,22 @@
 # I want to...
 
-Short answers for when OpenClaw is already set up. The steps they mention are the ones in [Set it up](setup.md#set-it-up).
+Short answers for when OpenClaw is already set up. Run the commands in your app's folder.
 
 ## I want to use another model
 
-Tell the orchestrator which model, and for which size of task. It saves your choice in `AGENTS.md` and asks you to approve the commit. Then run the model test in your app's folder:
+The orchestrator uses the model you choose for it in OpenClaw, so change it there.
+
+For the other three agents, tell the orchestrator which model should do small, medium or large tasks. It saves that in `AGENTS.md` and asks you to approve the commit.
+
+A new model has to pass the test before it may build:
 
 ```
 node .openclaw/doctor.mjs --models
 ```
 
-The model may build once it has passed.
-
 ## I want to use a model that failed the test
 
-You can let it build anyway. Run this yourself in your app's folder:
+You can let it build anyway, but look closely at what it makes, since you already know it breaks some of the rules.
 
 ```
 node .openclaw/doctor.mjs --build-anyway <provider/model>
@@ -22,60 +24,48 @@ node .openclaw/doctor.mjs --build-anyway <provider/model>
 
 Then restart OpenClaw with `openclaw gateway restart`.
 
-Look closely at what it builds, since you already know it breaks some of the rules. A pass isn't a guarantee either: it shows that the model can follow the rules, not that it writes good code.
-
-## I want to be asked less often
-
-OpenClaw asks before each command it doesn't know. Click Allow Always for the ones you trust. What App-Director asks about, such as pushing to main, is asked each time.
-
 ## I want the agents to use another program
 
-Install the program, and then run this in your app's folder, with the program's name instead of `ffmpeg`:
+Install the program, and then tell the setup about it. This is for a program called `ffmpeg`:
 
 ```
 node .openclaw/setup.mjs --also ffmpeg --apply
 ```
 
-It saves where the program is, for these four agents only. Then restart OpenClaw with `openclaw gateway restart`.
+Then restart OpenClaw with `openclaw gateway restart`.
 
 ## I want to use both Claude Code and OpenClaw
 
-You can use both on the same app. If it already uses Claude Code, run the installer from the App-Director folder with `--tools claude,openclaw`, and then follow [the setup](setup.md#set-it-up) from step 2. The agent's own version of them is in [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md).
+You can use both on the same app. If it already uses Claude Code, ask Claude Code to add OpenClaw to App-Director, and follow [the setup](setup.md#set-it-up) from step 2. To do it by hand, run App-Director's installer with `--tools claude,openclaw`, as described in [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md).
 
 ## I want to upgrade App-Director
 
-1. Ask the agent to upgrade App-Director. It updates the files in your app, and you approve the commit.
-2. Run `node .openclaw/setup.mjs` in your app's folder to see what will change, and then the same line with `--apply`. It updates the agents' settings and installs the plugin again, since OpenClaw uses a copy of it outside your app.
-3. Restart OpenClaw with `openclaw gateway restart`.
-4. Run `node .openclaw/doctor.mjs`, and fix what it names.
+1. Ask the orchestrator to upgrade App-Director. It updates the files in your app, and you approve the commit.
+2. Run `node .openclaw/setup.mjs` to see what will change in OpenClaw.
+3. Run it again with `--apply`.
+4. Restart OpenClaw with `openclaw gateway restart`.
+5. Run `node .openclaw/doctor.mjs`, and fix what it finds.
 
-All your App-Director apps on the same computer share that copy of the plugin, so upgrade them together.
+If you have several apps with App-Director on the same computer, upgrade them all. They share one copy of the plugin.
 
 ## I want to move to a new computer
 
 1. Copy the app there with git.
-2. Run `bash tools/setup-clone.sh` in its folder, or ask an agent to. It turns on the checks for commits.
-3. Do steps 3 to 10 of [the setup](setup.md#set-it-up), since OpenClaw's part is stored on each computer and not in git.
-
-## I want to see the exact settings
-
-Run this in your app's folder. It prints them and changes nothing:
-
-```
-node .openclaw/setup.mjs
-```
-
-[What we change from OpenClaw's defaults](files.md#what-we-change-from-openclaws-defaults) explains each one.
+2. Run `bash tools/setup-clone.sh`, or ask an agent to. It turns on the checks that run when you commit.
+3. Do steps 3 to 10 of [the setup](setup.md#set-it-up), since your agents and their settings aren't in git.
 
 ## I want to know if the setup is still right
 
-Run `node .openclaw/doctor.mjs` in your app's folder. It looks through the whole setup and says what is wrong and how to fix it. [Something is wrong in OpenClaw](../how-to/trouble.md#something-is-wrong-in-openclaw) has more.
+```
+node .openclaw/doctor.mjs
+```
 
-## I want to take it away again
+It goes through the whole setup and says how to fix what's wrong. Commit your changes first, because it also complains about uncommitted files.
+
+## I want to remove it
 
 1. Run `openclaw plugins uninstall app-director`.
-2. Delete the `app-director/` folder in the folder where OpenClaw keeps its data.
-3. Remove the four agents from OpenClaw's settings.
-4. Delete their four `workspace-` folders in the same place.
+2. Open the `.openclaw` folder in your user folder. Delete `app-director/` and the four workspace folders with your app's name.
+3. Remove the four agents from `openclaw.json` in the same folder.
 
-Your app and its git history stay as they are. What the setup stores on your computer is listed in [`PRIVACY.md`](https://github.com/Freakling/App-Director/blob/v1.18.0/PRIVACY.md).
+Your app and its git history stay as they are. [`PRIVACY.md`](https://github.com/Freakling/App-Director/blob/v1.18.0/PRIVACY.md) lists everything the setup stores on your computer.

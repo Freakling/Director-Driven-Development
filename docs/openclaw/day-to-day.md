@@ -1,17 +1,16 @@
 # Day to day in OpenClaw
 
-You work the same way as in Claude Code: you talk to the orchestrator, decide what gets built and approve it. These are the differences.
+You talk to the orchestrator in OpenClaw's chat, and it gets the work done with the other three agents. It's the same way of working as in Claude Code, but a few things are different.
 
-## What is different from Claude Code
+## You say yes in two ways
 
-- **Approving.** In both, you type an approval word such as "ok". In Claude Code you can also click Approve in a question. In OpenClaw you type it, in OpenClaw's own chat. If it doesn't count, see [An approval isn't recognised](../how-to/trouble.md#an-approval-isnt-recognised).
-- **The check.** Claude Code also runs it whenever the agent finishes its turn. In OpenClaw it runs when something is built and when it's committed.
-- **Changes to your records without your approval.** Claude Code tells the agent right away. In OpenClaw it's stopped later, when the agent tries to commit.
-- **New releases.** Claude Code tells you when there is a newer App-Director. In OpenClaw you look for yourself.
-- **Upgrading.** In OpenClaw there is one more step: [I want to upgrade App-Director](i-want-to.md#i-want-to-upgrade-app-director).
+**When the orchestrator wants to write down a decision,** it shows you the exact text first. Type `ok` and nothing else, in OpenClaw's own chat. Claude Code has an Approve button for this, and OpenClaw doesn't. If your ok doesn't seem to count, see [An approval isn't recognised](../how-to/trouble.md#an-approval-isnt-recognised).
 
-## Good to know
+**When an agent wants to run a command,** OpenClaw asks if you haven't allowed that command before. Choose Allow Always for the ones you trust, and you'll be asked less and less. Some things you're asked about every time, such as pushing to main or publishing a release.
 
-- **The agents don't remember anything outside your app.** OpenClaw's memory is off for them. A decision is remembered because it's written in your app's records, so if something matters, ask for it to be recorded.
-- **They have no personality of their own.** OpenClaw's other agents may have a name and a tone. These four follow your app's rules and nothing else.
-- **Fewer questions over time.** OpenClaw asks before a command it doesn't know. Click Allow Always for the ones you trust.
+## Other differences
+
+- **The agents don't use OpenClaw's memory.** If you tell the orchestrator something it should still know next week, ask it to write it down in your app.
+- **The check runs less often.** This is the tests and scans that have to pass before a commit. In OpenClaw they run when something has been built and when it's committed. Claude Code also runs them each time the agent finishes its turn.
+- **A decision you haven't approved is caught later.** If an agent writes one down anyway, Claude Code tells it right away. In OpenClaw the commit is refused, so you may see the text in the file before that.
+- **You look for new versions yourself.** Claude Code tells you when there is one. With OpenClaw, look at [App-Director's releases](https://github.com/Freakling/App-Director/releases) now and then. [Upgrading](i-want-to.md#i-want-to-upgrade-app-director) also takes a few more steps.

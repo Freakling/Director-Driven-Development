@@ -43,17 +43,16 @@ You can always say what you want in plain words, such as "Do the next task". The
 
 ### Something is wrong in OpenClaw
 
-Run `node .openclaw/doctor.mjs` in your app's folder. It looks through the OpenClaw setup and tells you what is wrong and how to fix it. If OpenClaw runs under a Windows account of its own, run it in that account. The setup itself is in [Set it up for OpenClaw](../openclaw/setup.md#set-it-up).
+Run `node .openclaw/doctor.mjs` in your app's folder. It goes through the OpenClaw setup and says how to fix what's wrong. If OpenClaw has its own Windows account, run it in that account. The setup itself is in [Set it up for OpenClaw](../openclaw/setup.md#set-it-up).
 
 | What you see | What to do |
 |---|---|
 | The agent reads and answers, but changes nothing | Its model hasn't passed the test. Run `node .openclaw/doctor.mjs --models` |
-| A build fills the context and never finishes | Give the model a context window of 64K tokens or more, in its server and in OpenClaw's `contextWindow` |
-| The rules or the guards aren't there | The agent's `cwd` has to be the project, and the plugin installed and running. `node .openclaw/doctor.mjs` checks both |
+| A build fills the context and never finishes | Give the model a context window of 64K tokens or more, both in the program that runs it and as `contextWindow` in OpenClaw |
+| The agent doesn't follow your app's rules, or never asks before a push | OpenClaw may not be using your app's folder or the plugin. `node .openclaw/doctor.mjs` checks both |
 | The agent can't find bash, grep or another program | Run `node .openclaw/doctor.mjs`, which names the missing ones. Install what's missing, run `node .openclaw/setup.mjs --apply` and restart OpenClaw |
 | The agent wants to introduce itself or asks who you are | OpenClaw's own first-run file, `BOOTSTRAP.md`, is left in the agent's workspace. The doctor says where it is. Delete it |
-| A typed approval isn't seen | See [An approval isn't recognised](#an-approval-isnt-recognised) |
-| The approval is refused because the sender isn't the owner | Approve from the owner's account (`commands.ownerAllowFrom` in OpenClaw), or in your terminal |
+| Your approval doesn't count | See [An approval isn't recognised](#an-approval-isnt-recognised) |
 
 ### The check fails, or exits with 3
 
