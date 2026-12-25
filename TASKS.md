@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T392 · B107 · R11
+**Next IDs:** T392 · B108 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -249,7 +249,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Pitch
 - Stories: -
 
-### T389 · Release App-Director 1.18.0 · todo · S · agent
+### T389 · Release App-Director 1.18.0 · in-progress 2026-12-25 · S · agent
+- PRs: App-Director #62 (open)
 - Depends on: T385
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T385 and the fixes built since 1.17.2, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -336,6 +337,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B101 · All three frameworks: a command piped into a shell, and a cd in a function or a case, get past the command guard · in-progress 2026-12-25 · M · agent · med
+- PRs: App-Director #62 (open)
 - Touches: as B100
 - Repro: give the guard `echo 'git push --force' | bash`, `f() { cd director; rm notes.md; }; f`, `case x in x) cd director; rm notes.md;; esac`, `sudo -u x git rebase main`, or the PowerShell command `(cd director); Remove-Item notes.md` → expected: refused / actual: they pass (run by the builder in SaaSAllTheThings, which found the same in App-Director)
 - Found in: B96
@@ -358,6 +360,12 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, framework/.claude/settings.json, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: read a `.pem` or `.key` file in a game with a shell command or the Read tool → expected: refused, as App-Director and this framework's OpenClaw file tools do / actual: it passes (found by the builder in the code)
 - Found in: B103
+- Brief: Scope › Planned framework changes
+
+### B107 · All three frameworks: rarer ways to run printed text or a moved folder get past the command guard · todo · S · agent · low
+- Touches: as B100
+- Repro: give the guard `bash <(echo '...')`, `echo '...' > >(bash)`, `echo '...' | bash -c 'bash'` or `f() { echo '...'; }; f | bash` with a force push as the text, `f() { rm notes.md; }; cd director; f`, or in PowerShell `function f { cd director; ri notes.md }; f` → expected: refused / actual: they pass (run by the builder in App-Director)
+- Found in: B101
 - Brief: Scope › Planned framework changes
 
 ### B106 · All three frameworks: the doctor's model test runs without the programs setup saved · todo · XS · agent · low
