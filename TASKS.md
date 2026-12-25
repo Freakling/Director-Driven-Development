@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B99 · R11
+**Next IDs:** T385 · B101 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -262,10 +262,22 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B96 · All three frameworks: the command guard misses a wrapper inside a quoted heredoc · in-progress 2026-12-24 · S · agent · high
-- PRs: App-Director #62 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `bash <<'E'` with `bash -c 'git push --force'` as its body → expected: refused, as `git push --force` in the same body is / actual: it passes (run against App-Director and SaaSAllTheThings, not yet in Godot-Director)
 - Found in: B91
+- Brief: Scope › Planned framework changes
+
+### B100 · All three frameworks: a long script outlasts the command guard, and then runs unjudged in Claude Code · in-progress 2026-12-25 · M · agent · high
+- Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: give the guard a 17 KB `bash <<'E'` body with many `$(...)` that ends in `git push --force` → expected: refused within the hook's 10 seconds, with the advice to split it or put it in a file when it can't be read in time / actual: no answer after 25 seconds (run in App-Director), and a hook that times out doesn't block
+- Found in: B96
+- Brief: Scope › Planned framework changes
+
+### B99 · All three frameworks: a commit message that holds a heredoc's start hides the commands after it · in-progress 2026-12-25 · S · agent · high
+- Touches: as B100
+- Repro: give the guard `git commit -m 'see <<E'`, then the line `git push --force`, then the line `E` → expected: refused / actual: it passes (run in App-Director and Godot-Director)
+- Found in: B96
 - Brief: Scope › Planned framework changes
 
 ### B97 · SaaSAllTheThings: PowerShell can write an approval after a cd into the state folder · in-progress 2026-12-25 · XS · agent · high
@@ -275,7 +287,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B98 · All three frameworks: the command guard keeps a cd made inside parentheses · in-progress 2026-12-24 · S · agent · med
-- PRs: App-Director #62 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `(cd src && ls); rm director/notes.md` → expected: refused / actual: it passes; and `(cd director && ls); rm src/a` → expected: passes / actual: refused
 - Note: in SaaSAllTheThings `rm build/*/*/*` is also refused, as if it named the approvals; Godot-Director d9e6aaf has the fix
