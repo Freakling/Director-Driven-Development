@@ -266,7 +266,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T391 · Docs: workspaces, memory and programs in OpenClaw, at the new releases · todo · M · agent
-- Note: docs/openclaw.md is now the pages in docs/openclaw/
+- Note: docs/openclaw.md is now the pages in docs/openclaw/; add to files.md a table of each OpenClaw setting we change for the four agents: what OpenClaw does by itself, what we set and why, with the exact setting name, and link why.md (the director asked 2026-12-25)
 - Depends on: T380, T389, T390
 - Touches: frameworks.lock, docs/openclaw/, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
 - Done when: `docs/openclaw.md` says in plain words where the app and the temporary files go, that memory is off and why, which programs the agents need, how onboarding finds them and what to do when one is missing, checked against the releases (check) · the pins and links are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
