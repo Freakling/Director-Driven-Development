@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B103 · R11
+**Next IDs:** T385 · B104 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -269,14 +269,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B100 · All three frameworks: a long script outlasts the command guard, and then runs unjudged in Claude Code · in-progress 2026-12-25 · M · agent · high
-- PRs: App-Director #62 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard a 17 KB `bash <<'E'` body with many `$(...)` that ends in `git push --force` → expected: refused within the hook's 10 seconds, with the advice to split it or put it in a file when it can't be read in time / actual: no answer after 25 seconds (run in App-Director), and a hook that times out doesn't block
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
 ### B99 · All three frameworks: a commit message that holds a heredoc's start hides the commands after it · in-progress 2026-12-25 · S · agent · high
-- PRs: App-Director #62 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: as B100
 - Repro: give the guard `git commit -m 'see <<E'`, then the line `git push --force`, then the line `E` → expected: refused / actual: it passes (run in App-Director and Godot-Director)
 - Found in: B96
@@ -291,6 +291,12 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 ### B102 · All three frameworks: a push that names many branches can be refused as too long on a busy machine · todo · S · agent · low
 - Touches: as B100
 - Repro: with the machine busy, give the guard a `git push` with nine words → expected: judged as quickly as a push with two / actual: git is started twice per word in each of three readings (54 times), which can pass the guard's 6 seconds (run by the builder in SaaSAllTheThings)
+- Found in: B100
+- Brief: Scope › Planned framework changes
+
+### B103 · Godot-Director: a shell command can read a game's env files · todo · S · agent · med
+- Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: give the guard a shell command that prints `.env.local` → expected: refused, as App-Director and SaaSAllTheThings do / actual: it passes (run by the builder; the guard has no rule for these files, while the OpenClaw plugin's file tools refuse them)
 - Found in: B100
 - Brief: Scope › Planned framework changes
 
