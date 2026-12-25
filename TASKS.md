@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T393 · B113 · R11
+**Next IDs:** T393 · B115 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -379,6 +379,18 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B114 · All three frameworks, OpenClaw: onboarding tells the agent to run a setup command its own guard refuses · todo · XS · agent · low
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: ONBOARDING.md, CHANGELOG.md, TASKS.md
+- Repro: in an app whose OpenClaw plugin is installed, upgrade from an OpenClaw agent and follow ONBOARDING.md section 11 → expected: the agent asks the human to run `node .openclaw/setup.mjs --apply` / actual: the step says that the agent runs it, and the plugin refuses it (read by the builder in SaaSAllTheThings)
+- Found in: B95
+- Brief: Scope › Planned framework changes
+
+### B113 · All three frameworks: a few rare commands still get past the command guard · todo · S · agent · low
+- Touches: as B100
+- Repro: give the guard `cd nowhere; rm -rf .` in the project's folder, `f() (rm notes.md); cd director; f`, or `echo '...' | xargs -0 bash -c`, `alias p='...'; p` and `coproc bash` with a force push as the text → expected: refused / actual: they pass; `gh api repos/a/b/merges` and the GraphQL `mergeBranch` → expected: asked / actual: they pass (run by the builder in Godot-Director)
+- Found in: B107, B110, T382
 - Brief: Scope › Planned framework changes
 
 ### B112 · All three frameworks, OpenClaw: running a script by its path looks like a pass · in-progress 2026-12-25 · S · agent · med
