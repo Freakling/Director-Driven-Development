@@ -4,7 +4,7 @@ You work the same way as in Claude Code: you talk to the orchestrator, decide wh
 
 ## What is different from Claude Code
 
-- **Approving.** In both, you type an approval word such as "ok". In Claude Code you can also click Approve in a question. In OpenClaw, type it in OpenClaw's own chat: a chat app such as Telegram may add text around your message, and then it isn't recognised.
+- **Approving.** In both, you type an approval word such as "ok". In Claude Code you can also click Approve in a question. In OpenClaw you type it, in OpenClaw's own chat. If it doesn't count, see [An approval isn't recognised](../how-to/trouble.md#an-approval-isnt-recognised).
 - **The check.** Claude Code also runs it whenever the agent finishes its turn. In OpenClaw it runs when something is built and when it's committed.
 - **Changes to your records without your approval.** Claude Code tells the agent right away. In OpenClaw it's stopped later, when the agent tries to commit.
 - **New releases.** Claude Code tells you when there is a newer App-Director. In OpenClaw you look for yourself.
@@ -12,5 +12,6 @@ You work the same way as in Claude Code: you talk to the orchestrator, decide wh
 
 ## Good to know
 
-- **The first time you write to an agent, it may want to introduce itself** and ask what to call it. That's OpenClaw's own welcome. Answer it or ask it to skip that, and then ask for what you want.
-- **OpenClaw encourages agents to remember things in their workspace.** What you decide about your app belongs in your app's files, where it's in git and all four agents see it. If an agent says it has remembered a decision, ask it to record it in the project.
+- **The agents don't remember anything outside your app.** OpenClaw's memory is off for them. A decision is remembered because it's written in your app's records, so if something matters, ask for it to be recorded.
+- **They have no personality of their own.** OpenClaw's other agents may have a name and a tone. These four follow your app's rules and nothing else.
+- **Fewer questions over time.** OpenClaw asks before a command it doesn't know. Click Allow Always for the ones you trust.

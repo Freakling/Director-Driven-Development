@@ -26,7 +26,7 @@ Each of these takes you to the agent, which sees the install already there and r
 
 **Restart Claude Code afterwards.** A new skill, hook or permission loads only when a session starts, so a session that was open during the update still has the old ones.
 
-**With OpenClaw (App-Director),** the plugin is a copy that lives outside your project, so install it again after an upgrade: run the `openclaw plugins install` command that `node .openclaw/setup.mjs` prints, then `openclaw gateway restart`. `node .openclaw/doctor.mjs` says when the installed plugin isn't the project's version.
+**With OpenClaw (App-Director),** the plugin is a copy that lives outside your project, so install it again after an upgrade: run `node .openclaw/setup.mjs --apply`, which also updates the agents' settings, then `openclaw gateway restart`. `node .openclaw/doctor.mjs` says when the installed plugin isn't the project's version.
 
 The install paths themselves are on each framework page: [App-Director](../frameworks/app-director.md#install), [Godot-Director](../frameworks/godot-director.md#install) and [SaaSAllTheThings](../frameworks/saasallthethings.md#install).
 
@@ -50,7 +50,9 @@ Run `node .openclaw/doctor.mjs` in your app's folder. It looks through the OpenC
 | The agent reads and answers, but changes nothing | Its model hasn't passed the test. Run `node .openclaw/doctor.mjs --models` |
 | A build fills the context and never finishes | Give the model a context window of 64K tokens or more, in its server and in OpenClaw's `contextWindow` |
 | The rules or the guards aren't there | The agent's `cwd` has to be the project, and the plugin installed and running. `node .openclaw/doctor.mjs` checks both |
-| A typed approval isn't seen | Type it in OpenClaw's own chat, or run `bash tools/records.sh approve <id>` in your terminal |
+| The agent can't find bash, grep or another program | Run `node .openclaw/doctor.mjs`, which names the missing ones. Install what's missing, run `node .openclaw/setup.mjs --apply` and restart OpenClaw |
+| The agent wants to introduce itself or asks who you are | OpenClaw's own first-run file, `BOOTSTRAP.md`, is left in the agent's workspace. The doctor says where it is. Delete it |
+| A typed approval isn't seen | See [An approval isn't recognised](#an-approval-isnt-recognised) |
 | The approval is refused because the sender isn't the owner | Approve from the owner's account (`commands.ownerAllowFrom` in OpenClaw), or in your terminal |
 
 ### The check fails, or exits with 3
@@ -113,12 +115,23 @@ Everything in the project is committed except the per-machine setup. In a new cl
 
 This is by design, in all three frameworks. `director/` is your own workspace for reference art, drawings, sketches and notes. The agent reads it for context and never writes there, whether the path is relative or absolute. In App-Director a shell command that writes, moves or deletes there is refused too. Put files in it yourself.
 
+### An approval isn't recognised
+
+App-Director compares your **whole message** with the approval words, such as `ok` or `approved`. Only the summary's id may stand beside the word, as in `ok S7`. That's on purpose: a longer message could be a question or a change, and must never count as a yes.
+
+- **You wrote something more,** such as "ok, but change the title". That counts as a change. Send the word alone.
+- **You write to OpenClaw through another chat,** such as Telegram, Slack or Discord. The bot in between may add something of its own to your message, such as your name or the time. You don't see it, but the message is no longer only the approval word. Type the approval in OpenClaw's own chat instead.
+- **You aren't the owner in OpenClaw.** Only the owner's messages count (`commands.ownerAllowFrom` in OpenClaw's settings).
+- **There was nothing new to approve.** A word alone approves a summary shown since your last message. For an older one, add its id.
+
+It always works to approve in a terminal, in your app's folder: `bash tools/records.sh approve <id>`.
+
 ### A commit was refused, or an "ok" didn't count
 
 This is App-Director's records gate, working as intended ([Records in files](../concept/records.md#the-records-gate)).
 
 - **A commit is refused for record lines no approval covers.** The message names the lines. The agent registers a summary of them, shows it with its id, and commits once you approve it. A message that isn't only an approval word withdraws an approval that isn't committed, so the agent shows the summary again.
-- **Your "ok" didn't count.** It wasn't only the approval word (alone or with the id), or no summary had been registered since your previous message. Answer with the word and the summary's id, such as `ok S7`. Claude Code records it, and so does OpenClaw when its owner types it in OpenClaw's own chat. Otherwise, run `bash tools/records.sh approve <id>` in your own terminal.
+- **Your "ok" didn't count.** Answer with the word and the summary's id, such as `ok S7`. If that doesn't help, see [An approval isn't recognised](#an-approval-isnt-recognised).
 - **The agent's `git revert`, `cherry-pick`, `rebase` or `am` is refused.** They make commits without the gate, so you run them yourself.
 - **A write to the brief or the decisions with a file tool is refused.** It needs an open approval: one that is given and not yet used by a commit.
 
@@ -133,6 +146,6 @@ This is by design too: the agent commits only with your approval. Asking for a r
 ## Related
 
 - The install sections of [App-Director](../frameworks/app-director.md#install), [Godot-Director](../frameworks/godot-director.md#install) and [SaaSAllTheThings](../frameworks/saasallthethings.md#install).
-- The procedures: [App-Director onboarding](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md), [Godot-Director onboarding](https://github.com/Freakling/Godot-Director/blob/v4.10.4/ONBOARDING.md) and [SaaSAllTheThings onboarding](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/ONBOARDING.md).
+- The procedures: [App-Director onboarding](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md), [Godot-Director onboarding](https://github.com/Freakling/Godot-Director/blob/v4.10.4/ONBOARDING.md) and [SaaSAllTheThings onboarding](https://github.com/Freakling/SaaSAllTheThings/blob/v0.18.0/ONBOARDING.md).
 
 <div class="takeaway"><span>Update, restart, and the commands you expect are there.</span><span class="url"><a href="index.md">All questions</a></span></div>

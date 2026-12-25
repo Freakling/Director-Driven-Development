@@ -38,7 +38,7 @@ A run covers commits only, not pushes, deploys or cloud changes. The director's 
 
 ### App-Director
 
-The procedure is at [`framework/.app-director/procedures/next-task.md`](https://github.com/Freakling/App-Director/tree/v1.17.2/framework/.app-director/procedures/next-task.md) in the App-Director repository.
+The procedure is at [`framework/.app-director/procedures/next-task.md`](https://github.com/Freakling/App-Director/tree/v1.18.0/framework/.app-director/procedures/next-task.md) in the App-Director repository.
 
 - In OpenClaw the orchestrator starts its builder, reviewer and researcher as OpenClaw agents, each with the model for the item's size from `Model sizing for OpenClaw` in Project rules.
 - The building state file is `.app-director/state/building`. The Stop hook checks for it and leaves half-built files alone while it exists.

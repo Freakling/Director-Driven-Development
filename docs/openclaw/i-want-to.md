@@ -28,15 +28,26 @@ Look closely at what it builds, since you already know it breaks some of the rul
 
 OpenClaw asks before each command it doesn't know. Click Allow Always for the ones you trust. What App-Director asks about, such as pushing to main, is asked each time.
 
+## I want the agents to use another program
+
+Install the program, and then run this in your app's folder, with the program's name instead of `ffmpeg`:
+
+```
+node .openclaw/setup.mjs --also ffmpeg --apply
+```
+
+It saves where the program is, for these four agents only. Then restart OpenClaw with `openclaw gateway restart`.
+
 ## I want to use both Claude Code and OpenClaw
 
-You can use both on the same app. If it already uses Claude Code, run the installer from the App-Director folder with `--tools claude,openclaw`, and then follow [the setup](setup.md#set-it-up) from step 2. The agent's own version of them is in [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/ONBOARDING.md).
+You can use both on the same app. If it already uses Claude Code, run the installer from the App-Director folder with `--tools claude,openclaw`, and then follow [the setup](setup.md#set-it-up) from step 2. The agent's own version of them is in [`ONBOARDING.md`](https://github.com/Freakling/App-Director/blob/v1.18.0/ONBOARDING.md).
 
 ## I want to upgrade App-Director
 
 1. Ask the agent to upgrade App-Director. It updates the files in your app, and you approve the commit.
-2. [Install the plugin again](../how-to/trouble.md#make-sure-youre-on-the-latest-release), since OpenClaw uses a copy of it outside your app.
+2. Run `node .openclaw/setup.mjs` in your app's folder to see what will change, and then the same line with `--apply`. It updates the agents' settings and installs the plugin again, since OpenClaw uses a copy of it outside your app.
 3. Restart OpenClaw with `openclaw gateway restart`.
+4. Run `node .openclaw/doctor.mjs`, and fix what it names.
 
 All your App-Director apps on the same computer share that copy of the plugin, so upgrade them together.
 
@@ -54,6 +65,8 @@ Run this in your app's folder. It prints them and changes nothing:
 node .openclaw/setup.mjs
 ```
 
+[What we change from OpenClaw's defaults](files.md#what-we-change-from-openclaws-defaults) explains each one.
+
 ## I want to know if the setup is still right
 
 Run `node .openclaw/doctor.mjs` in your app's folder. It looks through the whole setup and says what is wrong and how to fix it. [Something is wrong in OpenClaw](../how-to/trouble.md#something-is-wrong-in-openclaw) has more.
@@ -63,5 +76,6 @@ Run `node .openclaw/doctor.mjs` in your app's folder. It looks through the whole
 1. Run `openclaw plugins uninstall app-director`.
 2. Delete the `app-director/` folder in the folder where OpenClaw keeps its data.
 3. Remove the four agents from OpenClaw's settings.
+4. Delete their four `workspace-` folders in the same place.
 
-Your app and its git history stay as they are. What the setup stores on your computer is listed in [`PRIVACY.md`](https://github.com/Freakling/App-Director/blob/v1.17.2/PRIVACY.md).
+Your app and its git history stay as they are. What the setup stores on your computer is listed in [`PRIVACY.md`](https://github.com/Freakling/App-Director/blob/v1.18.0/PRIVACY.md).
