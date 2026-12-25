@@ -259,7 +259,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: -
 - Stories: -
 
-### T390 · Release Godot-Director 4.12.0 · todo · S · agent
+### T390 · Release Godot-Director 4.12.0 · in-progress 2026-12-25 · S · agent
+- PRs: Godot-Director #59 (open)
 - Depends on: T386
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T386, T383 and the fixes built since 4.11.0, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -393,6 +394,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B107 · All three frameworks: rarer ways to run printed text or a moved folder get past the command guard · todo · S · agent · low
+- Note: false refusal too, in all three: a heredoc written to a file inside a `case` branch is read as commands
 - Touches: as B100
 - Repro: give the guard `bash <(echo '...')`, `echo '...' > >(bash)`, `echo '...' | bash -c 'bash'` or `f() { echo '...'; }; f | bash` with a force push as the text, `f() { rm notes.md; }; cd director; f`, or in PowerShell `function f { cd director; ri notes.md }; f` → expected: refused / actual: they pass (run by the builder in App-Director)
 - Found in: B101
@@ -405,6 +407,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B105 · All three frameworks: a commit message that puts a reader's name before a secret file's is refused · todo · S · agent · low
+- Note: also `echo 'cat .godot/export_credentials.cfg' > n.txt` in Godot-Director
 - Note: the same goes for text a heredoc writes to a file, and for a key file: `var type = event.key` in GDScript written with a heredoc is refused
 - Touches: as B100
 - Repro: give the guard `git commit -m` with a message that says "more" and then names an env file → expected: it passes, since a message reads nothing / actual: refused as a read (run by the builder in Godot-Director; App-Director's code reads messages the same way)
