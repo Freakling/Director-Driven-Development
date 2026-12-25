@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T385 · B101 · R11
+**Next IDs:** T385 · B102 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -239,7 +239,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · in-progress 2026-12-24 · S · agent · low
-- PRs: App-Director #62 (open), Godot-Director #59 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
@@ -262,7 +262,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B96 · All three frameworks: the command guard misses a wrapper inside a quoted heredoc · in-progress 2026-12-24 · S · agent · high
-- PRs: App-Director #62 (open), Godot-Director #59 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `bash <<'E'` with `bash -c 'git push --force'` as its body → expected: refused, as `git push --force` in the same body is / actual: it passes (run against App-Director and SaaSAllTheThings, not yet in Godot-Director)
 - Found in: B91
@@ -280,14 +280,21 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
+### B101 · All three frameworks: a command piped into a shell, and a cd in a function or a case, get past the command guard · todo · M · agent · med
+- Touches: as B100
+- Repro: give the guard `echo 'git push --force' | bash`, `f() { cd director; rm notes.md; }; f`, `case x in x) cd director; rm notes.md;; esac`, `sudo -u x git rebase main`, or the PowerShell command `(cd director); Remove-Item notes.md` → expected: refused / actual: they pass (run by the builder in SaaSAllTheThings, which found the same in App-Director)
+- Found in: B96
+- Brief: Scope › Planned framework changes
+
 ### B97 · SaaSAllTheThings: PowerShell can write an approval after a cd into the state folder · in-progress 2026-12-25 · XS · agent · high
+- PRs: SaaSAllTheThings #53 (open)
 - Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard the PowerShell command `cd .satt/state; Copy-Item x records\S1.approval` → expected: refused, as App-Director does / actual: it passes
 - Found in: B92
 - Brief: Scope › Planned framework changes
 
 ### B98 · All three frameworks: the command guard keeps a cd made inside parentheses · in-progress 2026-12-24 · S · agent · med
-- PRs: App-Director #62 (open), Godot-Director #59 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `(cd src && ls); rm director/notes.md` → expected: refused / actual: it passes; and `(cd director && ls); rm src/a` → expected: passes / actual: refused
 - Note: in SaaSAllTheThings `rm build/*/*/*` is also refused, as if it named the approvals; Godot-Director d9e6aaf has the fix
@@ -301,6 +308,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B93 · SaaSAllTheThings: an accepted ADR that isn't committed excuses a violation in the commit's check · in-progress 2026-12-25 · S · agent · low
+- PRs: SaaSAllTheThings #53 (open)
 - Touches: work/SaaSAllTheThings: framework/tools/check.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: write an accepted ADR with an `Exception:` line, leave it unstaged, and commit the code that breaks the rule → expected: the commit is refused / actual: it passes, since the check reads `adr/` from the working tree
 - Found in: T372
