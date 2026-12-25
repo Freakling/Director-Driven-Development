@@ -6,7 +6,7 @@ Three frameworks put Director-Driven Development to work. The same loop runs all
 |---|---|---|---|
 | For | Web, mobile and desktop apps | Games in Godot 4 | Multi-tenant B2B SaaS on Azure |
 | Stacks | TypeScript, Flutter, Python | GDScript | .NET by default; TypeScript and Python |
-| Built and tested on | Claude Code, and [OpenClaw](../openclaw.md) on Windows | Claude Code | Claude Code |
+| Built and tested on | Claude Code, and [OpenClaw](../openclaw/index.md) on Windows | Claude Code | Claude Code |
 | The director owns | Product vision and design | Design, balance, art direction | The product; the framework owns the architecture |
 | The check fails on | UI importing the data layer, secrets, failing types, lint or tests | Game rules in screen scripts, secrets (when gitleaks is installed), load errors, failing tests, layout lint findings on the screens it enforces, smoke autoplay findings once the game's adapter is wired | Architecture rules (layers, tenancy, secrets, sizes, cost SKUs), failing build or tests |
 | Security baseline | OWASP Top 10 (2025), assessed by `/security` | `/security` isn't shipped | OWASP Top 10 (2025), assessed by `/security` |

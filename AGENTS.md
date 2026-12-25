@@ -17,7 +17,7 @@ Instructions for AI assistants working on this app. The workflow is App Director
 | `docs/` | The pages, one Markdown file each; `docs/index.md` is the home page |
 | `docs/concept/` | Concept reference: roles, loop, sizing, reviews, align and drift reset |
 | `docs/frameworks/` | One page per framework, plus the comparison page |
-| `docs/openclaw.md` | Everything about OpenClaw: the setup, who does what, and why; other pages link here |
+| `docs/openclaw/` | Everything about OpenClaw: overview, setup, day to day, where everything is, why, and "I want to" last; other pages link here |
 | `docs/assets/stylesheets/ddd.css` | The theme: the DDD graphical profile on top of Material |
 | `docs/assets/fonts/` | Archivo and IBM Plex Mono, with their OFL licences |
 | `overrides/` | Material template overrides: `main.html` sets the Content-Security-Policy meta tag |

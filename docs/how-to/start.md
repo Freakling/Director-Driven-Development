@@ -2,7 +2,7 @@
 
 <div class="kicker">From an app idea to a first built task, with App-Director</div>
 
-> Install App-Director in the app's folder and let onboarding interview you about the app. It ends with one commit for you to approve. Then restart Claude Code (with OpenClaw, [finish its setup](../openclaw.md#set-it-up)) and say "Do the next task".
+> Install App-Director in the app's folder and let onboarding interview you about the app. It ends with one commit for you to approve. Then restart Claude Code (with OpenClaw, [finish its setup](../openclaw/setup.md#set-it-up)) and say "Do the next task".
 
 This page is for someone with a web, mobile or desktop app idea and no project yet. [App-Director](../frameworks/app-director.md) is the framework for apps of any size. For a game, see [Where do I start with a game?](start-game.md). For a multi-tenant B2B SaaS on Azure, see [Where do I start with a SaaS?](start-saas.md) If the app already exists, go to [I already have a project. Can I use this?](existing.md#an-existing-app-app-director)
 
@@ -12,7 +12,7 @@ This page is for someone with a web, mobile or desktop app idea and no project y
 2. **Write it down first,** in your own words, in the product brief template.
 3. **Install the framework** in your app's folder with one command.
 4. **Answer onboarding.** It asks about the app, the stack, who owns what, and how you want to work, and writes the answers into your project.
-5. **Approve the install commit,** restart Claude Code, and ask for the first task. With OpenClaw, [set it up](../openclaw.md#set-it-up) first.
+5. **Approve the install commit,** restart Claude Code, and ask for the first task. With OpenClaw, [set it up](../openclaw/setup.md#set-it-up) first.
 
 ## What to have installed
 
@@ -106,7 +106,7 @@ Onboarding also asks once whether you want to design screens by drawing over scr
 ### 5. How you want to work
 
 - **Commits and pushes** need no answer. The agent proposes each commit and you approve it. It pushes only when you ask.
-- **Model sizing.** The agent recommends it on and shows the mapping. In Claude Code the defaults are Haiku for XS and S, Sonnet for M, Opus for L and XL, and OpenClaw gets [its own block](../openclaw.md#set-it-up). Say whether any size should differ. Take the recommendation if unsure; the cost effects are in [It's costing more than I'd like](cost.md).
+- **Model sizing.** The agent recommends it on and shows the mapping. In Claude Code the defaults are Haiku for XS and S, Sonnet for M, Opus for L and XL, and OpenClaw gets [its own block](../openclaw/setup.md#set-it-up). Say whether any size should differ. Take the recommendation if unsure; the cost effects are in [It's costing more than I'd like](cost.md).
 - **Reviews** are stated rather than asked: an independent review after L and XL items, and after M items that change stored data schemas or public API contracts. See [Reviews](../concept/reviews.md).
 - **The security baseline.** Onboarding tells you about the OWASP baseline every app meets, and about the `[security] every` setting in `tools/check.cfg`, which sets how many built items pass before `/next-task` proposes a [`/security`](../skills/security.md) assessment.
 
@@ -141,7 +141,7 @@ The concepts behind these files are in [Records in files](../concept/records.md)
 
 ## Your first task
 
-1. **Restart Claude Code,** so the new commands, hooks and permissions load. In OpenClaw, finish [its setup](../openclaw.md#set-it-up) and talk to the orchestrator it gave you.
+1. **Restart Claude Code,** so the new commands, hooks and permissions load. In OpenClaw, finish [its setup](../openclaw/setup.md#set-it-up) and talk to the orchestrator it gave you.
 2. **Look at `TASKS.md`.** For a new app the queue starts with the folder layout, the first passing check and the first working screen for your main flow. The order in the file is your priority order; move an item up to build it sooner.
 3. **Say "Do the next task"** (or type `/next-task`). The agent builds the first ready item in a fresh context, proves it with the check, updates the records and asks you to approve the commit. Use this one-at-a-time mode while you learn what the agent builds. [How do I get things built?](build.md) covers the questions it can ask, and how to ask for a run.
 4. **Run `/clear`** before the next task. The records hold everything the next session needs.

@@ -212,7 +212,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T380 · Docs follow Godot-Director 4.11.0 and SaaSAllTheThings 0.19.0 · todo · M · agent
-- Note: docs/openclaw.md covers App-Director only; add the other two there (folders, plugin names, what differs), in plain words, with every term explained where it first appears
+- Note: docs/openclaw/ covers App-Director only; add the other two there (folders, plugin names, what differs), in plain words, with every term explained where it first appears
 - Depends on: T371, T378
 - Touches: frameworks.lock, docs/**/*.md (the links to both, installing, the framework pages, design sessions and records)
 - Done when: `frameworks.lock` and every link to the two are at the new releases (check) · the pages say what the releases ship about OpenClaw and the approval of records, checked against them (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
@@ -266,8 +266,9 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T391 · Docs: workspaces, memory and programs in OpenClaw, at the new releases · todo · M · agent
+- Note: docs/openclaw.md is now the pages in docs/openclaw/
 - Depends on: T380, T389, T390
-- Touches: frameworks.lock, docs/openclaw.md, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
+- Touches: frameworks.lock, docs/openclaw/, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
 - Done when: `docs/openclaw.md` says in plain words where the app and the temporary files go, that memory is off and why, which programs the agents need, how onboarding finds them and what to do when one is missing, checked against the releases (check) · the pins and links are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Planned framework changes
 - Stories: -

@@ -110,7 +110,13 @@ nav:
       - App-Director: frameworks/app-director.md
       - Godot-Director: frameworks/godot-director.md
       - SaaSAllTheThings: frameworks/saasallthethings.md
-  - OpenClaw: openclaw.md
+  - OpenClaw:
+      - openclaw/index.md
+      - Set it up: openclaw/setup.md
+      - Day to day: openclaw/day-to-day.md
+      - Where everything is: openclaw/files.md
+      - "Why it's set up like this": openclaw/why.md
+      - "I want to...": openclaw/i-want-to.md
   - Examples:
       - examples/index.md
       - "Game: PKSEI": examples/pksei.md
