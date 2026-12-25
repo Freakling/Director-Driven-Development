@@ -228,8 +228,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T386 · Godot-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
-- PRs: Godot-Director #59 (open)
+### T386 · Godot-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · done 2026-12-25 · M · agent
+- PRs: Godot-Director #59 (merged)
 - Depends on: T385
 - Touches: work/Godot-Director: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: it does what T385 does, with Godot among the programs (test) · the same real run in OpenClaw passes in a throwaway game (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -259,8 +259,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: -
 - Stories: -
 
-### T390 · Release Godot-Director 4.12.0 · in-progress 2026-12-25 · S · agent
-- PRs: Godot-Director #59 (open)
+### T390 · Release Godot-Director 4.12.0 · done 2026-12-25 · S · agent
+- PRs: Godot-Director #59 (merged)
 - Depends on: T386
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T386, T383 and the fixes built since 4.11.0, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -304,52 +304,52 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368's review, reproduced on 8dcc672 (1.17.1 and B84); the smaller gaps its fixes closed in Godot-Director were reproduced there too
 - Brief: Scope › Planned framework changes
 
-### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · in-progress 2026-12-24 · S · agent · low
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
+### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · done 2026-12-25 · S · agent · low
+- PRs: App-Director #62 (merged), Godot-Director #59 (merged), SaaSAllTheThings #53 (merged)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
 - Brief: Scope › Planned framework changes
 
-### B94 · App-Director and Godot-Director in OpenClaw: a path that ends in `</arg_value>>` passes the file guards · in-progress 2026-12-24 · S · agent · high
-- PRs: App-Director #62 (merged), Godot-Director #59 (open)
+### B94 · App-Director and Godot-Director in OpenClaw: a path that ends in `</arg_value>>` passes the file guards · done 2026-12-25 · S · agent · high
+- PRs: App-Director #62 (merged), Godot-Director #59 (merged)
 - Touches: work/App-Director and work/Godot-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw, have a session write `tools/check.sh</arg_value>>` or read `.env</arg_value>>` → expected: refused, as without the ending / actual: OpenClaw strips the ending after the plugin has judged the path, so the write and the read go through (OpenClaw's code read, not yet run in these two)
 - Note: also show in an approval request that a long command was cut, as SaaSAllTheThings does since T375
 - Found in: T375, whose fix is the reference
 - Brief: Scope › Planned framework changes
 
-### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · in-progress 2026-12-24 · M · agent · med
-- PRs: App-Director #62 (merged), Godot-Director #59 (open)
+### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · done 2026-12-25 · M · agent · med
+- PRs: App-Director #62 (merged), Godot-Director #59 (merged)
 - Note: also fix `loadblobs` in records.sh, where awk on Git Bash drops the CR of a CRLF file and the gate then reads the next file as part of it (`BINMODE = 1`); the reference is SaaSAllTheThings ee2dbd4
 - Touches: work/App-Director and work/Godot-Director: framework/tools/records.sh, framework/.githooks/commit-msg, framework/.claude/hooks/guard-protected.sh, guard-commands.sh and guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) remove TASKS.md once its items are done or proposed, commit, and add it back with new `todo` items; (2) change a `proposed` item's text on a branch while main makes it `todo`, and merge without a conflict; (3) write `.app-director/state/records/S1.approval` in another worktree with the file tool; (4) `cd .app-director/state && cp x records/S1.approval`; (5) `if git fetch; then git cherry-pick abc123; fi`; (6) `bash <<'E'` with `bash tools/rec*.sh approve S1` as its body; (7) remove record-paths.sh and edit the decisions → expected: refused / actual: they pass, traced in the code and not yet run in these two
 - Found in: T372, whose fixes are the reference
 - Brief: Scope › Planned framework changes
 
-### B96 · All three frameworks: the command guard misses a wrapper inside a quoted heredoc · in-progress 2026-12-24 · S · agent · high
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
+### B96 · All three frameworks: the command guard misses a wrapper inside a quoted heredoc · done 2026-12-25 · S · agent · high
+- PRs: App-Director #62 (merged), Godot-Director #59 (merged), SaaSAllTheThings #53 (merged)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `bash <<'E'` with `bash -c 'git push --force'` as its body → expected: refused, as `git push --force` in the same body is / actual: it passes (run against App-Director and SaaSAllTheThings, not yet in Godot-Director)
 - Found in: B91
 - Brief: Scope › Planned framework changes
 
-### B100 · All three frameworks: a long script outlasts the command guard, and then runs unjudged in Claude Code · in-progress 2026-12-25 · M · agent · high
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
+### B100 · All three frameworks: a long script outlasts the command guard, and then runs unjudged in Claude Code · done 2026-12-25 · M · agent · high
+- PRs: App-Director #62 (merged), Godot-Director #59 (merged), SaaSAllTheThings #53 (merged)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard a 17 KB `bash <<'E'` body with many `$(...)` that ends in `git push --force` → expected: refused within the hook's 10 seconds, with the advice to split it or put it in a file when it can't be read in time / actual: no answer after 25 seconds (run in App-Director), and a hook that times out doesn't block
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
-### B99 · All three frameworks: a commit message that holds a heredoc's start hides the commands after it · in-progress 2026-12-25 · S · agent · high
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
+### B99 · All three frameworks: a commit message that holds a heredoc's start hides the commands after it · done 2026-12-25 · S · agent · high
+- PRs: App-Director #62 (merged), Godot-Director #59 (merged), SaaSAllTheThings #53 (merged)
 - Touches: as B100
 - Repro: give the guard `git commit -m 'see <<E'`, then the line `git push --force`, then the line `E` → expected: refused / actual: it passes (run in App-Director and Godot-Director)
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
-### B101 · All three frameworks: a command piped into a shell, and a cd in a function or a case, get past the command guard · in-progress 2026-12-25 · M · agent · med
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
+### B101 · All three frameworks: a command piped into a shell, and a cd in a function or a case, get past the command guard · done 2026-12-25 · M · agent · med
+- PRs: App-Director #62 (merged), Godot-Director #59 (merged), SaaSAllTheThings #53 (merged)
 - Touches: as B100
 - Repro: give the guard `echo 'git push --force' | bash`, `f() { cd director; rm notes.md; }; f`, `case x in x) cd director; rm notes.md;; esac`, `sudo -u x git rebase main`, or the PowerShell command `(cd director); Remove-Item notes.md` → expected: refused / actual: they pass (run by the builder in SaaSAllTheThings, which found the same in App-Director)
 - Found in: B96
@@ -361,15 +361,15 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B100
 - Brief: Scope › Planned framework changes
 
-### B103 · Godot-Director: a shell command can read a game's env files · in-progress 2026-12-25 · S · agent · med
-- PRs: Godot-Director #59 (open)
+### B103 · Godot-Director: a shell command can read a game's env files · done 2026-12-25 · S · agent · med
+- PRs: Godot-Director #59 (merged)
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard a shell command that prints `.env.local` → expected: refused, as App-Director and SaaSAllTheThings do / actual: it passes (run by the builder; the guard has no rule for these files, while the OpenClaw plugin's file tools refuse them)
 - Found in: B100
 - Brief: Scope › Planned framework changes
 
-### B104 · Godot-Director: key files can be read by a shell command and by Claude Code's Read tool · in-progress 2026-12-25 · XS · agent · med
-- PRs: Godot-Director #59 (open)
+### B104 · Godot-Director: key files can be read by a shell command and by Claude Code's Read tool · done 2026-12-25 · XS · agent · med
+- PRs: Godot-Director #59 (merged)
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, framework/.claude/settings.json, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: read a `.pem` or `.key` file in a game with a shell command or the Read tool → expected: refused, as App-Director and this framework's OpenClaw file tools do / actual: it passes (found by the builder in the code)
 - Found in: B103
@@ -421,8 +421,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B92
 - Brief: Scope › Planned framework changes
 
-### B98 · All three frameworks: the command guard keeps a cd made inside parentheses · in-progress 2026-12-24 · S · agent · med
-- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (merged)
+### B98 · All three frameworks: the command guard keeps a cd made inside parentheses · done 2026-12-25 · S · agent · med
+- PRs: App-Director #62 (merged), Godot-Director #59 (merged), SaaSAllTheThings #53 (merged)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `(cd src && ls); rm director/notes.md` → expected: refused / actual: it passes; and `(cd director && ls); rm src/a` → expected: passes / actual: refused
 - Note: in SaaSAllTheThings `rm build/*/*/*` is also refused, as if it named the approvals; Godot-Director d9e6aaf has the fix
@@ -478,8 +478,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T368
 - Brief: Scope › Framework features
 
-### T383 · Godot-Director: the assistant can't read the file with Godot's export passwords · in-progress 2026-12-24 · S · agent
-- PRs: Godot-Director #59 (open)
+### T383 · Godot-Director: the assistant can't read the file with Godot's export passwords · done 2026-12-25 · S · agent
+- PRs: Godot-Director #59 (merged)
 - Depends on: T371
 - Touches: work/Godot-Director: framework/.claude/settings.json, framework/.openclaw/plugin/core.js, selftest.sh, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Done when: reading `.godot/export_credentials.cfg` is refused in Claude Code and OpenClaw, and an export still works (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
