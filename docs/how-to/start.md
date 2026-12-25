@@ -4,7 +4,7 @@
 
 > Install App-Director in the app's folder and let onboarding interview you about the app. It ends with one commit for you to approve. Then restart Claude Code (with OpenClaw, [finish its setup](../openclaw.md#set-it-up)) and say "Do the next task".
 
-This page is for someone with a web, mobile or desktop app idea and no project yet. [App-Director](../frameworks/app-director.md) is the framework for small apps. For a game, see [Where do I start with a game?](start-game.md). For a multi-tenant B2B SaaS on Azure, see [Where do I start with a SaaS?](start-saas.md) If the app already exists, go to [I already have a project. Can I use this?](existing.md#an-existing-app-app-director)
+This page is for someone with a web, mobile or desktop app idea and no project yet. [App-Director](../frameworks/app-director.md) is the framework for apps of any size. For a game, see [Where do I start with a game?](start-game.md). For a multi-tenant B2B SaaS on Azure, see [Where do I start with a SaaS?](start-saas.md) If the app already exists, go to [I already have a project. Can I use this?](existing.md#an-existing-app-app-director)
 
 ## Short answer
 

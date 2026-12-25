@@ -4,7 +4,7 @@ Three frameworks put Director-Driven Development to work. The same loop runs all
 
 | | [App-Director](app-director.md) | [Godot-Director](godot-director.md) | [SaaSAllTheThings](saasallthethings.md) |
 |---|---|---|---|
-| For | Small web, mobile and desktop apps | Games in Godot 4 | Multi-tenant B2B SaaS on Azure |
+| For | Web, mobile and desktop apps | Games in Godot 4 | Multi-tenant B2B SaaS on Azure |
 | Stacks | TypeScript, Flutter, Python | GDScript | .NET by default; TypeScript and Python |
 | Built and tested on | Claude Code, and [OpenClaw](../openclaw.md) on Windows | Claude Code | Claude Code |
 | The director owns | Product vision and design | Design, balance, art direction | The product; the framework owns the architecture |

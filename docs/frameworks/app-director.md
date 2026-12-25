@@ -1,6 +1,6 @@
 # App-Director
 
-<div class="kicker">Small web, mobile and desktop apps</div>
+<div class="kicker">Web, mobile and desktop apps</div>
 
 Make the app you designed, with AI doing the building and you staying the director. App-Director works for new apps and apps already in development, on TypeScript, Flutter or Python. You decide what the app does, how it should feel and what gets built next; the AI builds, tests and keeps the records. It works in Claude Code and in OpenClaw ([what differs](#claude-code-and-openclaw)).
 

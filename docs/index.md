@@ -92,7 +92,7 @@ The same loop runs all three. Only the rules the check enforces change.
 <div class="ddd-cards" markdown>
 <div class="ddd-card" markdown>
 ### [App-Director](frameworks/app-director.md)
-Small web, mobile and desktop apps, on TypeScript, Flutter or Python.
+Web, mobile and desktop apps, on TypeScript, Flutter or Python.
 </div>
 <div class="ddd-card" markdown>
 ### [Godot-Director](frameworks/godot-director.md)

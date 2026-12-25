@@ -7,7 +7,7 @@ Site: https://freakling.github.io/Director-Driven-Development/
 The blog explains why: https://saemundsson.se/2026/10/07/director-driven-development/. The docs explain how. The three frameworks keep their own README and procedures as the source of truth, and the docs link to them:
 
 - [Godot-Director](https://github.com/Freakling/Godot-Director): games in Godot 4
-- [App-Director](https://github.com/Freakling/App-Director): small web, mobile and desktop apps
+- [App-Director](https://github.com/Freakling/App-Director): web, mobile and desktop apps
 - [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings): multi-tenant B2B SaaS on Azure
 
 ## Built with App-Director
