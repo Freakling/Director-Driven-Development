@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T393 · B115 · R11
+**Next IDs:** T397 · B115 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -274,6 +274,37 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: frameworks.lock, docs/openclaw/, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
 - Done when: `docs/openclaw.md` says in plain words where the app and the temporary files go, that memory is off and why, which programs the agents need, how onboarding finds them and what to do when one is missing, checked against the releases (check) · the pins and links are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Planned framework changes
+- Stories: -
+
+### T393 · Release App-Director 1.19.0 · in-progress 2026-12-25 · S · agent
+- PRs: App-Director #63 (open)
+- Depends on: -
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries T382 and the fixes built since 1.18.0, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T394 · Release Godot-Director 4.13.0 · in-progress 2026-12-25 · S · agent
+- PRs: Godot-Director #60 (open)
+- Depends on: -
+- Touches: work/Godot-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries T382 and the fixes built since 4.12.0, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T395 · Release SaaSAllTheThings 0.20.0 · in-progress 2026-12-25 · S · agent
+- PRs: SaaSAllTheThings #54 (open)
+- Depends on: -
+- Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries T382 and the fixes built since 0.19.0, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T396 · Docs follow App-Director 1.19.0, Godot-Director 4.13.0 and SaaSAllTheThings 0.20.0 · todo · S · agent
+- Depends on: T393, T394, T395
+- Touches: frameworks.lock, docs/**/*.md (the links to the three, what asks first, prototypes in OpenClaw)
+- Done when: `frameworks.lock` and every link to the three are at the new releases (check) · the pages say that merging a pull request asks first and how a prototype works in OpenClaw, checked against the releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Framework features
 - Stories: -
 
 ### T392 · SaaSAllTheThings: ask before the other deploys to Azure too · proposed · S · agent
