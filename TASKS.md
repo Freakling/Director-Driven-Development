@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T397 · B115 · R11
+**Next IDs:** T397 · B116 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -412,6 +412,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B115 · All three frameworks, OpenClaw: the doctor's model test crashes when Windows still holds its temporary folder · todo · S · agent · med
+- Note: seen with a 27B: the second session of "does the next task" had done its work at 21:47 and then hung to the 600 s limit; the clean-up in `trial()` then threw EPERM, so the test ended with a stack trace and no verdict. The hang itself is part of this
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/qualify.mjs, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
+- Repro: on Windows, run `node .openclaw/doctor.mjs --model <model>` and let one of its sessions reach the time limit while a program it started still runs in the test's folder → expected: the test goes on, and says so when it can't delete the folder / actual: `Error: EPERM, Permission denied` from `rmSync`, and the model has no result
+- Found in: T379
 - Brief: Scope › Planned framework changes
 
 ### B114 · All three frameworks, OpenClaw: onboarding tells the agent to run a setup command its own guard refuses · todo · XS · agent · low
