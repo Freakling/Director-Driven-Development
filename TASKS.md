@@ -217,7 +217,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 - Stories: -
 
-### T385 · App-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · todo · M · agent
+### T385 · App-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
 - Depends on: -
 - Touches: work/App-Director: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: setup fills each project agent's workspace with short files of ours, keeps a file that is already there, and turns off OpenClaw's instruction files and memory search for these agents only (test) · the agents are told that temporary files go in their workspace and everything of the app in the project (test) · setup finds the programs the workflow and the app's stack need, lists them with their folders, and saves the folders for these agents, keeping any already set (test) · the doctor names a program an agent can't run, a leftover first-run file and a setting that differs, each with its fix (test) · onboarding shows the user the programs and has them confirm (check) · in a real OpenClaw with default settings and only Windows' own PATH, an agent runs `bash tools/records.sh`, puts a temporary script in its workspace and leaves git status clean (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -238,7 +238,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T388 · The intro says what DDD is: agentic development on top of an agent harness, not vibe coding · todo · S · agent
+### T388 · The intro says what DDD is: agentic development on top of an agent harness, not vibe coding · done 2026-12-25 · S · agent
 - Depends on: -
 - Touches: docs/index.md, README.md
 - Done when: the home page opens with the text the director approved: "Director-Driven Development is a framework for agentic development: AI agents plan, build and test, and you direct. It isn't vibe coding, where you accept what the AI writes and hope it holds. Here you make the design decisions, and every task has to pass a check. It runs on top of an agent harness, such as Claude Code or OpenClaw." (check) · the README says the same in short, and agent harness is explained where it first appears (check) · `bash tools/check.sh` passes (check)
@@ -343,7 +343,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B100
 - Brief: Scope › Planned framework changes
 
-### B103 · Godot-Director: a shell command can read a game's env files · todo · S · agent · med
+### B103 · Godot-Director: a shell command can read a game's env files · in-progress 2026-12-25 · S · agent · med
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard a shell command that prints `.env.local` → expected: refused, as App-Director and SaaSAllTheThings do / actual: it passes (run by the builder; the guard has no rule for these files, while the OpenClaw plugin's file tools refuse them)
 - Found in: B100

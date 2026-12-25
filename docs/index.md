@@ -7,7 +7,9 @@ hide:
 
 # You direct. Agents build. A check proves every task.
 
-Director-Driven Development is a way of working with AI coding agents. The human is the director: design, priorities, acceptance and the final say. Agents build one small task at a time in a fresh context, and one automatic check decides when a task is done. Creativity, inside a frame.
+Director-Driven Development is a framework for agentic development: AI agents plan, build and test, and you direct. It isn't vibe coding, where you accept what the AI writes and hope it holds. Here you make the design decisions, and every task has to pass a check. It runs on top of an agent harness, such as Claude Code or OpenClaw.
+
+An agent harness is the program that runs the AI model and lets it read files, change them and run commands. Director-Driven Development (DDD) adds what the harness leaves open: who does what, which rules they follow, and what counts as done.
 
 ## Elevator pitch
 

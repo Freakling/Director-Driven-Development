@@ -1,6 +1,6 @@
 # Director-Driven Development
 
-Documentation for Director-Driven Development, a way of working with AI coding agents: you direct, agents build, an automatic check proves every task.
+Documentation for Director-Driven Development, a framework for agentic development: AI agents plan, build and test, you direct, and every task has to pass a check. It isn't vibe coding, and it runs on top of an agent harness: the program that runs the AI model and its tools, such as Claude Code or OpenClaw.
 
 Site: https://freakling.github.io/Director-Driven-Development/
 
