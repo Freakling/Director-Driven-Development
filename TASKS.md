@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T392 · B106 · R11
+**Next IDs:** T392 · B107 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -188,6 +188,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T377 · SaaSAllTheThings: one onboarding for both assistants, tried on a throwaway project · todo · M · agent
+- Note: waits for T387 too, which changes the onboarding it joins
 - Note: bring back that an app may deploy to dev without a prompt (ONBOARDING.md section 8, project/AGENTS.md): T375 moved those prompts into the guard, so it needs a setting there, read from the last commit and kept by the approval gate
 - Depends on: T376
 - Touches: work/SaaSAllTheThings: ONBOARDING.md, README.md, install.sh, selftest.sh, CHANGELOG.md, TASKS.md
@@ -218,20 +219,21 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T385 · App-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
+- PRs: App-Director #62 (open)
 - Depends on: -
 - Touches: work/App-Director: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: setup fills each project agent's workspace with short files of ours, keeps a file that is already there, and turns off OpenClaw's instruction files and memory search for these agents only (test) · the agents are told that temporary files go in their workspace and everything of the app in the project (test) · setup finds the programs the workflow and the app's stack need, lists them with their folders, and saves the folders for these agents, keeping any already set (test) · the doctor names a program an agent can't run, a leftover first-run file and a setting that differs, each with its fix (test) · onboarding shows the user the programs and has them confirm (check) · in a real OpenClaw with default settings and only Windows' own PATH, an agent runs `bash tools/records.sh`, puts a temporary script in its workspace and leaves git status clean (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T386 · Godot-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · todo · M · agent
+### T386 · Godot-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
 - Depends on: T385
 - Touches: work/Godot-Director: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: it does what T385 does, with Godot among the programs (test) · the same real run in OpenClaw passes in a throwaway game (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T387 · SaaSAllTheThings in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · todo · M · agent
+### T387 · SaaSAllTheThings in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
 - Depends on: T376, T385
 - Touches: work/SaaSAllTheThings: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: it does what T385 does, with the programs of the app's stack, such as .NET, Node and the Azure CLI (test) · the same real run in OpenClaw passes in a throwaway app (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -331,7 +333,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
-### B101 · All three frameworks: a command piped into a shell, and a cd in a function or a case, get past the command guard · todo · M · agent · med
+### B101 · All three frameworks: a command piped into a shell, and a cd in a function or a case, get past the command guard · in-progress 2026-12-25 · M · agent · med
 - Touches: as B100
 - Repro: give the guard `echo 'git push --force' | bash`, `f() { cd director; rm notes.md; }; f`, `case x in x) cd director; rm notes.md;; esac`, `sudo -u x git rebase main`, or the PowerShell command `(cd director); Remove-Item notes.md` → expected: refused / actual: they pass (run by the builder in SaaSAllTheThings, which found the same in App-Director)
 - Found in: B96
@@ -354,6 +356,12 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, framework/.claude/settings.json, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: read a `.pem` or `.key` file in a game with a shell command or the Read tool → expected: refused, as App-Director and this framework's OpenClaw file tools do / actual: it passes (found by the builder in the code)
 - Found in: B103
+- Brief: Scope › Planned framework changes
+
+### B106 · All three frameworks: the doctor's model test runs without the programs setup saved · todo · XS · agent · low
+- Touches: the framework/.openclaw/qualify.mjs of each clone under work/, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
+- Repro: in a terminal without Git's bash on its PATH, run `node .openclaw/doctor.mjs --models` → expected: the test agents find the programs setup saved for the project's agents / actual: they have only the terminal's PATH, so a model can fail for want of bash (read by the builder in the code)
+- Found in: T385
 - Brief: Scope › Planned framework changes
 
 ### B105 · All three frameworks: a commit message that puts a reader's name before a secret file's is refused · todo · S · agent · low
