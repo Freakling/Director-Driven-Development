@@ -219,8 +219,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 - Stories: -
 
-### T385 · App-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
-- PRs: App-Director #62 (open)
+### T385 · App-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · done 2026-12-25 · M · agent
+- PRs: App-Director #62 (merged)
 - Depends on: -
 - Touches: work/App-Director: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: setup fills each project agent's workspace with short files of ours, keeps a file that is already there, and turns off OpenClaw's instruction files and memory search for these agents only (test) · the agents are told that temporary files go in their workspace and everything of the app in the project (test) · setup finds the programs the workflow and the app's stack need, lists them with their folders, and saves the folders for these agents, keeping any already set (test) · the doctor names a program an agent can't run, a leftover first-run file and a setting that differs, each with its fix (test) · onboarding shows the user the programs and has them confirm (check) · in a real OpenClaw with default settings and only Windows' own PATH, an agent runs `bash tools/records.sh`, puts a temporary script in its workspace and leaves git status clean (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -250,8 +250,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Pitch
 - Stories: -
 
-### T389 · Release App-Director 1.18.0 · in-progress 2026-12-25 · S · agent
-- PRs: App-Director #62 (open)
+### T389 · Release App-Director 1.18.0 · done 2026-12-25 · S · agent
+- PRs: App-Director #62 (merged)
 - Depends on: T385
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T385 and the fixes built since 1.17.2, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -265,7 +265,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: -
 - Stories: -
 
-### T391 · Docs: workspaces, memory and programs in OpenClaw, at the new releases · todo · M · agent
+### T391 · Docs: workspaces, memory and programs in OpenClaw, at the new releases · in-progress 2026-12-25 · M · agent
+- Note: the App-Director part is done first, at 1.18.0; the Godot-Director and SaaSAllTheThings parts wait for their releases
 - Note: docs/openclaw.md is now the pages in docs/openclaw/; add to files.md a table of each OpenClaw setting we change for the four agents: what OpenClaw does by itself, what we set and why, with the exact setting name, and link why.md (the director asked 2026-12-25)
 - Depends on: T380, T389, T390
 - Touches: frameworks.lock, docs/openclaw/, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
@@ -302,14 +303,14 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B91 · App-Director: the guard of director/ and .git misses a shell's heredoc, and a cd before bash -c · in-progress 2026-12-24 · S · agent · low
-- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: work/App-Director: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md; work/Godot-Director: framework/.claude/hooks/guard-git.sh, where only the second one is known
 - Repro: give the guard `bash <<'EOF'` with `rm director/notes.md` as its body, or `cd director && bash -c 'rm notes.md'` → expected: refused / actual: it passes
 - Found in: B89 and T367
 - Brief: Scope › Planned framework changes
 
 ### B94 · App-Director and Godot-Director in OpenClaw: a path that ends in `</arg_value>>` passes the file guards · in-progress 2026-12-24 · S · agent · high
-- PRs: App-Director #62 (open), Godot-Director #59 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open)
 - Touches: work/App-Director and work/Godot-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw, have a session write `tools/check.sh</arg_value>>` or read `.env</arg_value>>` → expected: refused, as without the ending / actual: OpenClaw strips the ending after the plugin has judged the path, so the write and the read go through (OpenClaw's code read, not yet run in these two)
 - Note: also show in an approval request that a long command was cut, as SaaSAllTheThings does since T375
@@ -317,7 +318,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B92 · App-Director and Godot-Director: ways past the approval gate that the review of SaaSAllTheThings' copy found · in-progress 2026-12-24 · M · agent · med
-- PRs: App-Director #62 (open), Godot-Director #59 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open)
 - Note: also fix `loadblobs` in records.sh, where awk on Git Bash drops the CR of a CRLF file and the gate then reads the next file as part of it (`BINMODE = 1`); the reference is SaaSAllTheThings ee2dbd4
 - Touches: work/App-Director and work/Godot-Director: framework/tools/records.sh, framework/.githooks/commit-msg, framework/.claude/hooks/guard-protected.sh, guard-commands.sh and guard-git.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: (1) remove TASKS.md once its items are done or proposed, commit, and add it back with new `todo` items; (2) change a `proposed` item's text on a branch while main makes it `todo`, and merge without a conflict; (3) write `.app-director/state/records/S1.approval` in another worktree with the file tool; (4) `cd .app-director/state && cp x records/S1.approval`; (5) `if git fetch; then git cherry-pick abc123; fi`; (6) `bash <<'E'` with `bash tools/rec*.sh approve S1` as its body; (7) remove record-paths.sh and edit the decisions → expected: refused / actual: they pass, traced in the code and not yet run in these two
@@ -325,28 +326,28 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B96 · All three frameworks: the command guard misses a wrapper inside a quoted heredoc · in-progress 2026-12-24 · S · agent · high
-- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `bash <<'E'` with `bash -c 'git push --force'` as its body → expected: refused, as `git push --force` in the same body is / actual: it passes (run against App-Director and SaaSAllTheThings, not yet in Godot-Director)
 - Found in: B91
 - Brief: Scope › Planned framework changes
 
 ### B100 · All three frameworks: a long script outlasts the command guard, and then runs unjudged in Claude Code · in-progress 2026-12-25 · M · agent · high
-- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard a 17 KB `bash <<'E'` body with many `$(...)` that ends in `git push --force` → expected: refused within the hook's 10 seconds, with the advice to split it or put it in a file when it can't be read in time / actual: no answer after 25 seconds (run in App-Director), and a hook that times out doesn't block
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
 ### B99 · All three frameworks: a commit message that holds a heredoc's start hides the commands after it · in-progress 2026-12-25 · S · agent · high
-- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: as B100
 - Repro: give the guard `git commit -m 'see <<E'`, then the line `git push --force`, then the line `E` → expected: refused / actual: it passes (run in App-Director and Godot-Director)
 - Found in: B96
 - Brief: Scope › Planned framework changes
 
 ### B101 · All three frameworks: a command piped into a shell, and a cd in a function or a case, get past the command guard · in-progress 2026-12-25 · M · agent · med
-- PRs: App-Director #62 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: as B100
 - Repro: give the guard `echo 'git push --force' | bash`, `f() { cd director; rm notes.md; }; f`, `case x in x) cd director; rm notes.md;; esac`, `sudo -u x git rebase main`, or the PowerShell command `(cd director); Remove-Item notes.md` → expected: refused / actual: they pass (run by the builder in SaaSAllTheThings, which found the same in App-Director)
 - Found in: B96
@@ -411,7 +412,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B98 · All three frameworks: the command guard keeps a cd made inside parentheses · in-progress 2026-12-24 · S · agent · med
-- PRs: App-Director #62 (open), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
+- PRs: App-Director #62 (merged), Godot-Director #59 (open), SaaSAllTheThings #53 (open)
 - Touches: work/App-Director and work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh; work/Godot-Director: framework/.claude/hooks/guard-git.sh; selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard `(cd src && ls); rm director/notes.md` → expected: refused / actual: it passes; and `(cd director && ls); rm src/a` → expected: passes / actual: refused
 - Note: in SaaSAllTheThings `rm build/*/*/*` is also refused, as if it named the approvals; Godot-Director d9e6aaf has the fix
