@@ -227,6 +227,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T386 · Godot-Director in OpenClaw: a workspace for temporary files, no memory, and programs the agents can find · in-progress 2026-12-25 · M · agent
+- PRs: Godot-Director #59 (open)
 - Depends on: T385
 - Touches: work/Godot-Director: framework/.openclaw/setup.mjs, doctor.mjs and plugin/core.js, ONBOARDING.md, README.md, tests/openclaw-plugin.mjs, tests/openclaw-scripts.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: it does what T385 does, with Godot among the programs (test) · the same real run in OpenClaw passes in a throwaway game (check) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -353,7 +354,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B100
 - Brief: Scope › Planned framework changes
 
-### B104 · Godot-Director: key files can be read by a shell command and by Claude Code's Read tool · todo · XS · agent · med
+### B104 · Godot-Director: key files can be read by a shell command and by Claude Code's Read tool · in-progress 2026-12-25 · XS · agent · med
 - Touches: work/Godot-Director: framework/.claude/hooks/guard-git.sh, framework/.claude/settings.json, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: read a `.pem` or `.key` file in a game with a shell command or the Read tool → expected: refused, as App-Director and this framework's OpenClaw file tools do / actual: it passes (found by the builder in the code)
 - Found in: B103
