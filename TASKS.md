@@ -180,6 +180,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T376 · SaaSAllTheThings: the three agents, the doctor and the model test in OpenClaw · in-progress 2026-12-24 · M · agent
+- PRs: SaaSAllTheThings #53 (open)
 - Depends on: T375
 - Touches: work/SaaSAllTheThings: framework/.openclaw/setup.mjs, doctor.mjs, qualify.mjs and openclaw.mjs (new), framework/.satt/procedures/next-task.md and refresh-model-sizing.md, project/AGENTS.md, tests/openclaw-scripts.mjs (new), selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: setup makes the builder, the reviewer and the researcher as OpenClaw agents, and the last two can't write (test) · the doctor names each problem with its fix, and tests a model on this framework's own procedures; a model that fails can't change files unless the user overrides it (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
@@ -245,7 +246,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 
 ### B94 · App-Director and Godot-Director in OpenClaw: a path that ends in `</arg_value>>` passes the file guards · in-progress 2026-12-24 · S · agent · high
-- PRs: App-Director #62 (open)
+- PRs: App-Director #62 (open), Godot-Director #59 (open)
 - Touches: work/App-Director and work/Godot-Director: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw, have a session write `tools/check.sh</arg_value>>` or read `.env</arg_value>>` → expected: refused, as without the ending / actual: OpenClaw strips the ending after the plugin has judged the path, so the write and the read go through (OpenClaw's code read, not yet run in these two)
 - Note: also show in an approval request that a long command was cut, as SaaSAllTheThings does since T375
@@ -267,7 +268,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B91
 - Brief: Scope › Planned framework changes
 
-### B97 · SaaSAllTheThings: PowerShell can write an approval after a cd into the state folder · todo · XS · agent · high
+### B97 · SaaSAllTheThings: PowerShell can write an approval after a cd into the state folder · in-progress 2026-12-25 · XS · agent · high
 - Touches: work/SaaSAllTheThings: framework/.claude/hooks/guard-commands.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: give the guard the PowerShell command `cd .satt/state; Copy-Item x records\S1.approval` → expected: refused, as App-Director does / actual: it passes
 - Found in: B92
@@ -287,7 +288,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T364
 - Brief: Scope › Planned framework changes
 
-### B93 · SaaSAllTheThings: an accepted ADR that isn't committed excuses a violation in the commit's check · todo · S · agent · low
+### B93 · SaaSAllTheThings: an accepted ADR that isn't committed excuses a violation in the commit's check · in-progress 2026-12-25 · S · agent · low
 - Touches: work/SaaSAllTheThings: framework/tools/check.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: write an accepted ADR with an `Exception:` line, leave it unstaged, and commit the code that breaks the rule → expected: the commit is refused / actual: it passes, since the check reads `adr/` from the working tree
 - Found in: T372
@@ -330,6 +331,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Framework features
 
 ### T383 · Godot-Director: the assistant can't read the file with Godot's export passwords · in-progress 2026-12-24 · S · agent
+- PRs: Godot-Director #59 (open)
 - Depends on: T371
 - Touches: work/Godot-Director: framework/.claude/settings.json, framework/.openclaw/plugin/core.js, selftest.sh, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Done when: reading `.godot/export_credentials.cfg` is refused in Claude Code and OpenClaw, and an export still works (test) · the selftest passes, following AGENTS.md › Project rules for framework work (check)
