@@ -1,6 +1,9 @@
 # Where everything is in OpenClaw
 
-You rarely need to open any of these files. This page is for when something is wrong, or when you want to know what an agent is allowed to do.
+This page shows where the framework and OpenClaw keep their files, and what each agent is allowed to do.
+
+!!! warning
+    Don't change these files unless you're sure what you're doing. The agents and the safety checks depend on them, and a wrong change can make everything work worse.
 
 ## In your app's folder
 
