@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T401 · B122 · R11
+**Next IDs:** T401 · B123 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -443,6 +443,12 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B122 · All three frameworks, OpenClaw: the model test always fails when an OpenClaw agent starts it · todo · S · agent · high
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/qualify.mjs, framework/.openclaw/doctor.mjs, ONBOARDING.md, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
+- Repro: on Windows, let an OpenClaw agent run `node .openclaw/doctor.mjs --models`, as onboarding says → expected: each session that answered is judged, also when OpenClaw can't clean up after it, and when no session can be judged the doctor says to run the test in a terminal / actual: two runs of two ended with "the test couldn't run: Agent exec cleanup failed: Agent runtime cleanup did not settle", though the model had answered. A short `openclaw agent exec` fails the same way from the agent (EBUSY on its own database) and ends cleanly from a terminal
+- Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
 ### B121 · All three frameworks, OpenClaw: onboarding doesn't set git's name and email before the first commit · todo · XS · agent · low
