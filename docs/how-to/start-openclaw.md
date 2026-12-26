@@ -28,14 +28,24 @@ This is the smallest setup we recommend. A larger model, a larger context window
 
 ### Programs
 
-- **OpenClaw on Windows,** set up so that you can chat with an agent that uses your model.
-- **git and bash.** On Windows, both come with Git for Windows.
+- **OpenClaw,** set up so that you can chat with an agent that uses your model. We have tested this on Windows. It is made for Mac and Linux too, but we haven't tried it there yet.
+- **git and bash.** On Windows, both come with Git for Windows. Mac and Linux usually have bash already.
 - **Godot 4.5 or newer,** for a game. For [an app](start.md#what-to-have-installed) or [a SaaS](start-saas.md#what-to-have-installed) you need other tools.
 - **gitleaks,** which looks for passwords before each commit. It's optional for a game, but install it if you plan to share the code.
 
 ### Your idea, written down
 
-Describe what you want to make in your own words. It doesn't have to be complete. For a game there is a [template](https://github.com/Freakling/Godot-Director/blob/v4.13.1/project/design/director-gdd.md) with headings to fill in. The better it is, the fewer questions you get. You can also start without one, and the agent will interview you.
+Describe what you want to make in your own words. It doesn't have to be complete. Each framework has a template with headings to fill in:
+
+| You're making | Template to fill in | What the agent writes from it |
+|---|---|---|
+| A game | [Game design](https://github.com/Freakling/Godot-Director/blob/v4.13.1/project/design/director-gdd.md) | The [game design document](https://github.com/Freakling/Godot-Director/blob/v4.13.1/project/design/gdd.md) (GDD) |
+| An app | [Product brief](https://github.com/Freakling/App-Director/blob/v1.19.1/project/product/director-brief.md) | The [brief](https://github.com/Freakling/App-Director/blob/v1.19.1/project/product/brief.md) that the app is built from |
+| A SaaS | [Product brief](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.1/project/product/director-brief.md) | The [product requirements document](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.1/project/product/prd.md) (PRD) |
+
+The more you write, the fewer questions you get. You can also start without a template, and the agent will interview you.
+
+**Is it a SaaS that several people have a say in?** SaaSAllTheThings can help you work it out together in workshops, for example about the vision, the customers or the systems to connect. The agent prepares the agenda and takes notes, and you and your colleagues decide. There are [nine workshops to choose from](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.1/framework/.satt/workshops/README.md), and [you can use them before you install anything](../frameworks/saasallthethings.md#skills-you-can-use-without-installing).
 
 ## 1. Send the first message
 
