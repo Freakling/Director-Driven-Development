@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T397 · B117 · R11
+**Next IDs:** T401 · B117 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -276,6 +276,34 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
+### T397 · Release App-Director 1.19.1 · todo · S · agent
+- Depends on: -
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T398 · Release Godot-Director 4.13.1 · todo · S · agent
+- Depends on: -
+- Touches: work/Godot-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T399 · Release SaaSAllTheThings 0.20.1 · todo · S · agent
+- Depends on: -
+- Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T400 · Docs follow App-Director 1.19.1, Godot-Director 4.13.1 and SaaSAllTheThings 0.20.1 · todo · S · agent
+- Depends on: T397, T398, T399
+- Touches: frameworks.lock, docs/**/*.md (the links to the three)
+- Done when: `frameworks.lock` and every link to the three are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Framework features
+- Stories: -
+
 ### T393 · Release App-Director 1.19.0 · done 2026-12-25 · S · agent
 - PRs: App-Director #63 (merged)
 - Depends on: -
@@ -436,7 +464,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: B95
 - Brief: Scope › Planned framework changes
 
-### B113 · All three frameworks: a few rare commands still get past the command guard · todo · S · agent · low
+### B113 · All three frameworks: a few rare commands still get past the command guard · in-progress 2026-12-26 · S · agent · low
+- PRs: App-Director #64 (open), Godot-Director #61 (open), SaaSAllTheThings #55 (open)
 - Touches: as B100
 - Repro: give the guard `cd nowhere; rm -rf .` in the project's folder, `f() (rm notes.md); cd director; f`, or `echo '...' | xargs -0 bash -c`, `alias p='...'; p` and `coproc bash` with a force push as the text → expected: refused / actual: they pass; `gh api repos/a/b/merges` and the GraphQL `mergeBranch` → expected: asked / actual: they pass (run by the builder in Godot-Director)
 - Found in: B107, B110, T382
