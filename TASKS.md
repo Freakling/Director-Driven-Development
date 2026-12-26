@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T401 · B123 · R11
+**Next IDs:** T401 · B124 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -443,6 +443,12 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B123 · All three frameworks, OpenClaw: the skills aren't in the menu OpenClaw opens at `/` · todo · S · agent · med
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/setup.mjs, framework/.openclaw/doctor.mjs, ONBOARDING.md, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: after onboarding, open a chat with the orchestrator and type `/des` → expected: `/design` and the project's other skills are offered, as in Claude Code, for the project's agents only / actual: only OpenClaw's own are offered, because the menu lists the skills of the agent's workspace, which is outside the project, while `.agents/skills` is in the project. The agent itself knows them (the plugin names them), and the doctor counts the files and says "ok skills: 14"
+- Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
 ### B122 · All three frameworks, OpenClaw: the model test always fails when an OpenClaw agent starts it · todo · S · agent · high
