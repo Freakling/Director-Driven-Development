@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T401 · B124 · R11
+**Next IDs:** T405 · B124 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -274,6 +274,34 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: frameworks.lock, docs/openclaw/, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
 - Done when: `docs/openclaw.md` says in plain words where the app and the temporary files go, that memory is off and why, which programs the agents need, how onboarding finds them and what to do when one is missing, checked against the releases (check) · the pins and links are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Planned framework changes
+- Stories: -
+
+### T401 · Release App-Director 1.20.0 · todo · S · agent
+- Depends on: -
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B117 to B123, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T402 · Release Godot-Director 4.14.0 · todo · S · agent
+- Depends on: -
+- Touches: work/Godot-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B117 to B123, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T403 · Release SaaSAllTheThings 0.21.0 · todo · S · agent
+- Depends on: -
+- Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B117 to B123, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T404 · Docs follow App-Director 1.20.0, Godot-Director 4.14.0 and SaaSAllTheThings 0.21.0 · todo · S · agent
+- Depends on: T401, T402, T403
+- Touches: frameworks.lock, docs/how-to/start-openclaw.md, docs/openclaw/, docs/**/*.md (the links to the three)
+- Done when: `frameworks.lock` and every link to the three are at the new releases (check) · the OpenClaw guide and pages no longer describe steps the setup now does itself: naming the agents, choosing their model, and the missing `/` menu (demo) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Framework features
 - Stories: -
 
 ### T397 · Release App-Director 1.19.1 · done 2026-12-26 · S · agent
