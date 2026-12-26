@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T397 · B116 · R11
+**Next IDs:** T397 · B117 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -414,14 +414,23 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T377
 - Brief: Scope › Planned framework changes
 
-### B115 · All three frameworks, OpenClaw: the doctor's model test crashes when Windows still holds its temporary folder · todo · S · agent · med
+### B116 · All three frameworks: the command guard refuses a plain push in a repository with many branches · in-progress 2026-12-26 · S · agent · med
+- PRs: App-Director #64 (open), Godot-Director #61 (open), SaaSAllTheThings #55 (open)
+- Touches: as B100
+- Repro: in a repository with 2000 branches, give the guard `git push origin topic a b c d` → expected: it passes, in well under a second / actual: after 6 to 8 seconds it's refused as too long to read in time
+- Found in: B115
+- Brief: Scope › Planned framework changes
+
+### B115 · All three frameworks, OpenClaw: the doctor's model test crashes when Windows still holds its temporary folder · in-progress 2026-12-25 · S · agent · med
+- PRs: App-Director #64 (open), Godot-Director #61 (open), SaaSAllTheThings #55 (open)
 - Note: seen with a 27B: the second session of "does the next task" had done its work at 21:47 and then hung to the 600 s limit; the clean-up in `trial()` then threw EPERM, so the test ended with a stack trace and no verdict. The hang itself is part of this
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/qualify.mjs, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
 - Repro: on Windows, run `node .openclaw/doctor.mjs --model <model>` and let one of its sessions reach the time limit while a program it started still runs in the test's folder → expected: the test goes on, and says so when it can't delete the folder / actual: `Error: EPERM, Permission denied` from `rmSync`, and the model has no result
 - Found in: T379
 - Brief: Scope › Planned framework changes
 
-### B114 · All three frameworks, OpenClaw: onboarding tells the agent to run a setup command its own guard refuses · todo · XS · agent · low
+### B114 · All three frameworks, OpenClaw: onboarding tells the agent to run a setup command its own guard refuses · in-progress 2026-12-26 · XS · agent · low
+- PRs: App-Director #64 (open), Godot-Director #61 (open), SaaSAllTheThings #55 (open)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: ONBOARDING.md, CHANGELOG.md, TASKS.md
 - Repro: in an app whose OpenClaw plugin is installed, upgrade from an OpenClaw agent and follow ONBOARDING.md section 11 → expected: the agent asks the human to run `node .openclaw/setup.mjs --apply` / actual: the step says that the agent runs it, and the plugin refuses it (read by the builder in SaaSAllTheThings)
 - Found in: B95
