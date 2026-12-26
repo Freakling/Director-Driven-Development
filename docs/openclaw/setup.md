@@ -2,12 +2,14 @@
 
 An agent does most of the setup, and you answer its questions. You do it once for each app, and again if you move to another computer. The steps are the same for App-Director, Godot-Director and SaaSAllTheThings.
 
+To see it done for a real game, with pictures, read [I'm using OpenClaw. Where do I start?](../how-to/start-openclaw.md)
+
 ## What you need before you start
 
 The frameworks are tested with OpenClaw on Windows. They haven't been tested with it on Mac or Linux.
 
 - **OpenClaw,** installed and working, so that you can chat with an agent in it.
-- **An AI model with a context window of at least 64K tokens.** With less, it runs out of room in the middle of a task ([why](why.md#a-model-needs-a-context-window-of-64k)). If the model runs on your own computer, set the size both in the program that runs it and as `contextWindow` in OpenClaw. If the model also has a `contextTokens` setting there, give it the same number: OpenClaw stops at that one, even when the model has more room.
+- **An AI model with a context window of at least 64K tokens.** With less, it runs out of room in the middle of a task ([why](why.md#a-model-needs-a-context-window-of-64k)). A model that runs on your own graphics card should be 27B or larger, which takes a card with [at least 16 GB](../how-to/start-openclaw.md#an-ai-model-that-is-large-enough). If the model runs on your own computer, set the size both in the program that runs it and as `contextWindow` in OpenClaw. If the model also has a `contextTokens` setting there, give it the same number: OpenClaw stops at that one, even when the model has more room.
 - **Git, bash** and the tools for what you're building. It's the same list as for Claude Code: [for an app](../how-to/start.md#what-to-have-installed), [for a game](../how-to/start-game.md#what-to-have-installed) or [for a SaaS](../how-to/start-saas.md#what-to-have-installed).
 - **A folder for your app,** new or existing.
 

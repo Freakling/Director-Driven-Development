@@ -71,6 +71,7 @@ These are the same [roles](../concept/roles.md) as in Claude Code. There, the or
 
 ## Where to go next
 
+- **[I'm using OpenClaw. Where do I start?](../how-to/start-openclaw.md):** a real setup, step by step with pictures.
 - **[Set it up](setup.md):** what you need first, and who does what, step by step.
 - **[Day to day](day-to-day.md):** how you approve things, and what is different from Claude Code.
 - **[Where everything is](files.md):** the files, what each agent may do, and the settings we change in OpenClaw.

@@ -88,6 +88,7 @@ nav:
           - "Where do I start with an app?": how-to/start.md
           - "Where do I start with a game?": how-to/start-game.md
           - "Where do I start with a SaaS?": how-to/start-saas.md
+          - "I'm using OpenClaw. Where do I start?": how-to/start-openclaw.md
           - "I already have a project. Can I use this?": how-to/existing.md
       - Day to day:
           - "How do I get things built?": how-to/build.md

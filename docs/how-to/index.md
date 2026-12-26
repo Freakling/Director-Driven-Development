@@ -13,6 +13,7 @@ Start by writing down what you want, in your own words, in the framework's templ
 - [Where do I start with an app?](start.md)
 - [Where do I start with a game?](start-game.md)
 - [Where do I start with a SaaS?](start-saas.md)
+- [I'm using OpenClaw. Where do I start?](start-openclaw.md)
 - [I already have a project. Can I use this?](existing.md)
 
 ## Day to day

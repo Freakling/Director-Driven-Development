@@ -176,3 +176,6 @@ code, kbd, pre { font-family: "IBM Plex Mono", ui-monospace, monospace; }
 .ddd-flow__row strong { color: var(--text); font-size: 0.8rem; }
 .ddd-flow__arrow { text-align: center; color: var(--text-muted); font-size: 0.72rem; padding: 0.35rem 0; }
 .ddd-flow__arrow::after { content: "\2193"; display: block; color: var(--accent); font-size: 1.1rem; line-height: 1; }
+
+/* A message to send in a chat: it wraps, so the whole text can be read */
+.md-typeset .message pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
