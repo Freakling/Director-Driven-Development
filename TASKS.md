@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T401 · B117 · R11
+**Next IDs:** T401 · B122 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -443,6 +443,36 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B121 · All three frameworks, OpenClaw: onboarding doesn't set git's name and email before the first commit · todo · XS · agent · low
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: ONBOARDING.md, CHANGELOG.md, TASKS.md
+- Repro: run onboarding from an OpenClaw agent whose Windows account has no git name and email → expected: onboarding checks for them before it proposes the install commit, and asks the human if they are missing / actual: the approved commit fails with "Author identity unknown", and the human is asked after they said yes
+- Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
+- Brief: Scope › Planned framework changes
+
+### B120 · All three frameworks, OpenClaw: the setup doesn't give the four agents the model the human chose · todo · S · agent · med
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/setup.mjs, ONBOARDING.md, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: follow onboarding's OpenClaw section and choose a model that isn't OpenClaw's default → expected: the setup sets it on the four agents, or onboarding names the command / actual: only the Model sizing block in AGENTS.md is written, the orchestrator keeps OpenClaw's default model, and the agent has to look for the setting (`agents.entries.<id>.model`), which took about four minutes
+- Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
+- Brief: Scope › Planned framework changes
+
+### B119 · All three frameworks, OpenClaw: onboarding turns the human's general agent into the project's agent · todo · XS · agent · med
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: ONBOARDING.md, framework/.openclaw/setup.mjs, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: run onboarding from OpenClaw's `main` agent, which the human also uses for other things → expected: it proposes a new id, such as the project's name, and no other agent of the human changes / actual: "An agent that already works in this project keeps its id" makes it propose `main`, and the setup would tie that agent to the project's folder and turn off its memory search
+- Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
+- Brief: Scope › Planned framework changes
+
+### B118 · All three frameworks, OpenClaw: the four agents have no display name, so OpenClaw shows them all as "Assistant" · todo · S · agent · med
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/setup.mjs, framework/.openclaw/doctor.mjs, ONBOARDING.md, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: run `node .openclaw/setup.mjs --agent pksei --apply` and open OpenClaw's agent menu → expected: the orchestrator has the project's name and the other three also their role, such as "PKSEI Builder", a name the human already gave an agent stays, and an upgrade names agents that have none / actual: four agents called "Assistant", because the setup sets no `identity.name`
+- Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
+- Brief: Scope › Planned framework changes
+
+### B117 · All three frameworks, OpenClaw: the doctor doesn't see a `contextTokens` limit below the model's context window · todo · S · agent · med
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/doctor.mjs, ONBOARDING.md, selftest.sh, CHANGELOG.md, TASKS.md
+- Repro: in OpenClaw, give a model `contextWindow` 102400 and `contextTokens` 49152, and run the doctor → expected: it says that OpenClaw stops at the lower number / actual: it compares only `contextWindow`, onboarding names only that one, and the chat was compacted at about 37,000 tokens
+- Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
 ### B116 · All three frameworks: the command guard refuses a plain push in a repository with many branches · done 2026-12-26 · S · agent · med
