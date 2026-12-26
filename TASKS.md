@@ -276,21 +276,24 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T397 · Release App-Director 1.19.1 · todo · S · agent
+### T397 · Release App-Director 1.19.1 · in-progress 2026-12-26 · S · agent
+- PRs: App-Director #64 (open)
 - Depends on: -
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T398 · Release Godot-Director 4.13.1 · todo · S · agent
+### T398 · Release Godot-Director 4.13.1 · in-progress 2026-12-26 · S · agent
+- PRs: Godot-Director #61 (open)
 - Depends on: -
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T399 · Release SaaSAllTheThings 0.20.1 · todo · S · agent
+### T399 · Release SaaSAllTheThings 0.20.1 · in-progress 2026-12-26 · S · agent
+- PRs: SaaSAllTheThings #55 (open)
 - Depends on: -
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
