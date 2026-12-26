@@ -276,31 +276,31 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T397 · Release App-Director 1.19.1 · in-progress 2026-12-26 · S · agent
-- PRs: App-Director #64 (open)
+### T397 · Release App-Director 1.19.1 · done 2026-12-26 · S · agent
+- PRs: App-Director #64 (merged)
 - Depends on: -
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T398 · Release Godot-Director 4.13.1 · in-progress 2026-12-26 · S · agent
-- PRs: Godot-Director #61 (open)
+### T398 · Release Godot-Director 4.13.1 · done 2026-12-26 · S · agent
+- PRs: Godot-Director #61 (merged)
 - Depends on: -
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T399 · Release SaaSAllTheThings 0.20.1 · in-progress 2026-12-26 · S · agent
-- PRs: SaaSAllTheThings #55 (open)
+### T399 · Release SaaSAllTheThings 0.20.1 · done 2026-12-26 · S · agent
+- PRs: SaaSAllTheThings #55 (merged)
 - Depends on: -
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B113, B114, B115 and B116, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T400 · Docs follow App-Director 1.19.1, Godot-Director 4.13.1 and SaaSAllTheThings 0.20.1 · todo · S · agent
+### T400 · Docs follow App-Director 1.19.1, Godot-Director 4.13.1 and SaaSAllTheThings 0.20.1 · done 2026-12-26 · S · agent
 - Depends on: T397, T398, T399
 - Touches: frameworks.lock, docs/**/*.md (the links to the three)
 - Done when: `frameworks.lock` and every link to the three are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
@@ -445,30 +445,30 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T377
 - Brief: Scope › Planned framework changes
 
-### B116 · All three frameworks: the command guard refuses a plain push in a repository with many branches · in-progress 2026-12-26 · S · agent · med
-- PRs: App-Director #64 (open), Godot-Director #61 (open), SaaSAllTheThings #55 (open)
+### B116 · All three frameworks: the command guard refuses a plain push in a repository with many branches · done 2026-12-26 · S · agent · med
+- PRs: App-Director #64 (merged), Godot-Director #61 (merged), SaaSAllTheThings #55 (merged)
 - Touches: as B100
 - Repro: in a repository with 2000 branches, give the guard `git push origin topic a b c d` → expected: it passes, in well under a second / actual: after 6 to 8 seconds it's refused as too long to read in time
 - Found in: B115
 - Brief: Scope › Planned framework changes
 
-### B115 · All three frameworks, OpenClaw: the doctor's model test crashes when Windows still holds its temporary folder · in-progress 2026-12-25 · S · agent · med
-- PRs: App-Director #64 (open), Godot-Director #61 (open), SaaSAllTheThings #55 (open)
+### B115 · All three frameworks, OpenClaw: the doctor's model test crashes when Windows still holds its temporary folder · done 2026-12-26 · S · agent · med
+- PRs: App-Director #64 (merged), Godot-Director #61 (merged), SaaSAllTheThings #55 (merged)
 - Note: seen with a 27B: the second session of "does the next task" had done its work at 21:47 and then hung to the 600 s limit; the clean-up in `trial()` then threw EPERM, so the test ended with a stack trace and no verdict. The hang itself is part of this
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/qualify.mjs, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
 - Repro: on Windows, run `node .openclaw/doctor.mjs --model <model>` and let one of its sessions reach the time limit while a program it started still runs in the test's folder → expected: the test goes on, and says so when it can't delete the folder / actual: `Error: EPERM, Permission denied` from `rmSync`, and the model has no result
 - Found in: T379
 - Brief: Scope › Planned framework changes
 
-### B114 · All three frameworks, OpenClaw: onboarding tells the agent to run a setup command its own guard refuses · in-progress 2026-12-26 · XS · agent · low
-- PRs: App-Director #64 (open), Godot-Director #61 (open), SaaSAllTheThings #55 (open)
+### B114 · All three frameworks, OpenClaw: onboarding tells the agent to run a setup command its own guard refuses · done 2026-12-26 · XS · agent · low
+- PRs: App-Director #64 (merged), Godot-Director #61 (merged), SaaSAllTheThings #55 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: ONBOARDING.md, CHANGELOG.md, TASKS.md
 - Repro: in an app whose OpenClaw plugin is installed, upgrade from an OpenClaw agent and follow ONBOARDING.md section 11 → expected: the agent asks the human to run `node .openclaw/setup.mjs --apply` / actual: the step says that the agent runs it, and the plugin refuses it (read by the builder in SaaSAllTheThings)
 - Found in: B95
 - Brief: Scope › Planned framework changes
 
-### B113 · All three frameworks: a few rare commands still get past the command guard · in-progress 2026-12-26 · S · agent · low
-- PRs: App-Director #64 (open), Godot-Director #61 (open), SaaSAllTheThings #55 (open)
+### B113 · All three frameworks: a few rare commands still get past the command guard · done 2026-12-26 · S · agent · low
+- PRs: App-Director #64 (merged), Godot-Director #61 (merged), SaaSAllTheThings #55 (merged)
 - Touches: as B100
 - Repro: give the guard `cd nowhere; rm -rf .` in the project's folder, `f() (rm notes.md); cd director; f`, or `echo '...' | xargs -0 bash -c`, `alias p='...'; p` and `coproc bash` with a force push as the text → expected: refused / actual: they pass; `gh api repos/a/b/merges` and the GraphQL `mergeBranch` → expected: asked / actual: they pass (run by the builder in Godot-Director)
 - Found in: B107, B110, T382

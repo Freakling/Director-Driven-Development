@@ -21,7 +21,7 @@ Start with an agent you already have, either Claude Code or one in OpenClaw. The
 | 2. Commit | Say yes, or say what to change | Commits the files |
 | 3. Name | Choose a name for the orchestrator. The app's name works well | Suggests one |
 | 4. Preview | Read what will change in OpenClaw, and look through the list of programs it found | Runs `node .openclaw/setup.mjs --agent <name>`, which only shows the changes |
-| 5. Connect | Say that it can go ahead, or run the commands yourself | Runs the same line with `--apply`, which creates the four agents and installs the plugin |
+| 5. Connect | Say that it can go ahead, or run the commands yourself | Runs the same line with `--apply`, which creates the four agents and installs the plugin. If the plugin already guards the installing agent, it isn't allowed to do this, so it gives you the command to run |
 | 6. Restart | Run `openclaw gateway restart`. It interrupts what your other agents are doing, so pick a good moment | Leaves this to you |
 | 7. Models | Choose which models should do small, medium and large tasks, and approve the commit | Saves your choice in `AGENTS.md` |
 | 8. Model test | Choose another model if one fails | Runs `node .openclaw/doctor.mjs --models`. This can take a while on your own computer, and costs tokens with a paid model |
