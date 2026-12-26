@@ -14,6 +14,7 @@ If that doesn't help, look for what you see here:
 |---|---|
 | The agent reads and answers, but changes nothing | Its model hasn't passed the test. Run `node .openclaw/doctor.mjs --models` |
 | A build fills the context and never finishes | Give the model a context window of 64K tokens or more, both in the program that runs it and as `contextWindow` in OpenClaw |
+| The chat says "Compacting" long before the model's context is full | Look for `contextTokens` in the model's settings in OpenClaw. It's a limit of its own, so give it the same number as `contextWindow` |
 | The agent doesn't follow your app's rules, or never asks before a push | OpenClaw may not be using your app's folder or the plugin. `node .openclaw/doctor.mjs` checks both |
 | The agent can't find bash, grep or another program | Run `node .openclaw/doctor.mjs`, which names the missing ones. Install what's missing, run `node .openclaw/setup.mjs --apply` and restart OpenClaw |
 | The agent wants to introduce itself or asks who you are | OpenClaw's own first-run file, `BOOTSTRAP.md`, is left in the agent's workspace. The command above says where it is. Delete it |
