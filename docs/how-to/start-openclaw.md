@@ -45,6 +45,10 @@ Describe what you want to make in your own words. It doesn't have to be complete
 
 The more you write, the fewer questions you get. You can also start without a template, and the agent will interview you.
 
+When you start, your document is all there needs to be in the folder:
+
+![A folder with one file in it, my-design.md](../assets/images/follow-along/folder-before.png){ loading=lazy }
+
 **Is it a SaaS that several people have a say in?** SaaSAllTheThings can help you work it out together in workshops, for example about the vision, the customers or the systems to connect. The agent prepares the agenda and takes notes, and you and your colleagues decide. There are [nine workshops to choose from](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.1/framework/.satt/workshops/README.md), and [you can use them before you install anything](../frameworks/saasallthethings.md#skills-you-can-use-without-installing).
 
 ## 1. Send the first message
@@ -231,6 +235,22 @@ The new agent has had its first chat. Run the doctor again and show me the resul
 When it ends with "All good", the onboarding is done. It can still list things to know about, such as a model that builds without having passed the test. If there is something to fix, the doctor says how.
 
 Now you can let the agent delete the temporary folder with the framework.
+
+## What you have now
+
+This is the game's folder after the onboarding:
+
+![The game's folder: the folders design, director, playtesting and tools, the files AGENTS.md, README.md, TASKS.md and project.godot, and a number of names that begin with a dot](../assets/images/follow-along/folder-after.png){ loading=lazy }
+
+- **`design`** holds your own document and the game design document that the agent wrote from it. It also has the list of decisions you made.
+- **`TASKS.md`** lists what will be built, in order.
+- **`AGENTS.md`** is what the agent reads first: facts about your project and how you want to work.
+- **`director`** is yours. The agent can read what you put there, but never changes it.
+- **`playtesting`** has the form for your notes when you try the game.
+- **`tools`** has the check that every change must pass.
+- **`project.godot`** is the game itself, which you open in Godot.
+
+The names that begin with a dot belong to git, Godot and the framework. You can leave them alone.
 
 ## Where to go next
 
