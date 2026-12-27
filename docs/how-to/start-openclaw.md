@@ -39,9 +39,9 @@ Describe what you want to make in your own words. It doesn't have to be complete
 
 | You're making | Template to fill in | What the agent writes from it |
 |---|---|---|
-| A game | [Game design](https://github.com/Freakling/Godot-Director/blob/v4.13.1/project/design/director-gdd.md) | The [game design document](https://github.com/Freakling/Godot-Director/blob/v4.13.1/project/design/gdd.md) (GDD) |
-| An app | [Product brief](https://github.com/Freakling/App-Director/blob/v1.19.1/project/product/director-brief.md) | The [brief](https://github.com/Freakling/App-Director/blob/v1.19.1/project/product/brief.md) that the app is built from |
-| A SaaS | [Product brief](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.1/project/product/director-brief.md) | The [product requirements document](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.1/project/product/prd.md) (PRD) |
+| A game | [Game design](https://github.com/Freakling/Godot-Director/blob/v4.14.0/project/design/director-gdd.md) | The [game design document](https://github.com/Freakling/Godot-Director/blob/v4.14.0/project/design/gdd.md) (GDD) |
+| An app | [Product brief](https://github.com/Freakling/App-Director/blob/v1.20.0/project/product/director-brief.md) | The [brief](https://github.com/Freakling/App-Director/blob/v1.20.0/project/product/brief.md) that the app is built from |
+| A SaaS | [Product brief](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.0/project/product/director-brief.md) | The [product requirements document](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.0/project/product/prd.md) (PRD) |
 
 The more you write, the fewer questions you get. You can also start without a template, and the agent will interview you.
 
@@ -49,7 +49,7 @@ When you start, your document is all there needs to be in the folder:
 
 ![A folder with one file in it, my-design.md](../assets/images/follow-along/folder-before.png){ loading=lazy }
 
-**Is it a SaaS that several people have a say in?** SaaSAllTheThings can help you work it out together in workshops, for example about the vision, the customers or the systems to connect. The agent prepares the agenda and takes notes, and you and your colleagues decide. There are [nine workshops to choose from](https://github.com/Freakling/SaaSAllTheThings/blob/v0.20.1/framework/.satt/workshops/README.md), and [you can use them before you install anything](../frameworks/saasallthethings.md#skills-you-can-use-without-installing).
+**Is it a SaaS that several people have a say in?** SaaSAllTheThings can help you work it out together in workshops, for example about the vision, the customers or the systems to connect. The agent prepares the agenda and takes notes, and you and your colleagues decide. There are [nine workshops to choose from](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.0/framework/.satt/workshops/README.md), and [you can use them before you install anything](../frameworks/saasallthethings.md#skills-you-can-use-without-installing).
 
 ## 1. Send the first message
 
@@ -137,14 +137,12 @@ Name <your name>, email <your email>. Set it for this project only, then commit.
 
 ## 6. Give your project its own agent
 
-Your project's files are ready. Next, OpenClaw gets four agents for it: the orchestrator, which you talk to, and the builder, reviewer and researcher, which it starts itself. The agent asks what the orchestrator should be called.
+Your project's files are ready. Next, OpenClaw gets four agents for it: the orchestrator, which you talk to, and the builder, reviewer and researcher, which it starts itself. The agent asks what the orchestrator should be called and which model the four should use.
 
-![The agent proposes to use main as the name of the project's agent](../assets/images/follow-along/follow-06-name.png){ loading=lazy }
-
-**Choose a new name, such as your project's.** The agent may suggest itself, as in the picture. Say no if you also use it for other things, because the setup ties the agent to your project's folder and turns off its memory search.
+Choose a new name, such as your project's. Don't use an agent you already have for other things, because the setup ties the agent to your project's folder and turns off its memory search. Write the model as OpenClaw shows it:
 
 ``` { .text .message }
-Use a new agent id: pksei. Don't use main, that's my general assistant. Keep the temporary folder until the OpenClaw setup is finished, since you still need its instructions. Yes to the README. Then run step 2 and show me the output.
+Use a new agent id: pksei. The model is <provider>/<model>. Keep the temporary folder until the OpenClaw setup is finished, since you still need its instructions. Then show me what will change.
 ```
 
 ## 7. Look through the changes and apply them
@@ -171,36 +169,31 @@ openclaw gateway restart
 
 The conversation is still there afterwards, so continue in the same chat.
 
-## 9. Choose the model for the new agents
+## 9. Choose the model for each size of task
 
-They start with OpenClaw's standard model. If you want them to use another one, say so, with the name as OpenClaw shows it:
+Your project's tasks come in five sizes, and each size can have its own model. With one model, use it for all of them:
 
 ``` { .text .message }
-The gateway is restarted. Run the doctor and show me the result. Use <provider>/<model> for all task sizes, and make it the model of the four pksei agents too.
+The gateway is restarted. Run the doctor and show me the result. Use <provider>/<model> for all task sizes.
 ```
 
 The doctor is a script that goes through the setup and says what is missing. At this point it should only complain that the model hasn't been tested and that the new agent hasn't had its first chat.
 
-All four agents may be called "Assistant" in OpenClaw's agent menu. Give them names in a terminal:
-
-```
-openclaw agents set-identity --agent pksei --name "PKSEI"
-openclaw agents set-identity --agent pksei-builder --name "PKSEI Builder"
-openclaw agents set-identity --agent pksei-reviewer --name "PKSEI Reviewer"
-openclaw agents set-identity --agent pksei-researcher --name "PKSEI Researcher"
-```
+In OpenClaw's agent menu, the orchestrator now has your project's name. The other three have their role after it, such as "PKSEI Builder".
 
 ## 10. Test the model
 
 The test shows whether the model can follow the rules. Until it has passed, the agents can read and answer, but not build. It takes a while with a local model.
 
-Run it yourself in a terminal, in your project's folder. If OpenClaw has its own Windows account, use that account:
+``` { .text .message }
+Test the model.
+```
+
+If the agent says that the test couldn't run, run it yourself in a terminal, in your project's folder. If OpenClaw has its own Windows account, use that account:
 
 ```
 node .openclaw/doctor.mjs --models
 ```
-
-If the agent runs it for you, it can stop with "Agent exec cleanup failed". That says nothing about the model: OpenClaw couldn't delete its own temporary files.
 
 You can also let a model build without the test, with the command below and a restart of OpenClaw. We did that for this guide, because the model had already solved the four tasks. The doctor then keeps a warning about it.
 
@@ -220,7 +213,7 @@ What's next?
 
 It should name the first tasks and wait for you. This is the agent you'll talk to from now on.
 
-Skills such as `/design` may be missing from the menu that opens when you type `/`. The agent knows them anyway, so ask in plain words: "Do the next task", or "I want to change how the paddling works".
+Type `/` to see the skills it has, such as `/next-task` and `/design`. Plain words work too: "Do the next task", or "I want to change how the paddling works".
 
 ## 12. Run the last check
 

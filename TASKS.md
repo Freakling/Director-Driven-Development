@@ -276,31 +276,31 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T401 · Release App-Director 1.20.0 · in-progress 2026-12-27 · S · agent
-- PRs: App-Director #65 (open)
+### T401 · Release App-Director 1.20.0 · done 2026-12-27 · S · agent
+- PRs: App-Director #65 (merged)
 - Depends on: -
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B117 to B123, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T402 · Release Godot-Director 4.14.0 · in-progress 2026-12-27 · S · agent
-- PRs: Godot-Director #62 (open)
+### T402 · Release Godot-Director 4.14.0 · done 2026-12-27 · S · agent
+- PRs: Godot-Director #62 (merged)
 - Depends on: -
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B117 to B123, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T403 · Release SaaSAllTheThings 0.21.0 · in-progress 2026-12-27 · S · agent
-- PRs: SaaSAllTheThings #56 (open)
+### T403 · Release SaaSAllTheThings 0.21.0 · done 2026-12-27 · S · agent
+- PRs: SaaSAllTheThings #56 (merged)
 - Depends on: -
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B117 to B123, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T404 · Docs follow App-Director 1.20.0, Godot-Director 4.14.0 and SaaSAllTheThings 0.21.0 · todo · S · agent
+### T404 · Docs follow App-Director 1.20.0, Godot-Director 4.14.0 and SaaSAllTheThings 0.21.0 · done 2026-12-27 · S · agent
 - Depends on: T401, T402, T403
 - Touches: frameworks.lock, docs/how-to/start-openclaw.md, docs/openclaw/, docs/**/*.md (the links to the three)
 - Done when: `frameworks.lock` and every link to the three are at the new releases (check) · the OpenClaw guide and pages no longer describe steps the setup now does itself: naming the agents, choosing their model, and the missing `/` menu (demo) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
@@ -476,50 +476,50 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T377
 - Brief: Scope › Planned framework changes
 
-### B123 · All three frameworks, OpenClaw: the skills aren't in the menu OpenClaw opens at `/` · in-progress 2026-12-27 · S · agent · med
-- PRs: App-Director #65 (open), Godot-Director #62 (open), SaaSAllTheThings #56 (open)
+### B123 · All three frameworks, OpenClaw: the skills aren't in the menu OpenClaw opens at `/` · done 2026-12-27 · S · agent · med
+- PRs: App-Director #65 (merged), Godot-Director #62 (merged), SaaSAllTheThings #56 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/setup.mjs, framework/.openclaw/doctor.mjs, ONBOARDING.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: after onboarding, open a chat with the orchestrator and type `/des` → expected: `/design` and the project's other skills are offered, as in Claude Code, for the project's agents only / actual: only OpenClaw's own are offered, because the menu lists the skills of the agent's workspace, which is outside the project, while `.agents/skills` is in the project. The agent itself knows them (the plugin names them), and the doctor counts the files and says "ok skills: 14"
 - Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
-### B122 · All three frameworks, OpenClaw: the model test always fails when an OpenClaw agent starts it · in-progress 2026-12-27 · S · agent · high
-- PRs: App-Director #65 (open), Godot-Director #62 (open), SaaSAllTheThings #56 (open)
+### B122 · All three frameworks, OpenClaw: the model test always fails when an OpenClaw agent starts it · done 2026-12-27 · S · agent · high
+- PRs: App-Director #65 (merged), Godot-Director #62 (merged), SaaSAllTheThings #56 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/qualify.mjs, framework/.openclaw/doctor.mjs, ONBOARDING.md, tests/openclaw-scripts.mjs, CHANGELOG.md, TASKS.md
 - Repro: on Windows, let an OpenClaw agent run `node .openclaw/doctor.mjs --models`, as onboarding says → expected: each session that answered is judged, also when OpenClaw can't clean up after it, and when no session can be judged the doctor says to run the test in a terminal / actual: two runs of two ended with "the test couldn't run: Agent exec cleanup failed: Agent runtime cleanup did not settle", though the model had answered. A short `openclaw agent exec` fails the same way from the agent (EBUSY on its own database) and ends cleanly from a terminal
 - Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
-### B121 · All three frameworks, OpenClaw: onboarding doesn't set git's name and email before the first commit · in-progress 2026-12-27 · XS · agent · low
-- PRs: App-Director #65 (open), Godot-Director #62 (open), SaaSAllTheThings #56 (open)
+### B121 · All three frameworks, OpenClaw: onboarding doesn't set git's name and email before the first commit · done 2026-12-27 · XS · agent · low
+- PRs: App-Director #65 (merged), Godot-Director #62 (merged), SaaSAllTheThings #56 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: ONBOARDING.md, CHANGELOG.md, TASKS.md
 - Repro: run onboarding from an OpenClaw agent whose Windows account has no git name and email → expected: onboarding checks for them before it proposes the install commit, and asks the human if they are missing / actual: the approved commit fails with "Author identity unknown", and the human is asked after they said yes
 - Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
-### B120 · All three frameworks, OpenClaw: the setup doesn't give the four agents the model the human chose · in-progress 2026-12-27 · S · agent · med
-- PRs: App-Director #65 (open), Godot-Director #62 (open), SaaSAllTheThings #56 (open)
+### B120 · All three frameworks, OpenClaw: the setup doesn't give the four agents the model the human chose · done 2026-12-27 · S · agent · med
+- PRs: App-Director #65 (merged), Godot-Director #62 (merged), SaaSAllTheThings #56 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/setup.mjs, ONBOARDING.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: follow onboarding's OpenClaw section and choose a model that isn't OpenClaw's default → expected: the setup sets it on the four agents, or onboarding names the command / actual: only the Model sizing block in AGENTS.md is written, the orchestrator keeps OpenClaw's default model, and the agent has to look for the setting (`agents.entries.<id>.model`), which took about four minutes
 - Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
-### B119 · All three frameworks, OpenClaw: onboarding turns the human's general agent into the project's agent · in-progress 2026-12-27 · XS · agent · med
-- PRs: App-Director #65 (open), Godot-Director #62 (open), SaaSAllTheThings #56 (open)
+### B119 · All three frameworks, OpenClaw: onboarding turns the human's general agent into the project's agent · done 2026-12-27 · XS · agent · med
+- PRs: App-Director #65 (merged), Godot-Director #62 (merged), SaaSAllTheThings #56 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: ONBOARDING.md, framework/.openclaw/setup.mjs, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: run onboarding from OpenClaw's `main` agent, which the human also uses for other things → expected: it proposes a new id, such as the project's name, and no other agent of the human changes / actual: "An agent that already works in this project keeps its id" makes it propose `main`, and the setup would tie that agent to the project's folder and turn off its memory search
 - Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
-### B118 · All three frameworks, OpenClaw: the four agents have no display name, so OpenClaw shows them all as "Assistant" · in-progress 2026-12-27 · S · agent · med
-- PRs: App-Director #65 (open), Godot-Director #62 (open), SaaSAllTheThings #56 (open)
+### B118 · All three frameworks, OpenClaw: the four agents have no display name, so OpenClaw shows them all as "Assistant" · done 2026-12-27 · S · agent · med
+- PRs: App-Director #65 (merged), Godot-Director #62 (merged), SaaSAllTheThings #56 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/setup.mjs, framework/.openclaw/doctor.mjs, ONBOARDING.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: run `node .openclaw/setup.mjs --agent pksei --apply` and open OpenClaw's agent menu → expected: the orchestrator has the project's name and the other three also their role, such as "PKSEI Builder", a name the human already gave an agent stays, and an upgrade names agents that have none / actual: four agents called "Assistant", because the setup sets no `identity.name`
 - Found in: the PKSEI onboarding in OpenClaw, 2026-12-26
 - Brief: Scope › Planned framework changes
 
-### B117 · All three frameworks, OpenClaw: the doctor doesn't see a `contextTokens` limit below the model's context window · in-progress 2026-12-27 · S · agent · med
-- PRs: App-Director #65 (open), Godot-Director #62 (open), SaaSAllTheThings #56 (open)
+### B117 · All three frameworks, OpenClaw: the doctor doesn't see a `contextTokens` limit below the model's context window · done 2026-12-27 · S · agent · med
+- PRs: App-Director #65 (merged), Godot-Director #62 (merged), SaaSAllTheThings #56 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/doctor.mjs, ONBOARDING.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw, give a model `contextWindow` 102400 and `contextTokens` 49152, and run the doctor → expected: it says that OpenClaw stops at the lower number / actual: it compares only `contextWindow`, onboarding names only that one, and the chat was compacted at about 37,000 tokens
 - Found in: the PKSEI onboarding in OpenClaw, 2026-12-26

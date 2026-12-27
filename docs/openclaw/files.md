@@ -40,6 +40,8 @@ Your app has a folder named `.openclaw` too. It holds the setup scripts and the 
 
 Each workspace also has four short files that the setup made: `AGENTS.md`, `SOUL.md`, `IDENTITY.md` and `USER.md`. Keep them. They stop OpenClaw from creating its own and starting its usual introduction, where the agent asks who you are.
 
+The orchestrator's workspace also has a folder named `skills`, with copies of your app's skills. OpenClaw's `/` menu looks for them there.
+
 ### Names in each framework
 
 | Framework | Its rules in your app | The design | Its name in OpenClaw |
