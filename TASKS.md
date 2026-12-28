@@ -276,33 +276,33 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T405 · Release App-Director 1.20.1 · in-progress · S · agent
-- PRs: App-Director #66 (open)
+### T405 · Release App-Director 1.20.1 · done 2026-12-28 · S · agent
+- PRs: App-Director #66 (merged)
 - Depends on: -
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T406 · Release Godot-Director 4.14.1 · in-progress · S · agent
-- PRs: Godot-Director #63 (open)
+### T406 · Release Godot-Director 4.14.1 · done 2026-12-28 · S · agent
+- PRs: Godot-Director #63 (merged)
 - Depends on: -
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T407 · Release SaaSAllTheThings 0.21.1 · in-progress · S · agent
-- PRs: SaaSAllTheThings #57 (open)
+### T407 · Release SaaSAllTheThings 0.21.1 · done 2026-12-28 · S · agent
+- PRs: SaaSAllTheThings #57 (merged)
 - Depends on: -
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T408 · Docs follow App-Director 1.20.1, Godot-Director 4.14.1 and SaaSAllTheThings 0.21.1 · todo · S · agent
+### T408 · Docs follow App-Director 1.20.1, Godot-Director 4.14.1 and SaaSAllTheThings 0.21.1 · done 2026-12-28 · S · agent
 - Depends on: T405, T406, T407
-- Touches: frameworks.lock, docs/how-to/trouble.md, docs/**/*.md (the links to the three)
+- Touches: frameworks.lock, docs/openclaw/trouble.md, docs/**/*.md (the links to the three)
 - Done when: `frameworks.lock` and every link to the three are at the new releases (check) · the troubleshooting page says what to do when OpenClaw refuses a command on Windows, as the new releases do it (demo) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Framework features
 - Stories: -
@@ -507,15 +507,15 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T377
 - Brief: Scope › Planned framework changes
 
-### B125 · All three frameworks, OpenClaw: a builder can be cut off by a time limit · in-progress · XS · agent · med
-- PRs: App-Director #66 (open), Godot-Director #63 (open), SaaSAllTheThings #57 (open)
+### B125 · All three frameworks, OpenClaw: a builder can be cut off by a time limit · done 2026-12-28 · XS · agent · med
+- PRs: App-Director #66 (merged), Godot-Director #63 (merged), SaaSAllTheThings #57 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/<framework folder>/procedures/next-task.md, framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw, let the project's agent start a builder for an item whose commands wait for the human's answer → expected: the builder works until it reports / actual: neither the procedure nor the plugin names a time limit, so the agent picks one, the waiting counts, and the builder is stopped with half-written files and no report
 - Found in: the PKSEI trial in OpenClaw, 2026-12-27
 - Brief: Scope › Planned framework changes
 
-### B124 · All three frameworks, OpenClaw on Windows: the agents are taught commands that OpenClaw refuses · in-progress · S · agent · high
-- PRs: App-Director #66 (open), Godot-Director #63 (open), SaaSAllTheThings #57 (open)
+### B124 · All three frameworks, OpenClaw on Windows: the agents are taught commands that OpenClaw refuses · done 2026-12-28 · S · agent · high
+- PRs: App-Director #66 (merged), Godot-Director #63 (merged), SaaSAllTheThings #57 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/plugin/core.js, the command guard under framework/.claude/hooks/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: on Windows, let the project's agent in OpenClaw commit with `git commit -m 'fix: the change (T5)'`, or run `cd <the project>; ls tests; ls tools` → expected: the agent is told forms that OpenClaw accepts, and a refusal names a command that works / actual: the plugin teaches single quotes, which OpenClaw refuses around round brackets, its hint names both commands joined with `;`, and the guard suggests a heredoc. OpenClaw refuses all three, and the agent tries one form after another until its context is full
 - Found in: the PKSEI trial in OpenClaw, 2026-12-27
