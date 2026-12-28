@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T405 · B126 · R11
+**Next IDs:** T409 · B126 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -274,6 +274,34 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: frameworks.lock, docs/openclaw/, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
 - Done when: `docs/openclaw.md` says in plain words where the app and the temporary files go, that memory is off and why, which programs the agents need, how onboarding finds them and what to do when one is missing, checked against the releases (check) · the pins and links are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Planned framework changes
+- Stories: -
+
+### T405 · Release App-Director 1.20.1 · in-progress · S · agent
+- Depends on: -
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T406 · Release Godot-Director 4.14.1 · in-progress · S · agent
+- Depends on: -
+- Touches: work/Godot-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T407 · Release SaaSAllTheThings 0.21.1 · in-progress · S · agent
+- Depends on: -
+- Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T408 · Docs follow App-Director 1.20.1, Godot-Director 4.14.1 and SaaSAllTheThings 0.21.1 · todo · S · agent
+- Depends on: T405, T406, T407
+- Touches: frameworks.lock, docs/how-to/trouble.md, docs/**/*.md (the links to the three)
+- Done when: `frameworks.lock` and every link to the three are at the new releases (check) · the troubleshooting page says what to do when OpenClaw refuses a command on Windows, as the new releases do it (demo) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Framework features
 - Stories: -
 
 ### T401 · Release App-Director 1.20.0 · done 2026-12-27 · S · agent
