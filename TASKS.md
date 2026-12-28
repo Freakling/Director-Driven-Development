@@ -277,6 +277,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T405 · Release App-Director 1.20.1 · in-progress · S · agent
+- PRs: App-Director #66 (open)
 - Depends on: -
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -284,6 +285,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T406 · Release Godot-Director 4.14.1 · in-progress · S · agent
+- PRs: Godot-Director #63 (open)
 - Depends on: -
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
@@ -291,6 +293,7 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Stories: -
 
 ### T407 · Release SaaSAllTheThings 0.21.1 · in-progress · S · agent
+- PRs: SaaSAllTheThings #57 (open)
 - Depends on: -
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B124 and B125, the bundle is merged and `tools/work-release.sh` has tagged and published it
