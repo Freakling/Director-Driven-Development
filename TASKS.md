@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T405 · B124 · R11
+**Next IDs:** T405 · B126 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -474,6 +474,20 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B125 · All three frameworks, OpenClaw: a builder can be cut off by a time limit · in-progress · XS · agent · med
+- PRs: App-Director #66 (open), Godot-Director #63 (open), SaaSAllTheThings #57 (open)
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/<framework folder>/procedures/next-task.md, framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
+- Repro: in OpenClaw, let the project's agent start a builder for an item whose commands wait for the human's answer → expected: the builder works until it reports / actual: neither the procedure nor the plugin names a time limit, so the agent picks one, the waiting counts, and the builder is stopped with half-written files and no report
+- Found in: the PKSEI trial in OpenClaw, 2026-12-27
+- Brief: Scope › Planned framework changes
+
+### B124 · All three frameworks, OpenClaw on Windows: the agents are taught commands that OpenClaw refuses · in-progress · S · agent · high
+- PRs: App-Director #66 (open), Godot-Director #63 (open), SaaSAllTheThings #57 (open)
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/plugin/core.js, the command guard under framework/.claude/hooks/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
+- Repro: on Windows, let the project's agent in OpenClaw commit with `git commit -m 'fix: the change (T5)'`, or run `cd <the project>; ls tests; ls tools` → expected: the agent is told forms that OpenClaw accepts, and a refusal names a command that works / actual: the plugin teaches single quotes, which OpenClaw refuses around round brackets, its hint names both commands joined with `;`, and the guard suggests a heredoc. OpenClaw refuses all three, and the agent tries one form after another until its context is full
+- Found in: the PKSEI trial in OpenClaw, 2026-12-27
 - Brief: Scope › Planned framework changes
 
 ### B123 · All three frameworks, OpenClaw: the skills aren't in the menu OpenClaw opens at `/` · done 2026-12-27 · S · agent · med
