@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T409 · B127 · R11
+**Next IDs:** T413 · B127 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -274,6 +274,37 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: frameworks.lock, docs/openclaw/, docs/how-to/start.md, docs/**/*.md (the links to App-Director and Godot-Director)
 - Done when: `docs/openclaw.md` says in plain words where the app and the temporary files go, that memory is off and why, which programs the agents need, how onboarding finds them and what to do when one is missing, checked against the releases (check) · the pins and links are at the new releases (check) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
 - Brief: Scope › Planned framework changes
+- Stories: -
+
+### T409 · Release App-Director 1.20.2 · in-progress · S · agent
+- PRs: App-Director #67 (open)
+- Depends on: -
+- Touches: work/App-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B126, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T410 · Release Godot-Director 4.14.2 · in-progress · S · agent
+- PRs: Godot-Director #64 (open)
+- Depends on: -
+- Touches: work/Godot-Director: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B126, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T411 · Release SaaSAllTheThings 0.21.2 · in-progress · S · agent
+- PRs: SaaSAllTheThings #58 (open)
+- Depends on: -
+- Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
+- Done when: it ends the bundle that carries B126, the bundle is merged and `tools/work-release.sh` has tagged and published it
+- Brief: -
+- Stories: -
+
+### T412 · Docs follow App-Director 1.20.2, Godot-Director 4.14.2 and SaaSAllTheThings 0.21.2 · todo · S · agent
+- Depends on: T409, T410, T411
+- Touches: frameworks.lock, docs/how-to/trouble.md, docs/openclaw/*.md, docs/**/*.md (the links to the three)
+- Done when: `frameworks.lock` and every link to the three are at the new releases (check) · the troubleshooting page says where an approval counts in OpenClaw and what to do when one doesn't, as the new releases do it (demo) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
+- Brief: Scope › Framework features
 - Stories: -
 
 ### T405 · Release App-Director 1.20.1 · done 2026-12-28 · S · agent
