@@ -276,31 +276,31 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T409 · Release App-Director 1.20.2 · in-progress · S · agent
-- PRs: App-Director #67 (open)
+### T409 · Release App-Director 1.20.2 · done 2026-12-29 · S · agent
+- PRs: App-Director #67 (merged)
 - Depends on: -
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B126, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T410 · Release Godot-Director 4.14.2 · in-progress · S · agent
-- PRs: Godot-Director #64 (open)
+### T410 · Release Godot-Director 4.14.2 · done 2026-12-29 · S · agent
+- PRs: Godot-Director #64 (merged)
 - Depends on: -
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B126, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T411 · Release SaaSAllTheThings 0.21.2 · in-progress · S · agent
-- PRs: SaaSAllTheThings #58 (open)
+### T411 · Release SaaSAllTheThings 0.21.2 · done 2026-12-29 · S · agent
+- PRs: SaaSAllTheThings #58 (merged)
 - Depends on: -
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries B126, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T412 · Docs follow App-Director 1.20.2, Godot-Director 4.14.2 and SaaSAllTheThings 0.21.2 · todo · S · agent
+### T412 · Docs follow App-Director 1.20.2, Godot-Director 4.14.2 and SaaSAllTheThings 0.21.2 · done 2026-12-29 · S · agent
 - Depends on: T409, T410, T411
 - Touches: frameworks.lock, docs/how-to/trouble.md, docs/openclaw/*.md, docs/**/*.md (the links to the three)
 - Done when: `frameworks.lock` and every link to the three are at the new releases (check) · the troubleshooting page says where an approval counts in OpenClaw and what to do when one doesn't, as the new releases do it (demo) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
@@ -538,8 +538,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T377
 - Brief: Scope › Planned framework changes
 
-### B126 · All three frameworks, OpenClaw: an approval typed in OpenClaw's own chat page is never recorded · in-progress · S · agent · high
-- PRs: App-Director #67 (open), Godot-Director #64 (open), SaaSAllTheThings #58 (open)
+### B126 · All three frameworks, OpenClaw: an approval typed in OpenClaw's own chat page is never recorded · done 2026-12-29 · S · agent · high
+- PRs: App-Director #67 (merged), Godot-Director #64 (merged), SaaSAllTheThings #58 (merged)
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw's own chat page, have the project's agent register a record summary and type `ok S<n>` → expected: the approval is recorded, as `design.md` says / actual: the summary stays registered and nobody is told why, because the plugin asks for a sender and OpenClaw names none for its own chat page, only the device it has checked
 - Found in: the PKSEI trial in OpenClaw, 2026-12-27; the cause on 2026-12-29

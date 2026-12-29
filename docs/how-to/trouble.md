@@ -112,7 +112,10 @@ The framework compares your **whole message** with the approval words, such as `
 - **You wrote something more,** such as "ok, but change the title". That counts as a change. Send the word alone.
 - **You write to OpenClaw through another chat,** such as Telegram, Slack or Discord. The bot in between may add something of its own to your message, such as your name or the time. You don't see it, but the message is no longer only the approval word. Type the approval in OpenClaw's own chat instead.
 - **You aren't the owner in OpenClaw.** Only the owner's messages count (`commands.ownerAllowFrom` in OpenClaw's settings).
+- **The message was sent with a command in OpenClaw.** A message sent with `openclaw agent` never approves, because an agent could run that command too. Type the approval in OpenClaw's own chat page.
 - **There was nothing new to approve.** A word alone approves a summary shown since your last message. For an older one, add its id.
+
+In OpenClaw, the agent is told why an approval can't count and how you can approve instead, so ask it if you're unsure. If an approval typed in OpenClaw's own chat page isn't recorded and the agent can't say why, [update the framework](../openclaw/i-want-to.md#i-want-to-upgrade-the-framework).
 
 It always works to approve in a terminal, in your app's folder: `bash tools/records.sh approve <id>`.
 
@@ -136,6 +139,6 @@ This is by design too: the agent commits only with your approval. Asking for a r
 ## Related
 
 - The install sections of [App-Director](../frameworks/app-director.md#install), [Godot-Director](../frameworks/godot-director.md#install) and [SaaSAllTheThings](../frameworks/saasallthethings.md#install).
-- The procedures: [App-Director onboarding](https://github.com/Freakling/App-Director/blob/v1.20.1/ONBOARDING.md), [Godot-Director onboarding](https://github.com/Freakling/Godot-Director/blob/v4.14.1/ONBOARDING.md) and [SaaSAllTheThings onboarding](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.1/ONBOARDING.md).
+- The procedures: [App-Director onboarding](https://github.com/Freakling/App-Director/blob/v1.20.2/ONBOARDING.md), [Godot-Director onboarding](https://github.com/Freakling/Godot-Director/blob/v4.14.2/ONBOARDING.md) and [SaaSAllTheThings onboarding](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.2/ONBOARDING.md).
 
 <div class="takeaway"><span>Update, restart, and the commands you expect are there.</span><span class="url"><a href="index.md">All questions</a></span></div>

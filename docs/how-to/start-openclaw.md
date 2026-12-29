@@ -39,9 +39,9 @@ Describe what you want to make in your own words. It doesn't have to be complete
 
 | You're making | Template to fill in | What the agent writes from it |
 |---|---|---|
-| A game | [Game design](https://github.com/Freakling/Godot-Director/blob/v4.14.1/project/design/director-gdd.md) | The [game design document](https://github.com/Freakling/Godot-Director/blob/v4.14.1/project/design/gdd.md) (GDD) |
-| An app | [Product brief](https://github.com/Freakling/App-Director/blob/v1.20.1/project/product/director-brief.md) | The [brief](https://github.com/Freakling/App-Director/blob/v1.20.1/project/product/brief.md) that the app is built from |
-| A SaaS | [Product brief](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.1/project/product/director-brief.md) | The [product requirements document](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.1/project/product/prd.md) (PRD) |
+| A game | [Game design](https://github.com/Freakling/Godot-Director/blob/v4.14.2/project/design/director-gdd.md) | The [game design document](https://github.com/Freakling/Godot-Director/blob/v4.14.2/project/design/gdd.md) (GDD) |
+| An app | [Product brief](https://github.com/Freakling/App-Director/blob/v1.20.2/project/product/director-brief.md) | The [brief](https://github.com/Freakling/App-Director/blob/v1.20.2/project/product/brief.md) that the app is built from |
+| A SaaS | [Product brief](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.2/project/product/director-brief.md) | The [product requirements document](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.2/project/product/prd.md) (PRD) |
 
 The more you write, the fewer questions you get. You can also start without a template, and the agent will interview you.
 
@@ -49,7 +49,7 @@ When you start, your document is all there needs to be in the folder:
 
 ![A folder with one file in it, my-design.md](../assets/images/follow-along/folder-before.png){ loading=lazy }
 
-**Is it a SaaS that several people have a say in?** SaaSAllTheThings can help you work it out together in workshops, for example about the vision, the customers or the systems to connect. The agent prepares the agenda and takes notes, and you and your colleagues decide. There are [nine workshops to choose from](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.1/framework/.satt/workshops/README.md), and [you can use them before you install anything](../frameworks/saasallthethings.md#skills-you-can-use-without-installing).
+**Is it a SaaS that several people have a say in?** SaaSAllTheThings can help you work it out together in workshops, for example about the vision, the customers or the systems to connect. The agent prepares the agenda and takes notes, and you and your colleagues decide. There are [nine workshops to choose from](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.2/framework/.satt/workshops/README.md), and [you can use them before you install anything](../frameworks/saasallthethings.md#skills-you-can-use-without-installing).
 
 ## 1. Send the first message
 
