@@ -2,7 +2,7 @@
 
 Milestones, the work queue and bugs: the only place work is tracked. Item format: `.app-director/tasks.md`. Queue order is priority; reorder by moving items. Pruning moves done items to `TASKS-archive.md`.
 
-**Next IDs:** T409 · B126 · R11
+**Next IDs:** T409 · B127 · R11
 
 ## Milestones
 | Milestone | Status |
@@ -505,6 +505,13 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Touches: the framework/.openclaw/plugin/core.js and framework/tools/records.sh of each clone under work/, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
 - Repro: in OpenClaw on Windows, commit approved lines with the `Approved:` line quoted as in Bash → expected: the commit goes through, as in Claude Code / actual: PowerShell splits the line at its inner quotes and git fails with a pathspec error; `'... \"Approve\" ...'` works, and nothing says so (run by the builder in SaaSAllTheThings)
 - Found in: T377
+- Brief: Scope › Planned framework changes
+
+### B126 · All three frameworks, OpenClaw: an approval typed in OpenClaw's own chat page is never recorded · in-progress · S · agent · high
+- PRs: App-Director #67 (open), Godot-Director #64 (open), SaaSAllTheThings #58 (open)
+- Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/plugin/core.js, tests/openclaw-plugin.mjs, CHANGELOG.md, TASKS.md
+- Repro: in OpenClaw's own chat page, have the project's agent register a record summary and type `ok S<n>` → expected: the approval is recorded, as `design.md` says / actual: the summary stays registered and nobody is told why, because the plugin asks for a sender and OpenClaw names none for its own chat page, only the device it has checked
+- Found in: the PKSEI trial in OpenClaw, 2026-12-27; the cause on 2026-12-29
 - Brief: Scope › Planned framework changes
 
 ### B125 · All three frameworks, OpenClaw: a builder can be cut off by a time limit · done 2026-12-28 · XS · agent · med
