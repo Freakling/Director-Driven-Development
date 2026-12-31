@@ -276,71 +276,71 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T413 · Godot-Director: a scenario can wait, hold a key and play until something happens · in-progress · L · agent
-- PRs: Godot-Director #65 (open)
+### T413 · Godot-Director: a scenario can wait, hold a key and play until something happens · done 2026-12-31 · L · agent
+- PRs: Godot-Director #65 (merged)
 - Depends on: -
 - Touches: work/Godot-Director: framework/tools/autoplay.gd, framework/tools/autoplay_catalog.gd, project/tools/autoplay_scenarios.gd, examples/market-day/, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: a scripted scenario can wait for a stretch of game time, hold an input action for a stretch of game time, pass over a step whose action isn't offered at that moment, and repeat a step or a group of steps until a condition on the state holds, at most a number of times the scenario gives (test) · when that number is reached first, the run ends with a finding that names the step, the number of tries and the state (test) · a moment with no action offered is a `no-actions` finding only when it lasts longer than a threshold the project can set, and until then the run waits, in every kind of scenario (test) · a replay repeats the waits, holds and repeats at the same steps (test) · a scenario written before this plays as it did (test) · a mistake in one of the new fields is named when the scenarios are listed (test) · the selftest passes with Godot (check) · following AGENTS.md › Project rules for framework work
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T414 · Godot-Director: autoplay and the screen capture run without a sound device · in-progress · XS · agent
-- PRs: Godot-Director #65 (open)
+### T414 · Godot-Director: autoplay and the screen capture run without a sound device · done 2026-12-31 · XS · agent
+- PRs: Godot-Director #65 (merged)
 - Depends on: -
 - Touches: work/Godot-Director: framework/tools/autoplay.sh, framework/tools/ui_capture.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: both start Godot with its silent audio driver, so a computer without a working sound device gives no error and a run plays no sound out loud (test) · the selftest passes with Godot (check) · following AGENTS.md › Project rules for framework work
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T415 · Godot-Director: autoplay shows Godot's own error when a project file doesn't compile · in-progress · XS · agent
-- PRs: Godot-Director #65 (open)
+### T415 · Godot-Director: autoplay shows Godot's own error when a project file doesn't compile · done 2026-12-31 · XS · agent
+- PRs: Godot-Director #65 (merged)
 - Depends on: -
 - Touches: work/Godot-Director: framework/tools/autoplay.sh, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: when the scenarios, the adapter or the invariants file doesn't compile, the output shows Godot's error with its file and line under the `FAIL` line (test) · the selftest passes with Godot (check) · following AGENTS.md › Project rules for framework work
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T416 · Godot-Director: a short guide to writing a scenario · in-progress · S · agent
-- PRs: Godot-Director #65 (open)
+### T416 · Godot-Director: a short guide to writing a scenario · done 2026-12-31 · S · agent
+- PRs: Godot-Director #65 (merged)
 - Depends on: T413
 - Touches: work/Godot-Director: framework/.godot-director/procedures/autoplay.md, framework/.godot-director/procedures/build.md, framework/.godot-director/rules.md, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: `procedures/autoplay.md` has one section on writing a scenario: which kind to pick, a small example of each kind of step, how to play until something happens, and how a project adds an action of its own (check) · it says to run a short scenario and read its log instead of working out numbers by hand (check) · `build.md` names the section where a builder adds a scenario (check) · its examples come from no real project (check) · the selftest passes (check) · following AGENTS.md › Project rules for framework work
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T417 · All three frameworks, OpenClaw: the setup check warns when a slow local model has too little time to summarise a long conversation · in-progress · S · agent
-- PRs: App-Director #68 (open), Godot-Director #65 (open), SaaSAllTheThings #59 (open)
+### T417 · All three frameworks, OpenClaw: the setup check warns when a slow local model has too little time to summarise a long conversation · done 2026-12-31 · S · agent
+- PRs: App-Director #68 (merged), Godot-Director #65 (merged), SaaSAllTheThings #59 (merged)
 - Depends on: -
 - Touches: work/App-Director, work/Godot-Director and work/SaaSAllTheThings: framework/.openclaw/doctor.mjs, framework/.openclaw/setup.mjs, tests/, selftest.sh, CHANGELOG.md, TASKS.md
 - Done when: when a model the project's agents use is served on the user's own computer or network and OpenClaw's time limit for summarising is at its default or lower, the doctor warns that a long conversation can stop without a message, and names the setting and a higher value (test) · onboarding offers to raise it, shows the change first and makes it only on the user's yes (test) · a model in the cloud, or a limit already raised, gives no warning (test) · the selftests pass (check) · following AGENTS.md › Project rules for framework work
 - Brief: Scope › Planned framework changes
 - Stories: -
 
-### T418 · Release Godot-Director 4.15.0 · in-progress · S · agent
-- PRs: Godot-Director #65 (open)
+### T418 · Release Godot-Director 4.15.0 · done 2026-12-31 · S · agent
+- PRs: Godot-Director #65 (merged)
 - Depends on: T413, T414, T415, T416, T417
 - Touches: work/Godot-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T413 to T417, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T419 · Release App-Director 1.20.3 · in-progress · S · agent
-- PRs: App-Director #68 (open)
+### T419 · Release App-Director 1.20.3 · done 2026-12-31 · S · agent
+- PRs: App-Director #68 (merged)
 - Depends on: T417
 - Touches: work/App-Director: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T417, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T420 · Release SaaSAllTheThings 0.21.3 · in-progress · S · agent
-- PRs: SaaSAllTheThings #59 (open)
+### T420 · Release SaaSAllTheThings 0.21.3 · done 2026-12-31 · S · agent
+- PRs: SaaSAllTheThings #59 (merged)
 - Depends on: T417
 - Touches: work/SaaSAllTheThings: the version files, CHANGELOG.md
 - Done when: it ends the bundle that carries T417, the bundle is merged and `tools/work-release.sh` has tagged and published it
 - Brief: -
 - Stories: -
 
-### T421 · Docs follow Godot-Director 4.15.0, App-Director 1.20.3 and SaaSAllTheThings 0.21.3 · todo · S · agent
+### T421 · Docs follow Godot-Director 4.15.0, App-Director 1.20.3 and SaaSAllTheThings 0.21.3 · done 2026-12-31 · S · agent
 - Depends on: T418, T419, T420
 - Touches: frameworks.lock, docs/frameworks/godot-director.md, docs/openclaw/*.md, docs/**/*.md (the links to the three)
 - Done when: `frameworks.lock` and every link to the three are at the new releases (check) · the Godot-Director page says in plain words what an automatic playthrough can do (demo) · the OpenClaw pages say what to do when a long conversation with a local model goes silent (demo) · `bash tools/audit.sh` prints PASS and `bash tools/check.sh` passes (check)
@@ -609,8 +609,8 @@ Milestones, the work queue and bugs: the only place work is tracked. Item format
 - Found in: T377
 - Brief: Scope › Planned framework changes
 
-### B127 · App-Director and Godot-Director: twelve checks of the self-test never run · in-progress · XS · agent · med
-- PRs: App-Director #68 (open), Godot-Director #65 (open)
+### B127 · App-Director and Godot-Director: twelve checks of the self-test never run · done 2026-12-31 · XS · agent · med
+- PRs: App-Director #68 (merged), Godot-Director #65 (merged)
 - Touches: work/App-Director and work/Godot-Director: selftest.sh, TASKS.md
 - Repro: run `bash selftest.sh` in either clone and read its output → expected: every check runs and is counted / actual: twelve checks of the approvals print "expect_line: command not found" or the same for expect_no_line, aren't counted, and the run still ends with 0 failed
 - Found in: the self-tests before the releases, 2026-12-31

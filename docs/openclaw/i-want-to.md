@@ -40,7 +40,7 @@ Then restart OpenClaw with `openclaw gateway restart`.
 
 ## I want to use both Claude Code and OpenClaw
 
-You can use both on the same app. If it already uses Claude Code, ask Claude Code to add OpenClaw to the framework, and follow [the setup](setup.md#set-it-up) from step 2. To do it by hand, run the framework's installer with `--tools claude,openclaw`. Its `ONBOARDING.md` shows how: [App-Director](https://github.com/Freakling/App-Director/blob/v1.20.2/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.14.2/ONBOARDING.md) or [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.2/ONBOARDING.md).
+You can use both on the same app. If it already uses Claude Code, ask Claude Code to add OpenClaw to the framework, and follow [the setup](setup.md#set-it-up) from step 2. To do it by hand, run the framework's installer with `--tools claude,openclaw`. Its `ONBOARDING.md` shows how: [App-Director](https://github.com/Freakling/App-Director/blob/v1.20.3/ONBOARDING.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.15.0/ONBOARDING.md) or [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.3/ONBOARDING.md).
 
 ## I want to try something in a prototype
 
@@ -97,4 +97,4 @@ The commands here are for App-Director. For the other two, use [their name in Op
 2. Open the `.openclaw` folder in your user folder. Delete `app-director/` and the four workspace folders with your app's name.
 3. Remove the four agents from `openclaw.json` in the same folder.
 
-Your app and its git history stay as they are. Each framework's `PRIVACY.md` lists everything the setup stores on your computer: [App-Director](https://github.com/Freakling/App-Director/blob/v1.20.2/PRIVACY.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.14.2/PRIVACY.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.2/PRIVACY.md).
+Your app and its git history stay as they are. Each framework's `PRIVACY.md` lists everything the setup stores on your computer: [App-Director](https://github.com/Freakling/App-Director/blob/v1.20.3/PRIVACY.md), [Godot-Director](https://github.com/Freakling/Godot-Director/blob/v4.15.0/PRIVACY.md) and [SaaSAllTheThings](https://github.com/Freakling/SaaSAllTheThings/blob/v0.21.3/PRIVACY.md).
